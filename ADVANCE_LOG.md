@@ -35,3 +35,19 @@ by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT"
 - Queued advances: dual-node exercise page, printable lab-notebook template,
   instructor answer key, real-device (NanoVNA/probe) intake checklist —
   each verified before it is called done.
+
+- 2026-12-20 — Advance 3 (hourly loop, real only): added printable
+  lab-notebook template + real-device intake checklist
+  (`docs/lab-notebook-template.md`) with the hand-checked muscle 2.45 GHz
+  real example, blood 5.8 GHz still UNAVAILABLE (no verified point found
+  this cycle; not invented), calibration gate before any LIVE claim, and
+  tests asserting attribution / `external_actions_enabled=false` /
+  UNAVAILABLE labelling / no email addresses. Real endpoint check
+  2026-12-20 03:35 CST: Pages HTTP 200 serving REAL/UNAVAILABLE console,
+  GitHub API repo endpoint responded (public repo; its description still
+  says SIMULATED/synthetic from Advance 1 and needs updating on push).
+  Live RF measurement remains UNAVAILABLE. Push queued for Erik's
+  approval tap; not claimed live until pushed and re-verified.
+- Queued advances: dual-node exercise page, instructor answer key,
+  verified blood 5.8 GHz point if an authoritative tabulated source is
+  found — each verified before it is called done.

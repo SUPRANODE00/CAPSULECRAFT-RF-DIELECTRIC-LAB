@@ -93,4 +93,17 @@ throws(() => calculate({ frequencyHz: 1e9, relativePermittivity: -1 }), "negativ
 throws(() => calculate({ frequencyHz: 1e9, relativePermittivity: 1, conductivity: -1 }), "negative sigma rejected");
 throws(() => calculate({ frequencyHz: NaN, relativePermittivity: 1 }), "NaN rejected");
 
+
+// 7 Advance 3 lab-notebook template honesty
+const notebook = fs.readFileSync(path.join(__dirname, "..", "docs", "lab-notebook-template.md"), "utf8");
+ok(/ERIK IVAN RIVERA/.test(notebook), "notebook attribution");
+ok(/external_actions_enabled=false/.test(notebook), "notebook external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(notebook), "notebook live RF UNAVAILABLE");
+ok(/never invented or interpolated/.test(notebook), "notebook no invented values");
+ok(/not a measurement, not compliance/.test(notebook), "notebook SAR labelled estimate");
+ok(/Moqadam & Kazemi 2023/.test(notebook) && /52\.7/.test(notebook), "notebook real cited example");
+ok(/Blood at 5\.8 GHz stays `UNAVAILABLE`/.test(notebook), "notebook blood 5.8 UNAVAILABLE");
+ok(/SOLT/.test(notebook) && /calibration/i.test(notebook), "notebook device calibration intake");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(notebook), "notebook no email addresses");
+
 console.log(`PASS ${n}/${n} calculator + real-data tests`);

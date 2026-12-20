@@ -76,6 +76,7 @@ Example real point: muscle at 2.45 GHz, ε′ 52.7, σ 1.74 S/m, ρ 1090 kg/m³
 | Service lifecycle checklist | `docs/service-lifecycle.md` |
 | Troubleshooting table | `docs/troubleshooting.md` |
 | Assessment rubric | `docs/assessment-rubric.md` |
+| Printable lab notebook + real-device intake checklist (Advance 3) | `docs/lab-notebook-template.md` |
 | Health / mode declaration | `health.json` |
 | Calculator + real-data tests | `tests/test_calculator.js` |
 
