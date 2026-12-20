@@ -51,3 +51,18 @@ by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT"
 - Queued advances: dual-node exercise page, instructor answer key,
   verified blood 5.8 GHz point if an authoritative tabulated source is
   found — each verified before it is called done.
+
+- 2026-12-20 — Advance 4 (prepared locally, NOT pushed yet; ChatGPT Cycle 2
+  harvest, real version): `models/real_dielectric_lab.py` (stdlib only)
+  reads the cited points in `data/materials.json`, refuses any uncited
+  point, runs the same homogeneous plane-wave computation as the console,
+  and emits a JSON report (`--out`). Blood 5.8 GHz stays UNAVAILABLE, not
+  interpolated; live RF UNAVAILABLE; `external_actions_enabled=false`.
+  Tests: `tests/test_real_dielectric_lab.py` 6/6 (hand-checked muscle
+  2.45 GHz, vacuum, invalid-input rejection, 24 cited points, uncited
+  refusal); existing suites still pass (JS 118/118, CoCalc self-check).
+  Push queued for Erik's approval tap; not claimed live until pushed and
+  the live page is re-verified.
+- Queued advances: dual-node exercise page, instructor answer key,
+  verified blood 5.8 GHz point if an authoritative tabulated source is
+  found — each verified before it is called done.

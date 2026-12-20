@@ -77,6 +77,7 @@ Example real point: muscle at 2.45 GHz, ε′ 52.7, σ 1.74 S/m, ρ 1090 kg/m³
 | Troubleshooting table | `docs/troubleshooting.md` |
 | Assessment rubric | `docs/assessment-rubric.md` |
 | Printable lab notebook + real-device intake checklist (Advance 3) | `docs/lab-notebook-template.md` |
+| Python model on cited data only, JSON report (Advance 4) | `models/real_dielectric_lab.py` |
 | Health / mode declaration | `health.json` |
 | Calculator + real-data tests | `tests/test_calculator.js` |
 
@@ -85,6 +86,8 @@ Example real point: muscle at 2.45 GHz, ε′ 52.7, σ 1.74 S/m, ρ 1090 kg/m³
 ```bash
 node tests/test_calculator.js
 python3 notebooks/cocalc_exercises.py
+python3 tests/test_real_dielectric_lab.py
+python3 models/real_dielectric_lab.py
 ```
 
 ## Architecture
