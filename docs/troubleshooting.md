@@ -1,14 +1,16 @@
 # Troubleshooting
 
-by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT" — SIMULATED training.
+by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT" — real published data, real computation, real endpoint checks.
 
 | Symptom | Likely cause | Check |
 |---|---|---|
-| Wavelength longer than free space | ε′ entered below 1, or GHz typed as Hz | ε′ ≥ 1 for these phantoms; frequency in Hz (2.45 GHz = 2450000000) |
-| Skin depth shows ∞ | Lossless inputs (tan δ = 0 and σ = 0) | Expected in the model; add a loss term to see finite depth |
-| ε″ far larger than expected | σ term dominates at low frequency: σ/(ωε₀) | Recompute by hand at your frequency; check σ units (S/m) |
-| Console vs CoCalc disagree | Different inputs, or stale page | Same inputs both sides; hard-refresh; compare ε″ first |
-| SAR estimate looks alarming/tiny | E-field is a simulated lab input, not a measurement | It is a teaching number only — never a safety value |
-| Calculator rejects input | Zero/negative frequency, ε′, density, or negative σ | Read the error; SI units only |
-| Pages site blank | Pages not enabled yet, or JS blocked | Check repo Settings → Pages; try Chrome with JS on |
-| Registry validation fails | Calibration expired / identity mismatch | Stop. Do not bind. Escalate per your lab procedure |
+| Connection panel UNAVAILABLE | Network down, Pages building, or GitHub API rate limit | Read the error + timestamp, then Recheck. Never call it LIVE without a successful fetch |
+| Data status UNAVAILABLE | `data/materials.json` fetch failed (e.g. opened as a local file) | Serve over HTTP(S) — use the GitHub Pages URL; no values are invented as a fallback |
+| ε″ far larger than expected | Extra tan δ non-zero double-counts loss already in published σ | Set extra tan δ to 0 for published points; ε″ = σ/(ωε₀) |
+| Wavelength longer than free space | ε′ entered below 1, or GHz typed as Hz | Real tissue ε′ here is 4.954–61.36; frequency in Hz in code (2.45 GHz = 2450000000) |
+| Skin depth shows ∞ | Lossless inputs (tan δ = 0 and σ = 0) | No real tissue point here is lossless; check you loaded a published point |
+| Missing frequency point | UNAVAILABLE in the verified sources (e.g. blood 5.8 GHz) | Do not interpolate or invent; find a citable published source first |
+| SAR estimate looks alarming/tiny | Entered E-field is not a measurement | It is a computed estimate σ|E|²/ρ only — never a safety/compliance value |
+| Console vs CoCalc disagree | Different points, or stale page | Same real point both sides; hard-refresh; compare ε″ first |
+| Registry validation fails | Endpoint fetch failed / identity mismatch | Stop. Do not bind. Escalate |
+| Live RF shows UNAVAILABLE | No device connected — correct state | Opens only when Erik connects a real, calibrated device he owns |

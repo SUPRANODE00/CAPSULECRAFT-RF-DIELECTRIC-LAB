@@ -1,4 +1,4 @@
-/* CAPSULECRAFT RF Dielectric Lab — calculator (SIMULATED, lab datasets only)
+/* CAPSULECRAFT RF Dielectric Lab — calculator (real published inputs, real computation)
    by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT"
    external_actions_enabled=false. No transmission, no exposure guidance. */
 (function (root, factory) {
@@ -22,9 +22,9 @@
   }
 
   /**
-   * Lossy-dielectric lab estimate. All inputs SI.
+   * Homogeneous plane-wave lossy-dielectric computation from real published inputs (eps', effective sigma). Assumptions: homogeneous, isotropic, non-magnetic (mu_r=1 unless entered), single frequency point; no geometry, no near-field, no layering. All inputs SI.
    * frequencyHz, relativePermittivity (eps'), lossTangent (dielectric only),
-   * conductivity S/m, relativePermeability, densityKgM3, eFieldVPerM (simulated lab field)
+   * conductivity S/m, relativePermeability, densityKgM3, eFieldVPerM (entered field value; not a measurement)
    */
   function calculate(input) {
     input = input || {};
@@ -54,11 +54,12 @@
     var phaseVelocity = beta > 0 ? omega / beta : C0;
     var intrinsicImpedanceMagnitude = Math.sqrt(mu / epsAbs) /
       Math.pow(1 + ratio * ratio, 0.25); // ohm, magnitude approximation
-    // SIMULATED lab SAR-style estimate only: sigma*|E|^2/rho. Not exposure guidance.
+    // Computed SAR estimate from the entered E-field: sigma*|E|^2/rho. Not a measurement, not safety compliance.
     var sarLabEstimateWPerKg = (sigma * eField * eField) / rho;
 
     return {
-      mode: "SIMULATED",
+      mode: "REAL_PUBLISHED_DATA_AND_COMPUTATION",
+      assumptions: "homogeneous plane wave, lossy dielectric, single frequency point",
       external_actions_enabled: false,
       frequencyHz: f,
       omegaRadPerS: omega,
@@ -77,7 +78,7 @@
       phaseVelocityMPerS: phaseVelocity,
       intrinsicImpedanceMagnitudeOhm: intrinsicImpedanceMagnitude,
       sarLabEstimateWPerKg: sarLabEstimateWPerKg,
-      sarLabel: "SIMULATED lab estimate only — not a safety, exposure, or compliance value"
+      sarLabel: "computed estimate from entered E-field — not a measurement, not safety compliance"
     };
   }
 

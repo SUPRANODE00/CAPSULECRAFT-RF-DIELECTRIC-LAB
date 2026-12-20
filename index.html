@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CAPSULECRAFT RF Dielectric Lab — SIMULATED Training Console</title>
-<meta name="description" content="Mobile-first RF dielectric training: synthetic phantom calculator, service lifecycle checklist, CoCalc exercises. SIMULATED, authorized lab only.">
+<title>CAPSULECRAFT RF Dielectric Lab — Real Published Data Console</title>
+<meta name="description" content="Mobile-first RF dielectric training with real published tissue dielectric data (Gabriel et al., IT'IS basis), real computation, and real endpoint checks. Live RF UNAVAILABLE until a real device is connected.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header>
-  <span class="badge">SIMULATED · external_actions_enabled=false · live RF UNAVAILABLE</span>
+  <span class="badge">REAL published data · REAL computation · external_actions_enabled=false · live RF UNAVAILABLE</span>
   <h1>𖤐 CAPSULECRAFT RF Dielectric Lab</h1>
   <p>Joint Naval / U.S. Air Force training module — Android phone, GitHub, and
   CoCalc (cocalc.ai in the phone browser) only.</p>
@@ -17,60 +17,85 @@
 </header>
 <main>
   <section class="panel" aria-labelledby="bounds">
-    <h2 id="bounds">Boundaries</h2>
-    <p>Laboratory datasets, simulations, and <strong>authorized equipment
-    only</strong>. No RF jamming, no intercepting communications, no
-    targeting, no real tissue exposure instructions. Phantom values are
-    synthetic teaching values — not measured, medical, safety, or compliance
-    data. Contact routes through GitHub Issues on this repository.</p>
+    <h2 id="bounds">What is real here, and what is UNAVAILABLE</h2>
+    <ul>
+      <li><strong>Real data:</strong> published tissue ε′ and σ values with citations
+      (<code>data/materials.json</code>). Literature reference values — not a
+      measurement of any person, not medical, safety, or compliance data.</li>
+      <li><strong>Real computation:</strong> homogeneous plane-wave lossy-dielectric
+      equations computed in your browser from those inputs.</li>
+      <li><strong>Real connections:</strong> the panel below actually fetches this
+      site's <code>health.json</code> and the GitHub API repo endpoint. LIVE is
+      shown only on an actual successful response, with a timestamp.</li>
+      <li><strong>UNAVAILABLE:</strong> live RF measurement. No VNA or dielectric
+      probe is connected. That route opens only when Erik connects a real device
+      he owns and records its calibration. It is never faked.</li>
+    </ul>
+    <p>No RF jamming, no intercepting communications, no targeting, no RF
+    transmission instructions, no tissue-exposure procedure. Authorized
+    equipment and Erik's own services only; unknown service/device = stop and
+    escalate. Contact routes through GitHub Issues on this repository.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="conn-h">
+    <h2 id="conn-h">Real connection check</h2>
+    <p id="conn-health">CHECKING… health.json</p>
+    <p id="conn-github">CHECKING… GitHub API</p>
+    <button id="recheck" type="button">Recheck connections</button>
+    <p class="muted">LIVE means the fetch just succeeded in your browser.
+    UNAVAILABLE means it failed — the error and check time are shown.</p>
   </section>
 
   <section class="panel" aria-labelledby="calc-h">
-    <h2 id="calc-h">Dielectric calculator / simulator</h2>
-    <label for="material">Material library (all SIMULATED)</label>
-    <select id="material">
-      <option value="phantom-a">Phantom A — low-loss gel</option>
-      <option value="phantom-b" selected>Phantom B — mid-loss gel</option>
-      <option value="phantom-c">Phantom C — high-water mix</option>
-      <option value="foam">Dry foam spacer</option>
-      <option value="ceramic">Ceramic lab load</option>
-    </select>
+    <h2 id="calc-h">Dielectric calculator (real published inputs)</h2>
+    <p id="data-status">Loading real data…</p>
+    <label for="material">Tissue (real published data)</label>
+    <select id="material"></select>
+    <label for="point">Published frequency point</label>
+    <select id="point"></select>
+    <p id="source-note" class="muted"></p>
     <div class="grid">
       <div><label for="freq">Frequency (GHz)</label><input id="freq" type="number" step="any" inputmode="decimal"></div>
       <div><label for="eps">Relative permittivity ε′</label><input id="eps" type="number" step="any" inputmode="decimal"></div>
-      <div><label for="tan">Dielectric loss tangent tan δ</label><input id="tan" type="number" step="any" inputmode="decimal"></div>
-      <div><label for="sigma">Conductivity σ (S/m)</label><input id="sigma" type="number" step="any" inputmode="decimal"></div>
+      <div><label for="tan">Extra dielectric tan δ (0 for published σ)</label><input id="tan" type="number" step="any" inputmode="decimal" value="0"></div>
+      <div><label for="sigma">Effective conductivity σ (S/m)</label><input id="sigma" type="number" step="any" inputmode="decimal"></div>
       <div><label for="rho">Density ρ (kg/m³)</label><input id="rho" type="number" step="any" inputmode="decimal"></div>
-      <div><label for="efield">Simulated lab E-field (V/m)</label><input id="efield" type="number" step="any" inputmode="decimal" value="10"></div>
+      <div><label for="efield">Entered E-field (V/m, not a measurement)</label><input id="efield" type="number" step="any" inputmode="decimal" value="10"></div>
     </div>
-    <button id="calc" type="button">Calculate (SIMULATED)</button>
+    <button id="calc" type="button">Calculate</button>
     <div id="results" aria-live="polite"></div>
-    <p class="muted">Model: ε″ = ε′·tan δ + σ/(ωε₀); lossy-dielectric α/β;
-    skin depth 1/α; wavelength in medium 2π/β; SAR-style estimate σ|E|²/ρ is
-    a simulated teaching number only.</p>
+    <p class="muted">Model: published σ is effective conductivity, so
+    ε″ = σ/(ωε₀) (extra tan δ adds ε′·tan δ only if you enter it — that would
+    double-count loss for published points). α/β from the lossy-dielectric
+    plane-wave equations; skin depth 1/α; wavelength in medium 2π/β.
+    SAR = σ|E|²/ρ is a computed estimate from the entered E-field — not a
+    measurement and not safety compliance.</p>
+    <div id="sweep"></div>
   </section>
 
   <section class="panel" aria-labelledby="life">
-    <h2 id="life">Service lifecycle checklist (authorized lab only)</h2>
+    <h2 id="life">Service lifecycle — Erik's authorized services only</h2>
     <ul class="check">
-      <li><label><input type="checkbox"> <strong>Discover</strong> — inventory only your authorized assets; unknown device = stop and escalate</label></li>
-      <li><label><input type="checkbox"> <strong>Register</strong> — registry entry, no credentials in it</label></li>
-      <li><label><input type="checkbox"> <strong>Authenticate</strong> — lab identity provider, least privilege, secrets in its vault only</label></li>
-      <li><label><input type="checkbox"> <strong>Bind</strong> — identity ↔ asset ↔ approved task, expires with the task</label></li>
-      <li><label><input type="checkbox"> <strong>Validate</strong> — calibration current, firmware approved, outputs in model range, evidence logged</label></li>
-      <li><label><input type="checkbox"> <strong>Revoke</strong> — end binding, rotate lab credential, confirm access gone, close log</label></li>
+      <li><label><input type="checkbox"> <strong>Discover</strong> — only Erik's own services (GitHub repo/Pages, CoCalc project); unknown device/service = stop and escalate</label></li>
+      <li><label><input type="checkbox"> <strong>Register</strong> — registry entry in <code>data/service-registry.example.json</code>, no credentials in it</label></li>
+      <li><label><input type="checkbox"> <strong>Authenticate</strong> — Erik signs in himself (GitHub / CoCalc); secrets never in git</label></li>
+      <li><label><input type="checkbox"> <strong>Bind</strong> — identity ↔ service ↔ approved task, expires with the task</label></li>
+      <li><label><input type="checkbox"> <strong>Validate</strong> — real check above shows LIVE with timestamp; CoCalc result matches console</label></li>
+      <li><label><input type="checkbox"> <strong>Revoke</strong> — end binding, sign out / rotate credential, confirm access gone, close log</label></li>
     </ul>
-    <p class="muted">Checkboxes are in-tab only; nothing is sent or stored.</p>
+    <p class="muted">Checkboxes are in-tab only; nothing is sent or stored.
+    Live RF hardware: UNAVAILABLE until Erik connects a real, calibrated device.</p>
   </section>
 
   <section class="panel" aria-labelledby="steps">
     <h2 id="steps">Android-only path</h2>
     <ol>
-      <li>Run the calculator above on Phantom B; record ε″, skin depth, wavelength in medium.</li>
-      <li>Change one variable at a time; predict before you calculate.</li>
-      <li>Fork this repo in GitHub Mobile; add your own synthetic material to <code>data/materials.json</code>.</li>
+      <li>Open this page; confirm the connection panel shows LIVE with a fresh timestamp (or honest UNAVAILABLE).</li>
+      <li>Pick Muscle at 2.45 GHz (ε′ 52.7, σ 1.74 S/m, published). Record ε″, α, skin depth, wavelength in medium.</li>
+      <li>Read the frequency sweep: real points only — note blood at 5.8 GHz is UNAVAILABLE, not interpolated.</li>
+      <li>Fork this repo in GitHub Mobile; add only cited published values to <code>data/materials.json</code>, never invented ones.</li>
       <li>Open cocalc.ai in Chrome, sign in, run <code>notebooks/cocalc_exercises.py</code>; results must match this console.</li>
-      <li>Walk the lifecycle checklist against the example registry; score yourself with the rubric in <code>docs/assessment-rubric.md</code>.</li>
+      <li>Walk the lifecycle checklist against the real registry; score yourself with <code>docs/assessment-rubric.md</code>.</li>
     </ol>
   </section>
 
@@ -78,18 +103,21 @@
     <h2 id="trouble">Troubleshooting (top rows)</h2>
     <table>
       <tr><th>Symptom</th><th>Check</th></tr>
-      <tr><td>Wavelength longer than free space</td><td>ε′ below 1, or GHz/Hz mix-up</td></tr>
-      <tr><td>Skin depth ∞</td><td>Lossless inputs — expected in this model</td></tr>
-      <tr><td>Console vs CoCalc disagree</td><td>Same inputs? Compare ε″ first; hard-refresh</td></tr>
-      <tr><td>Validation fails</td><td>Stop, do not bind, escalate per lab procedure</td></tr>
+      <tr><td>Connection panel UNAVAILABLE</td><td>Read the error + timestamp; check network, then Recheck. Never call it LIVE without a successful fetch</td></tr>
+      <tr><td>ε″ looks too large</td><td>Extra tan δ left non-zero double-counts loss; set it to 0 for published σ</td></tr>
+      <tr><td>Console vs CoCalc disagree</td><td>Same real point both sides? Compare ε″ first; hard-refresh</td></tr>
+      <tr><td>Missing frequency point</td><td>UNAVAILABLE in verified sources — do not interpolate or invent</td></tr>
+      <tr><td>Validation fails</td><td>Stop, do not bind, escalate</td></tr>
     </table>
     <p class="muted">Full table: <code>docs/troubleshooting.md</code>.</p>
   </section>
 </main>
 <footer>
-  <p>Zenith → Solar → Mandala Bridge → Evidence Vault (training model).
-  References: GitHub Pages docs, NIST Cybersecurity Framework, FCC RF Safety —
-  read current official versions. Sponsor amounts UNSET; nothing collected.</p>
+  <p>Zenith → Solar → Mandala Bridge → Evidence Vault.
+  Data sources: Gabriel, Lau &amp; Gabriel (1996) via Rashed et al. (2020);
+  Moqadam &amp; Kazemi (2023); Bouamra et al. (2022) / IFAC-CNR; IT'IS Tissue
+  Properties Database (Gabriel dispersion basis). Full citations in
+  <code>data/materials.json</code> and README. Sponsor amounts UNSET; nothing collected.</p>
   <p>by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT"</p>
 </footer>
 <script src="assets/calculator.js"></script>
