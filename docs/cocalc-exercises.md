@@ -18,3 +18,22 @@ no separate Android app is required, no credentials in this repo).
    from 900 MHz to 5.8 GHz for muscle. Points only — no interpolation.
 6. Exercise C: reproduce one console result exactly. Any mismatch goes in
    your lab notebook with both input sets — that log is the Evidence Vault.
+7. Exercise D (Advance 9): grade that mismatch by signature with
+   `grade_mismatch(...)` — see
+   `docs/cocalc-exercise-mismatch-grading.md`. UNKNOWN means log both
+   input sets, never force a diagnosis.
+8. Exercise E (Advance 12): recompute interface Γ in Python with
+   `interface_reflection(...)` — see
+   `docs/cocalc-exercise-interface-gamma.md`. Fat→muscle at 2.45 GHz
+   must match the browser node: |Γ| 0.5226, 27.32% reflected.
+9. Exercise F (Advance 15): grade an interface-Γ report by signature
+   with `grade_gamma(...)` — see
+   `docs/cocalc-exercise-gamma-grading.md`. UNKNOWN means log both
+   input sets, never force a diagnosis.
+10. Exercise G (Advance 18): recompute τ = 1 + Γ and the transmitted
+    Poynting ratio in Python with `interface_reflection(...)` — see
+    `docs/cocalc-exercise-tau.md`. Fat→muscle τ 0.477586 + 0.015634j;
+    muscle→fat |τ| 1.5225 is a field ratio, never a power fraction.
+11. Exercise H (Advance 21): grade a τ report by signature with
+    `grade_tau(...)` — see `docs/cocalc-exercise-tau-grading.md`.
+    UNKNOWN means log both input sets, never force a diagnosis.

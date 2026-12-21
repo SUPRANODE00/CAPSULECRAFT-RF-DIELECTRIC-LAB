@@ -87,5 +87,68 @@
     return amplitude * Math.sin(2 * Math.PI * frequencyHz * tSeconds + (phaseRad || 0));
   }
 
-  return { calculate: calculate, sinusoidal: sinusoidal, EPS0: EPS0, MU0: MU0, C0: C0 };
+
+  function complexEta(f, epsR, sigma, muR) {
+    var omega = 2 * Math.PI * f;
+    var epsPP = sigma / (omega * EPS0);
+    // eta = sqrt(mu / (eps0*(eps' - j eps''))) ; magnitude/phase form
+    var mag = Math.sqrt(MU0 * muR / EPS0) / Math.pow(epsR * epsR + epsPP * epsPP, 0.25);
+    var phase = 0.5 * Math.atan2(epsPP, epsR); // eta phase, rad (>=0 for passive loss)
+    return { re: mag * Math.cos(phase), im: mag * Math.sin(phase),
+             magnitudeOhm: mag, phaseDeg: phase * 180 / Math.PI, epsDoublePrime: epsPP };
+  }
+
+  /**
+   * Normal-incidence plane-wave reflection at a flat interface between two
+   * cited tissues at ONE frequency. Gamma = (eta2-eta1)/(eta2+eta1) with
+   * complex eta. Reflected power fraction |Gamma|^2; the lab power-split
+   * convention for power crossing into medium 2 is 1-|Gamma|^2 (exact when
+   * medium 1 is lossless; before attenuation inside 2). Advance 17 adds the
+   * E-field transmission coefficient tau = 1+Gamma = 2*eta2/(eta1+eta2) and,
+   * distinctly named, the transmitted/incident Poynting ratio
+   * |tau|^2*Re(1/eta2)/Re(1/eta1), which differs slightly when both media
+   * are lossy (incident/reflected waves are then not power-orthogonal).
+   * |tau| is a field ratio, never a power fraction; it can exceed 1.
+   * Advance 23 adds returnLossDb = -20*log10|Gamma| (positive; Infinity
+   * when Gamma = 0) and mismatchLossDb = -10*log10(1-|Gamma|^2), both
+   * from |Gamma| only, so direction-symmetric like VSWR and unlike tau.
+   * Return loss is not mismatch loss: fat<->muscle 5.64 dB vs 1.39 dB.
+   * Model only: flat infinite interface, no layering/geometry/near-field.
+   * Not a measurement, not exposure guidance. external_actions_enabled=false.
+   */
+  function interfaceReflection(input) {
+    input = input || {};
+    var f = positive("frequencyHz", input.frequencyHz);
+    function side(name, m) {
+      m = m || {};
+      return complexEta(f, positive(name + ".relativePermittivity", m.relativePermittivity),
+        nonNegative(name + ".conductivity", m.conductivity == null ? 0 : m.conductivity),
+        positive(name + ".relativePermeability", m.relativePermeability == null ? 1 : m.relativePermeability));
+    }
+    var e1 = side("medium1", input.medium1), e2 = side("medium2", input.medium2);
+    var nr = e2.re - e1.re, ni = e2.im - e1.im, dr = e2.re + e1.re, di = e2.im + e1.im;
+    var den = dr * dr + di * di;
+    var gr = (nr * dr + ni * di) / den, gi = (ni * dr - nr * di) / den;
+    var gMag = Math.sqrt(gr * gr + gi * gi);
+    var tr = 1 + gr, ti = gi;
+    var tMag = Math.sqrt(tr * tr + ti * ti);
+    // Re(1/eta) = eta.re / |eta|^2
+    var poyntingRatio = tMag * tMag *
+      (e2.re / (e2.magnitudeOhm * e2.magnitudeOhm)) /
+      (e1.re / (e1.magnitudeOhm * e1.magnitudeOhm));
+    return { mode: "REAL_PUBLISHED_DATA_AND_COMPUTATION", external_actions_enabled: false,
+      frequencyHz: f, eta1: e1, eta2: e2,
+      gammaReal: gr, gammaImag: gi, gammaMagnitude: gMag,
+      gammaPhaseDeg: Math.atan2(gi, gr) * 180 / Math.PI,
+      tauReal: tr, tauImag: ti, tauMagnitude: tMag,
+      tauPhaseDeg: Math.atan2(ti, tr) * 180 / Math.PI,
+      reflectedPowerFraction: gMag * gMag,
+      transmittedPowerFractionAtInterface: 1 - gMag * gMag,
+      transmittedPoyntingRatio: poyntingRatio,
+      returnLossDb: gMag > 0 ? -20 * Math.log10(gMag) : Infinity,
+      mismatchLossDb: gMag < 1 ? -10 * Math.log10(1 - gMag * gMag) : Infinity,
+      vswr: gMag < 1 ? (1 + gMag) / (1 - gMag) : Infinity };
+  }
+
+  return { calculate: calculate, interfaceReflection: interfaceReflection, sinusoidal: sinusoidal, EPS0: EPS0, MU0: MU0, C0: C0 };
 });

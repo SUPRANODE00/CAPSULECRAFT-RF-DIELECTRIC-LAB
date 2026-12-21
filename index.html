@@ -99,6 +99,70 @@
     </ol>
   </section>
 
+  <section class="panel" aria-labelledby="dual">
+    <h2 id="dual">Dual-node exercise (Advance 6)</h2>
+    <p>Node A is this console; Node B is CoCalc running
+    <code>notebooks/cocalc_exercises.py</code>. Run both on the same cited
+    2.45 GHz points — muscle vs fat (α 44.83 vs 8.99 Np/m, skin depth
+    22.31 vs 111.22 mm) and dry skin vs cortical bone — and require agreement
+    to the printed precision. Full procedure, expected ratios, and honesty
+    checks: <code>docs/dual-node-exercise.md</code>. Blood at 5.8 GHz stays
+    UNAVAILABLE and is not used; live RF stays UNAVAILABLE.</p>
+    <p>Then score the ratios: <code>docs/assessment-dual-node-ratios.md</code>
+    (Advance 7) — attenuation, wavelength, near-tie, and impedance ratios
+    from the same cited points, with a pass/fail honesty gate.</p>
+    <p>Nodes disagree? Diagnose by signature:
+    <code>docs/troubleshooting-dual-node-mismatch.md</code> (Advance 8) —
+    doubled ε″ means extra tan δ double-counted loss; compare ε″ first.
+    Then grade it in CoCalc: <code>docs/cocalc-exercise-mismatch-grading.md</code>
+    (Advance 9) — Exercise D classifies the triple or returns UNKNOWN.
+    Then score the UNKNOWN cases: <code>docs/assessment-unknown-cases.md</code>
+    (Advance 10) — near-miss, mixed, and averaged triples must stay UNKNOWN.
+    Interface reflection between cited tissues at 2.45 GHz (fat→muscle
+    |Γ| 0.5226, 27.32% power reflected): <code>docs/interface-reflection.md</code>
+    (Advance 11). Then recompute Γ in CoCalc as the second node:
+    <code>docs/cocalc-exercise-interface-gamma.md</code> (Advance 12,
+    Exercise E) — direction flips Γ's sign, not |Γ|.
+    Then score direction and power split:
+    <code>docs/assessment-interface-gamma.md</code> (Advance 13) —
+    |Γ| is a field ratio, reflected power is |Γ|².
+    Γ looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-interface-gamma.md</code> (Advance 14) —
+    magnitude-only η, lossless η, field-as-power, and 10·log return loss.
+    Then grade it in CoCalc: <code>docs/cocalc-exercise-gamma-grading.md</code>
+    (Advance 15, Exercise F) — <code>grade_gamma(...)</code> classifies the
+    (Re Γ, Im Γ, reflected %) triple or returns UNKNOWN.
+    Then score the Γ UNKNOWN cases:
+    <code>docs/assessment-gamma-unknown-cases.md</code> (Advance 16) —
+    near-miss, mixed, and averaged Γ triples must stay UNKNOWN.
+    Transmission coefficient τ = 1 + Γ between cited tissues:
+    <code>docs/transmission-coefficient-tau.md</code> (Advance 17) —
+    τ is a field ratio, |τ| can exceed 1 (muscle → fat 1.5225), and
+    |τ|² is never a power fraction.
+    Then recompute τ in CoCalc as the second node:
+    <code>docs/cocalc-exercise-tau.md</code> (Advance 18, Exercise G) —
+    τ_reverse = 1 − Γ_forward, and the Poynting ratio stays distinct
+    from the 1 − |Γ|² crossing convention.
+    Then score τ direction and power definitions:
+    <code>docs/assessment-transmission-tau.md</code> (Advance 19) —
+    reversing negates Γ, not τ; |τ|² is never a power fraction.
+    τ looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-transmission-tau.md</code> (Advance 20) —
+    negated τ, τ = 1 − Γ, |τ|²-as-power, and mixed power definitions.
+    Then grade it in CoCalc: <code>docs/cocalc-exercise-tau-grading.md</code>
+    (Advance 21, Exercise H) — <code>grade_tau(...)</code> classifies the
+    (Re τ, Im τ, transmitted Poynting %) triple or returns UNKNOWN.
+    Then score the τ UNKNOWN cases:
+    <code>docs/assessment-tau-unknown-cases.md</code> (Advance 22) —
+    between-definitions, mixed, and averaged τ triples must stay UNKNOWN,
+    and the ±0.10 power window must not be widened to force a match.
+    Then read the same Γ as return loss / VSWR / mismatch loss:
+    <code>docs/return-loss-vswr.md</code> (Advance 23) — fat ↔ muscle
+    VSWR 3.190, return loss 5.64 dB, mismatch loss 1.39 dB; larger
+    return loss means less reflected, and all three are
+    direction-symmetric, unlike τ.</p>
+  </section>
+
   <section class="panel" aria-labelledby="trouble">
     <h2 id="trouble">Troubleshooting (top rows)</h2>
     <table>

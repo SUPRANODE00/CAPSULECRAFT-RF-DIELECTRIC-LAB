@@ -11,6 +11,8 @@ by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT" — real publish
 | Skin depth shows ∞ | Lossless inputs (tan δ = 0 and σ = 0) | No real tissue point here is lossless; check you loaded a published point |
 | Missing frequency point | UNAVAILABLE in the verified sources (e.g. blood 5.8 GHz) | Do not interpolate or invent; find a citable published source first |
 | SAR estimate looks alarming/tiny | Entered E-field is not a measurement | It is a computed estimate σ|E|²/ρ only — never a safety/compliance value |
-| Console vs CoCalc disagree | Different points, or stale page | Same real point both sides; hard-refresh; compare ε″ first |
+| Console vs CoCalc disagree | Different points, or stale page | Same real point both sides; hard-refresh; compare ε″ first — worked case: `docs/troubleshooting-dual-node-mismatch.md` (Advance 8) |
 | Registry validation fails | Endpoint fetch failed / identity mismatch | Stop. Do not bind. Escalate |
+| Interface Γ real / power looks doubled | Magnitude-only or lossless η, or \|Γ\| reported as power | Keep η complex, ε″ = σ/(ωε₀); reflected power is \|Γ\|² — worked case: `docs/troubleshooting-interface-gamma.md` (Advance 14) |
+| τ negated, >100% "transmitted power", or reflected + Poynting ≠ 100% | τ sign/direction error, \|τ\|² as power, or mixed power definitions | τ_forward + τ_reverse = 2; power is \|Γ\|² / 1 − \|Γ\|² or the named Poynting ratio — worked case: `docs/troubleshooting-transmission-tau.md` (Advance 20) |
 | Live RF shows UNAVAILABLE | No device connected — correct state | Opens only when Erik connects a real, calibrated device he owns |

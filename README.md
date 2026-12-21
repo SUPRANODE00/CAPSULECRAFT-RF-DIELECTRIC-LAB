@@ -77,6 +77,25 @@ Example real point: muscle at 2.45 GHz, ε′ 52.7, σ 1.74 S/m, ρ 1090 kg/m³
 | Troubleshooting table | `docs/troubleshooting.md` |
 | Assessment rubric | `docs/assessment-rubric.md` |
 | Printable lab notebook + real-device intake checklist (Advance 3) | `docs/lab-notebook-template.md` |
+| Instructor answer key, computed from cited points (Advance 5) | `docs/instructor-answer-key.md` |
+| Dual-node exercise: console vs CoCalc on cited points (Advance 6) | `docs/dual-node-exercise.md` |
+| Assessment item: dual-node ratios + honesty gate (Advance 7) | `docs/assessment-dual-node-ratios.md` |
+| Troubleshooting case: dual-node mismatch signatures (Advance 8) | `docs/troubleshooting-dual-node-mismatch.md` |
+| CoCalc Exercise D: grade mismatch signatures (Advance 9) | `docs/cocalc-exercise-mismatch-grading.md` |
+| Assessment item: Exercise D UNKNOWN cases (Advance 10) | `docs/assessment-unknown-cases.md` |
+| Interface reflection between cited tissues, complex η (Advance 11) | `docs/interface-reflection.md` |
+| CoCalc Exercise E: interface Γ in Python, second node (Advance 12) | `docs/cocalc-exercise-interface-gamma.md` |
+| Assessment item: interface Γ direction + power split (Advance 13) | `docs/assessment-interface-gamma.md` |
+| Troubleshooting case: interface-Γ error signatures (Advance 14) | `docs/troubleshooting-interface-gamma.md` |
+| CoCalc Exercise F: grade interface-Γ signatures (Advance 15) | `docs/cocalc-exercise-gamma-grading.md` |
+| Assessment item: Exercise F UNKNOWN cases (Advance 16) | `docs/assessment-gamma-unknown-cases.md` |
+| Transmission coefficient τ = 1 + Γ, field vs power (Advance 17) | `docs/transmission-coefficient-tau.md` |
+| CoCalc Exercise G: τ + Poynting ratio in Python, second node (Advance 18) | `docs/cocalc-exercise-tau.md` |
+| Assessment item: τ direction + power definitions (Advance 19) | `docs/assessment-transmission-tau.md` |
+| Troubleshooting case: τ error signatures (Advance 20) | `docs/troubleshooting-transmission-tau.md` |
+| CoCalc Exercise H: grade τ signatures (Advance 21) | `docs/cocalc-exercise-tau-grading.md` |
+| Assessment item: Exercise H UNKNOWN cases (Advance 22) | `docs/assessment-tau-unknown-cases.md` |
+| Return loss, VSWR, mismatch loss from cited Γ (Advance 23) | `docs/return-loss-vswr.md` |
 | Python model on cited data only, JSON report (Advance 4) | `models/real_dielectric_lab.py` |
 | Health / mode declaration | `health.json` |
 | Calculator + real-data tests | `tests/test_calculator.js` |
