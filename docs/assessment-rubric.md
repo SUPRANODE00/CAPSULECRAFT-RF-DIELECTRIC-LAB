@@ -27,6 +27,170 @@ scores τ direction and power definitions — |τ|² reported as a power
 fraction, a scaled blood 5.8 GHz point, or calling the Poynting ratio a
 dose all fail.
 
+Seventh worked item: `docs/assessment-return-loss.md` (Advance 25)
+scores return-loss / VSWR / mismatch-loss direction and ordering —
+inverting the RL ranking, a scaled blood 5.8 GHz point, or calling
+mismatch loss a dose all fail.
+Eighth worked item: `docs/assessment-return-loss-unknown-cases.md`
+(Advance 28) scores Exercise J UNKNOWN handling — forced labels,
+averaging, and widening the ±0.002 VSWR tolerance all fail.
+
+Ninth worked item: `docs/assessment-phase.md` (Advance 31) scores
+Γ / η phase direction and convention — averaging phases across
+conventions, magnitude-only 0°/180° as the computed phase, Γ phase
+0.00° for Γ = 0, a scaled blood 5.8 GHz phase, or calling an angle a
+dose all fail.
+
+Tenth worked item: `docs/assessment-phase-unknown-cases.md`
+(Advance 34) scores Exercise L UNKNOWN handling — forced labels,
+averaging across conventions, and widening the ±0.10° tolerance all fail.
+
+Eleventh worked item: `docs/assessment-beta-velocity.md`
+(Advance 37) scores β / phase-velocity ordering — ranking vp with β,
+carrying an α near-tie into β, reporting vp ≥ c as a result, quoting
+a finite-difference group velocity, a scaled blood 5.8 GHz β/vp, or
+calling vp a signal delay or a dose all fail.
+
+Twelfth worked item: `docs/assessment-beta-unknown-cases.md`
+(Advance 40) scores Exercise N UNKNOWN handling — forced labels,
+averaging CORRECT with LOSSLESS_BETA, and widening the β ±0.50 /
+vp ±0.05 / slowing ±0.010 tolerances all fail.
+
+Thirteenth worked item: `docs/assessment-attenuation-db.md`
+(Advance 43) scores attenuation-dB ordering — ranking half-power
+distance with dB/m, separate field/power rates (194.68 / 778.70),
+half-field 15.46 mm as half-power, a scaled blood 5.8 GHz dB rate,
+or calling dB/cm a dose or safe depth all fail.
+
+Fourteenth worked item: `docs/assessment-attenuation-unknown-cases.md`
+(Advance 46) scores Exercise P UNKNOWN handling — forced labels,
+averaging CORRECT with HALF_RATE, and widening the half-power
+±0.005 mm tolerance to merge the 7.71 mm THREE_DB_NEAR_MISS into
+CORRECT all fail.
+
+Fifteenth worked item: `docs/assessment-loss-tangent.md`
+(Advance 49) scores loss-tangent ordering — ranking tan δ with α,
+calling bone-over-muscle a data error, filing η phase 6.81° as the
+loss angle or 13.62 as a length/tan δ, quoting an uncited-frequency
+sweep minimum, a scaled blood 5.8 GHz tan δ, or calling Q a safe
+depth/shielding choice all fail.
+
+Sixteenth worked item: `docs/assessment-loss-tangent-unknown-cases.md`
+(Advance 52) scores Exercise R UNKNOWN handling — forced labels,
+averaging CORRECT with DOUBLE_COUNT, and widening the tan δ ±0.0005 /
+angle ±0.05° / Q ±0.015 tolerances to merge TAN_HALVED into
+TAN_HALF_ANGLE all fail.
+
+Seventeenth worked item: `docs/assessment-complex-refractive-index.md`
+(Advance 55) scores complex-refractive-index ordering — ranking κ
+with tan δ, calling muscle-over-skin on κ a data error, filing
+|N| 7.3637 or √ε′ 7.2595 as n′, merging κ/n′ 0.1194 with tan δ/2
+0.1211, quoting an uncited-frequency κ minimum, a scaled blood
+5.8 GHz n′/κ, or calling n′ a safe depth/shielding choice all fail.
+
+Eighteenth worked item: `docs/assessment-complex-refractive-index-unknown-cases.md`
+(Advance 58) scores Exercise T UNKNOWN handling — forced labels,
+averaging CORRECT with DOUBLE_COUNT, and widening the κ ±0.002
+tolerance to merge SIGMA_AS_EPS_PP into LOSSLESS_SQRT_EPS all fail.
+
+Nineteenth worked item: `docs/assessment-propagation-constant.md`
+(Advance 61) scores propagation-constant ordering — ranking ∠γ with
+|γ|, calling fat-over-blood on ∠γ a data error, filing scalar sum
+420.27 as |γ| or swapped phase +6.81° as ∠γ, averaging phases across
+conventions into 0°, quoting an uncited-frequency ∠γ maximum, a
+scaled blood 5.8 GHz γ, or calling ∠γ a safe depth/shielding choice
+all fail.
+
+Twentieth worked item: `docs/assessment-propagation-constant-unknown-cases.md`
+(Advance 64) scores Exercise V UNKNOWN handling — forced labels,
+averaging CORRECT with LOSSLESS, and widening the α ±0.05 / |γ| ±0.05 /
+∠γ ±0.05° tolerances to merge SIGMA_AS_EPS_PP into LOSSLESS all fail.
+
+Twenty-first worked item: `docs/assessment-complex-permittivity.md`
+(Advance 67) scores complex-permittivity ordering — ranking |∠ε| with
+|ε|, calling bone-over-muscle on |∠ε| a data error, filing scalar sum
+65.47 as |ε| or σ-as-ε″ 52.73/−1.89° as ε, averaging phases across
+conventions into 0°, quoting an uncited-frequency |∠ε| minimum, a
+scaled blood 5.8 GHz ε, or calling |ε| a safe depth/shielding choice
+all fail.
+
+Twenty-second worked item: `docs/assessment-complex-permittivity-unknown-cases.md`
+(Advance 70) scores Exercise X UNKNOWN handling — forced labels,
+averaging CORRECT with LOSSLESS, and widening the parts ±0.05 /
+∠ε ±0.05° tolerances to merge TAN_DELTA_AS_EPS_PP into LOSSLESS
+all fail.
+
+Twenty-third worked item: `docs/assessment-intrinsic-impedance.md`
+(Advance 73) scores intrinsic-impedance ordering — ranking ∠η with
+|η|, calling bone-over-muscle on ∠η a data error, ranking loss by
+Im(η) alone (bone 13.48 Ω), filing scalar sum 56.86 Ω as |η| or
+lossless 51.90 + j0 Ω as η, averaging phases across conventions
+into 0°, quoting an uncited-frequency ∠η minimum, a scaled blood
+5.8 GHz η, or calling |η| a safe depth/shielding choice all fail.
+
+Twenty-fourth worked item: `docs/assessment-intrinsic-impedance-unknown-cases.md`
+(Advance 76) scores Exercise Z UNKNOWN handling — forced labels,
+averaging CORRECT with LOSSLESS, and widening the parts/|η| ±0.05 Ω
+tolerances to merge LOSSLESS into MAGNITUDE_ONLY all fail.
+
+Twenty-fifth worked item: `docs/assessment-intrinsic-admittance.md`
+(Advance 79) scores intrinsic-admittance ordering — ranking |∠Y| with
+|Y|, calling bone-over-muscle on |∠Y| a data error, ranking loss by
+|B| alone (muscle 2.32 > skin 2.28 mS), reading G as σ, filing scalar
+sum 17.09 mS as |Y| or lossless 19.27 + j0 mS as Y, averaging phases
+across conventions into 0°, quoting an uncited-frequency |∠Y|
+minimum, a scaled blood 5.8 GHz Y, or calling |Y| a safe
+depth/shielding choice all fail.
+
+Twenty-sixth worked item: `docs/assessment-intrinsic-admittance-unknown-cases.md`
+(Advance 82) scores Exercise AB UNKNOWN handling — forced labels,
+averaging CORRECT with LOSSLESS, and widening the parts/|Y| ±0.05 mS
+tolerances to merge LOSSLESS into MAGNITUDE_ONLY all fail.
+
+Twenty-seventh worked item: `docs/assessment-gamma-from-admittance.md`
+(Advance 85) scores Γ-from-admittances ordering — ranking by the raw
+|Y| gap, ranking phase closeness with |Γ| (blood→muscle −31.11° is
+farthest from the axis at the smallest |Γ|), filing the η-order copy
+−Γ, |Y|-only −0.522239, or the 2Y₂ τ, averaging Γ across directions
+into 0, a scaled blood 5.8 GHz Γ, or calling reflected % a dose or
+safe interface all fail.
+
+Twenty-eighth worked item: `docs/assessment-gamma-from-admittance-unknown-cases.md`
+(Advance 88) scores Exercise AD UNKNOWN handling — forced labels,
+averaging CORRECT with LOSSLESS, and widening the parts ±0.0005 /
+reflected ±0.05 tolerances to merge G_ONLY into MAGNITUDE_Y_ONLY all fail.
+
+Twenty-ninth worked item: `docs/assessment-gamma-from-refractive-index.md`
+(Advance 91) scores Γ-from-refractive-indices ordering — ranking by the
+raw |N| gap, ranking phase closeness with |Γ| (blood→muscle −31.11° is
+farthest from the axis at the smallest |Γ|), filing the η-order copy
+−Γ, |N|-only −0.522239, n′-only −0.520711, κ-only −0.665859,
+conjugated N at −178.29°, or the 2N₂ τ, applying the N form at
+unequal μr, averaging Γ across directions into 0, a scaled blood
+5.8 GHz Γ, or calling reflected % a dose or safe interface all fail.
+
+Thirtieth worked item: `docs/assessment-gamma-from-refractive-index-unknown-cases.md`
+(Advance 94) scores Exercise AF UNKNOWN handling — forced labels,
+averaging CORRECT with EPSILON_AS_N, filing the ε-as-N pair beside
+the correct phase, and widening the parts ±0.0005 / reflected ±0.05
+tolerances to merge N_PRIME_ONLY into MAGNITUDE_N_ONLY all fail.
+
+Thirty-first worked item: `docs/assessment-attenuation-per-wavelength.md`
+(Advance 97) scores attenuation-per-wavelength ordering — filing the
+α ranking per wavelength (skin/bone pass muscle per cycle), ranking
+field-left with α·λ instead of its exact reverse, filing field-left
+47.23% as power-left, the free-space-λ 5.4851 / missing-2π 0.1194 /
+tan-δ-for-tan(δ/2) 1.5220 slips, quoting an uncited-frequency sweep
+minimum, averaging disagreeing nodes, a scaled blood 5.8 GHz α·λ, or
+calling field-left/δ/λ a safe depth/shielding choice all fail.
+
+Thirty-second worked item: `docs/assessment-attenuation-per-wavelength-unknown-cases.md`
+(Advance 100) scores Exercise AH UNKNOWN handling — forced labels,
+averaging CORRECT with LOSSLESS_LAMBDA, filing the lossless-λ α·λ
+beside the correct derived fields, and widening the Np/λ ±0.0005 /
+dB/λ ±0.05 / field-power ±0.05 / δ/λ ±0.005 tolerances to merge
+LOSSLESS_LAMBDA into CORRECT all fail.
+
 Fail conditions at any level: inventing or interpolating a data value,
 presenting a computed estimate as a measurement, committing a credential or
 coordinate, or claiming LIVE/connected where the check shows UNAVAILABLE.

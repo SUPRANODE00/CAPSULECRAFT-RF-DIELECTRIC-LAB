@@ -96,6 +96,84 @@ Example real point: muscle at 2.45 GHz, ε′ 52.7, σ 1.74 S/m, ρ 1090 kg/m³
 | CoCalc Exercise H: grade τ signatures (Advance 21) | `docs/cocalc-exercise-tau-grading.md` |
 | Assessment item: Exercise H UNKNOWN cases (Advance 22) | `docs/assessment-tau-unknown-cases.md` |
 | Return loss, VSWR, mismatch loss from cited Γ (Advance 23) | `docs/return-loss-vswr.md` |
+| CoCalc Exercise I: return loss / VSWR / mismatch loss in Python, second node (Advance 24) | `docs/cocalc-exercise-return-loss.md` |
+| Assessment item: return-loss / VSWR / mismatch-loss direction + ordering (Advance 25) | `docs/assessment-return-loss.md` |
+| Troubleshooting case: return-loss / VSWR / mismatch-loss error signatures (Advance 26) | `docs/troubleshooting-return-loss.md` |
+| CoCalc Exercise J: grade return-loss / VSWR / mismatch-loss signatures (Advance 27) | `docs/cocalc-exercise-return-loss-grading.md` |
+| Assessment item: Exercise J UNKNOWN cases (Advance 28) | `docs/assessment-return-loss-unknown-cases.md` |
+| Γ and η phase angles from the cited points (Advance 29) | `docs/gamma-eta-phase.md` |
+| CoCalc Exercise K: Γ / η phase angles in Python, second node (Advance 30) | `docs/cocalc-exercise-phase.md` |
+| Assessment item: Γ / η phase direction + convention (Advance 31) | `docs/assessment-phase.md` |
+| Troubleshooting case: Γ / η phase error signatures (Advance 32) | `docs/troubleshooting-phase.md` |
+| CoCalc Exercise L: grade Γ / η phase signatures (Advance 33) | `docs/cocalc-exercise-phase-grading.md` |
+| Assessment item: Exercise L UNKNOWN cases (Advance 34) | `docs/assessment-phase-unknown-cases.md` |
+| Phase constant β + phase velocity from the cited points (Advance 35) | `docs/phase-constant-velocity.md` |
+| CoCalc Exercise M: β / phase velocity in Python, second node (Advance 36) | `docs/cocalc-exercise-beta-velocity.md` |
+| Assessment item: β / phase-velocity ordering (Advance 37) | `docs/assessment-beta-velocity.md` |
+| Troubleshooting case: β / phase-velocity error signatures (Advance 38) | `docs/troubleshooting-beta-velocity.md` |
+| CoCalc Exercise N: grade β / phase-velocity signatures (Advance 39) | `docs/cocalc-exercise-beta-grading.md` |
+| Assessment item: Exercise N UNKNOWN cases (Advance 40) | `docs/assessment-beta-unknown-cases.md` |
+| Attenuation in dB per metre / cm / mm from cited α (Advance 41) | `docs/attenuation-db-per-metre.md` |
+| CoCalc Exercise O: attenuation dB in Python, second node (Advance 42) | `docs/cocalc-exercise-attenuation-db.md` |
+| Assessment item: attenuation-dB ordering (Advance 43) | `docs/assessment-attenuation-db.md` |
+| Troubleshooting case: attenuation-dB error signatures (Advance 44) | `docs/troubleshooting-attenuation-db.md` |
+| CoCalc Exercise P: grade attenuation-dB signatures (Advance 45) | `docs/cocalc-exercise-attenuation-grading.md` |
+| Assessment item: Exercise P UNKNOWN cases (Advance 46) | `docs/assessment-attenuation-unknown-cases.md` |
+| Loss tangent tan δ = ε″/ε′, loss angle + Q (Advance 47) | `docs/loss-tangent.md` |
+| CoCalc Exercise Q: loss tangent in Python, second node (Advance 48) | `docs/cocalc-exercise-loss-tangent.md` |
+| Assessment item: loss-tangent ordering (Advance 49) | `docs/assessment-loss-tangent.md` |
+| Troubleshooting case: loss-tangent error signatures (Advance 50) | `docs/troubleshooting-loss-tangent.md` |
+| CoCalc Exercise R: grade loss-tangent signatures (Advance 51) | `docs/cocalc-exercise-loss-tangent-grading.md` |
+| Assessment item: Exercise R UNKNOWN cases (Advance 52) | `docs/assessment-loss-tangent-unknown-cases.md` |
+| Complex refractive index N = n′ − jκ from cited points (Advance 53) | `docs/complex-refractive-index.md` |
+| CoCalc Exercise S: complex refractive index in Python, second node (Advance 54) | `docs/cocalc-exercise-complex-refractive-index.md` |
+| Assessment item: complex-refractive-index ordering (Advance 55) | `docs/assessment-complex-refractive-index.md` |
+| Troubleshooting case: complex-refractive-index error signatures (Advance 56) | `docs/troubleshooting-complex-refractive-index.md` |
+| CoCalc Exercise T: grade complex-refractive-index signatures (Advance 57) | `docs/cocalc-exercise-complex-refractive-index-grading.md` |
+| Assessment item: Exercise T UNKNOWN cases (Advance 58) | `docs/assessment-complex-refractive-index-unknown-cases.md` |
+| Propagation constant γ = α + jβ from cited points (Advance 59) | `docs/propagation-constant-gamma.md` |
+| CoCalc Exercise U: propagation constant γ in Python, second node (Advance 60) | `docs/cocalc-exercise-propagation-constant.md` |
+| Assessment item: propagation-constant ordering (Advance 61) | `docs/assessment-propagation-constant.md` |
+| Troubleshooting case: propagation-constant error signatures (Advance 62) | `docs/troubleshooting-propagation-constant.md` |
+| CoCalc Exercise V: grade propagation-constant signatures (Advance 63) | `docs/cocalc-exercise-propagation-constant-grading.md` |
+| Assessment item: Exercise V UNKNOWN cases (Advance 64) | `docs/assessment-propagation-constant-unknown-cases.md` |
+| Complex permittivity ε = ε′ − jε″ from cited points (Advance 65) | `docs/complex-permittivity.md` |
+| CoCalc Exercise W: complex permittivity in Python, second node (Advance 66) | `docs/cocalc-exercise-complex-permittivity.md` |
+| Assessment item: complex-permittivity ordering (Advance 67) | `docs/assessment-complex-permittivity.md` |
+| Troubleshooting case: complex-permittivity error signatures (Advance 68) | `docs/troubleshooting-complex-permittivity.md` |
+| CoCalc Exercise X: grade complex-permittivity signatures (Advance 69) | `docs/cocalc-exercise-complex-permittivity-grading.md` |
+| Assessment item: Exercise X UNKNOWN cases (Advance 70) | `docs/assessment-complex-permittivity-unknown-cases.md` |
+| Intrinsic impedance η = Re + j·Im from cited points (Advance 71) | `docs/intrinsic-impedance.md` |
+| CoCalc Exercise Y: intrinsic impedance η in Python, second node (Advance 72) | `docs/cocalc-exercise-intrinsic-impedance.md` |
+| Assessment item: intrinsic-impedance ordering (Advance 73) | `docs/assessment-intrinsic-impedance.md` |
+| Troubleshooting case: intrinsic-impedance error signatures (Advance 74) | `docs/troubleshooting-intrinsic-impedance.md` |
+| CoCalc Exercise Z: grade intrinsic-impedance signatures (Advance 75) | `docs/cocalc-exercise-intrinsic-impedance-grading.md` |
+| Assessment item: Exercise Z UNKNOWN cases (Advance 76) | `docs/assessment-intrinsic-impedance-unknown-cases.md` |
+| Intrinsic admittance Y = 1/η from cited points (Advance 77) | `docs/intrinsic-admittance.md` |
+| CoCalc Exercise AA: intrinsic admittance Y = 1/η in Python, second node (Advance 78) | `docs/cocalc-exercise-intrinsic-admittance.md` |
+| Assessment item: intrinsic-admittance ordering (Advance 79) | `docs/assessment-intrinsic-admittance.md` |
+| Troubleshooting case: intrinsic-admittance error signatures (Advance 80) | `docs/troubleshooting-intrinsic-admittance.md` |
+| CoCalc Exercise AB: grade intrinsic-admittance signatures (Advance 81) | `docs/cocalc-exercise-intrinsic-admittance-grading.md` |
+| Assessment item: Exercise AB UNKNOWN cases (Advance 82) | `docs/assessment-intrinsic-admittance-unknown-cases.md` |
+| Interface Γ from admittances Γ=(Y₁−Y₂)/(Y₁+Y₂) (Advance 83) | `docs/interface-gamma-from-admittance.md` |
+| CoCalc Exercise AC: Γ from admittances in Python, second node (Advance 84) | `docs/cocalc-exercise-gamma-from-admittance.md` |
+| Assessment item: Γ-from-admittances ordering (Advance 85) | `docs/assessment-gamma-from-admittance.md` |
+| Troubleshooting case: Γ-from-admittances error signatures (Advance 86) | `docs/troubleshooting-gamma-from-admittance.md` |
+| CoCalc Exercise AD: grade Γ-from-admittances signatures (Advance 87) | `docs/cocalc-exercise-gamma-from-admittance-grading.md` |
+| Assessment item: Exercise AD UNKNOWN cases (Advance 88) | `docs/assessment-gamma-from-admittance-unknown-cases.md` |
+| Interface Γ from refractive indices Γ=(N₁−N₂)/(N₁+N₂) (Advance 89) | `docs/interface-gamma-from-refractive-index.md` |
+| CoCalc Exercise AE: Γ from refractive indices in Python, second node (Advance 90) | `docs/cocalc-exercise-gamma-from-refractive-index.md` |
+| Assessment item: Γ-from-refractive-indices ordering (Advance 91) | `docs/assessment-gamma-from-refractive-index.md` |
+| Troubleshooting case: Γ-from-refractive-indices error signatures (Advance 92) | `docs/troubleshooting-gamma-from-refractive-index.md` |
+| CoCalc Exercise AF: grade Γ-from-refractive-indices signatures (Advance 93) | `docs/cocalc-exercise-gamma-from-refractive-index-grading.md` |
+| Assessment item: Exercise AF UNKNOWN cases (Advance 94) | `docs/assessment-gamma-from-refractive-index-unknown-cases.md` |
+| Attenuation per wavelength α·λ = 2πκ/n′ from cited points (Advance 95) | `docs/attenuation-per-wavelength.md` |
+| CoCalc Exercise AG: attenuation per wavelength in Python, second node (Advance 96) | `docs/cocalc-exercise-attenuation-per-wavelength.md` |
+| Assessment item: attenuation-per-wavelength ordering (Advance 97) | `docs/assessment-attenuation-per-wavelength.md` |
+| Troubleshooting case: attenuation-per-wavelength error signatures (Advance 98) | `docs/troubleshooting-attenuation-per-wavelength.md` |
+| CoCalc Exercise AH: grade attenuation-per-wavelength signatures (Advance 99) | `docs/cocalc-exercise-attenuation-per-wavelength-grading.md` |
+| Assessment item: Exercise AH UNKNOWN cases (Advance 100) | `docs/assessment-attenuation-per-wavelength-unknown-cases.md` |
+| Wavelength in the medium λ = 2π/β, λ/2, λ/4, compression (Advance 101) | `docs/wavelength-in-medium.md` |
 | Python model on cited data only, JSON report (Advance 4) | `models/real_dielectric_lab.py` |
 | Health / mode declaration | `health.json` |
 | Calculator + real-data tests | `tests/test_calculator.js` |

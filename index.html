@@ -160,7 +160,458 @@
     <code>docs/return-loss-vswr.md</code> (Advance 23) — fat ↔ muscle
     VSWR 3.190, return loss 5.64 dB, mismatch loss 1.39 dB; larger
     return loss means less reflected, and all three are
-    direction-symmetric, unlike τ.</p>
+    direction-symmetric, unlike τ.
+    Then recompute them in CoCalc as the second node:
+    <code>docs/cocalc-exercise-return-loss.md</code> (Advance 24,
+    Exercise I) — fat ↔ muscle VSWR 3.190, return loss 5.64 dB,
+    mismatch loss 1.39 dB must match this console; same-medium
+    return loss is ∞ dB, never 0 dB.
+    Then score direction and ordering:
+    <code>docs/assessment-return-loss.md</code> (Advance 25) —
+    VSWR / return loss / mismatch loss are direction-symmetric,
+    larger return loss means less reflected, and 10·log on |Γ|
+    gives half the return loss.
+    Return loss looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-return-loss.md</code> (Advance 26) —
+    VSWR below 1, half/double dB values, τ fed into a Γ formula,
+    and inverted ordering.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-return-loss-grading.md</code>
+    (Advance 27, Exercise J) — <code>grade_return_loss(...)</code>
+    classifies the (VSWR, return loss dB, mismatch loss dB) triple
+    or returns UNKNOWN; the ±0.002 VSWR window separates CORRECT
+    3.190 from magnitude-only 3.186 and must not be widened.
+    Then score the return-loss UNKNOWN cases:
+    <code>docs/assessment-return-loss-unknown-cases.md</code>
+    (Advance 28) — mixed, averaged, and magnitude-only triples must
+    not be forced into CORRECT, and the ±0.002 VSWR window must not
+    be widened to force a match.
+    Then read the angles: <code>docs/gamma-eta-phase.md</code>
+    (Advance 29) — η phase = ½·atan(ε″/ε′) under e^(jωt), fat →
+    muscle Γ phase +178.29° vs muscle → fat −1.71°, blood → muscle
+    −31.11° despite |Γ| 0.0349, and Γ = 0 has no phase (NaN, not 0°).
+    Then recompute the angles in CoCalc as the second node:
+    <code>docs/cocalc-exercise-phase.md</code> (Advance 30,
+    Exercise K) — <code>eta1_phase_deg</code> /
+    <code>eta2_phase_deg</code> / <code>gamma_phase_deg</code> must
+    match this console under e^(jωt); same-medium Γ phase is
+    <code>math.nan</code>, never 0°.
+    Then score phase direction and convention:
+    <code>docs/assessment-phase.md</code> (Advance 31) — reversal
+    shifts Γ phase by exactly 180° but τ phase by only 2.46°,
+    opposite-convention phases negate and must never be averaged,
+    and Γ = 0 has no phase.
+    Phase looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-phase.md</code> (Advance 32) —
+    −1.71° fat → muscle means atan lost the quadrant, exact
+    0°/180° means magnitude-only η, doubled η phase means the
+    dropped ½, and Γ = 0 phase is undefined, never 0°.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-phase-grading.md</code> (Advance 33,
+    Exercise L) — <code>grade_phase(...)</code> classifies the
+    (Γ phase, η₁ phase, η₂ phase) triple or returns UNKNOWN; the
+    η order separates atan quadrant loss from a direction flip at
+    the same −1.71° Γ phase.
+    Then score the phase UNKNOWN cases:
+    <code>docs/assessment-phase-unknown-cases.md</code>
+    (Advance 34) — mixed, convention-averaged, and magnitude-only
+    triples must not be forced into CORRECT, and the ±0.10° window
+    must not be widened to force a match.
+    Then read β itself: <code>docs/phase-constant-velocity.md</code>
+    (Advance 35) — β blood 396.60 &gt; muscle 375.45 &gt; fat
+    118.33 rad/m at 2.45 GHz, vp exactly reverse (fat 0.4339c,
+    blood 0.1295c), lossless k₀√ε′ under-reports β by up to 1.23%,
+    and group velocity is UNAVAILABLE from a single cited point.
+    Then recompute β in CoCalc as the second node:
+    <code>docs/cocalc-exercise-beta-velocity.md</code> (Advance 36,
+    Exercise M) — <code>phase_constant_rad_per_m</code> /
+    <code>phase_velocity_m_per_s</code> must match this console;
+    α filed as β gives vp &gt; c, and group velocity stays
+    UNAVAILABLE.
+    Then score β / vp ordering:
+    <code>docs/assessment-beta-velocity.md</code> (Advance 37) —
+    β and vp rank exactly in reverse (matching 3.3516 ratios), an
+    α near-tie is not a β near-tie, and a finite-difference group
+    velocity is never quoted as real.
+    β or vp looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-beta-velocity.md</code> (Advance 38) —
+    vp &gt; c means α filed as β, lossless errs low (372.76) while
+    k₀√|ε| errs high (378.11), and 21.51 is °/mm, never rad/m.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-beta-grading.md</code> (Advance 39,
+    Exercise N) — <code>grade_beta(...)</code> classifies the
+    (β, vp, slowing) triple or returns UNKNOWN; the vp/slowing pair
+    separates dropped-2π, inverted-slowing, and slowing-as-velocity
+    at the same correct β.
+    Then score the β UNKNOWN cases:
+    <code>docs/assessment-beta-unknown-cases.md</code>
+    (Advance 40) — mixed, averaged, and lossless triples must not be
+    forced into CORRECT, and the β ±0.50 / vp ±0.05 / slowing ±0.010
+    windows must not be widened to force a match.
+    Then convert α to decibels: <code>docs/attenuation-db-per-metre.md</code>
+    (Advance 41) — 8.686·α dB/m is the same rate for field (20·log₁₀)
+    and power (10·log₁₀); muscle 389.35 dB/m = 3.8935 dB/cm, half-power
+    distance 7.73 mm, and 4.343·α (194.68) is exactly half the rate.
+    Then recompute the dB rate in CoCalc as the second node:
+    <code>docs/cocalc-exercise-attenuation-db.md</code> (Advance 42,
+    Exercise O) — <code>attenuation_db_per_m</code> /
+    <code>half_power_distance_m</code> must match this console;
+    194.68 (half-rate) and 778.70 (double-rate) are errors, and skin
+    depth is exactly the 8.686 dB distance.
+    Then score the dB ordering:
+    <code>docs/assessment-attenuation-db.md</code> (Advance 43) —
+    dB/m ordering is the α ordering (blood 538.05 &gt; muscle 389.35
+    &gt; skin 383.78 &gt; bone 187.54 &gt; fat 78.10), half-power
+    distance reverses it, and the muscle/skin near-tie (1.0145)
+    carries into dB unlike β.
+    Then diagnose dB errors by signature:
+    <code>docs/troubleshooting-attenuation-db.md</code> (Advance 44) —
+    194.68 half-rate, 778.70 double-rate, 44.83 α-as-dB, 103.21
+    ln-10 slip, 15.46 mm half-field, 7.71 mm 3-vs-3.0103 near-miss.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-attenuation-grading.md</code>
+    (Advance 45, Exercise P) — <code>grade_attenuation(...)</code>
+    classifies the (dB/m, half-power mm, 10 dB mm) triple or
+    returns UNKNOWN; the distance pair separates the six
+    correct-rate slips at 389.35 dB/m.
+    Then score the attenuation UNKNOWN cases:
+    <code>docs/assessment-attenuation-unknown-cases.md</code>
+    (Advance 46) — mixed, averaged, and 3 dB near-miss triples must
+    not be forced into CORRECT, and the half-power ±0.005 mm window
+    must not be widened to merge 7.71 mm into 7.73 mm.
+    Then read the loss tangent itself: <code>docs/loss-tangent.md</code>
+    (Advance 47) — tan δ = ε″/ε′ ordering (blood 0.3202 &gt; skin
+    0.2819 &gt; bone 0.2510 &gt; muscle 0.2422 &gt; fat 0.1529) is not
+    the α ordering, Q = 1/tan δ reverses it, loss angle 13.62° for
+    muscle is not skin depth, and η phase is half the loss angle.
+    Then recompute it in Python:
+    <code>docs/cocalc-exercise-loss-tangent.md</code>
+    (Advance 48, Exercise Q) — <code>calculate(...)</code> returns
+    <code>loss_angle_deg</code> and <code>quality_factor</code>
+    matching this console (muscle tan δ 0.2422, 13.62°, Q 4.128);
+    lossless Q is ∞, never a fabricated large number.
+    Then score the loss-tangent ordering:
+    <code>docs/assessment-loss-tangent.md</code> (Advance 49) —
+    tan δ ranking is not the α ranking, bone passes muscle on the
+    ratio, loss angle 13.62° is not skin depth 22.31 mm, and the
+    muscle sweep minimum is claimed only among cited points.
+    Then diagnose loss-tangent errors by signature:
+    <code>docs/troubleshooting-loss-tangent.md</code> (Advance 50) —
+    0.0330 σ/ε′, 12.766 ε″-as-tan, 24.22 percent, 4.128 Q-as-tan,
+    0.4845 double-count vs 0.4922 √tan δ, 0.1194/0.1211 half-angle
+    near-miss pair.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-loss-tangent-grading.md</code>
+    (Advance 51, Exercise R) — <code>grade_loss_tangent(...)</code>
+    classifies the (tan δ, loss angle, Q) triple or returns
+    UNKNOWN; the full triple separates 0.4845 double-count from
+    0.4922 √tan δ and the 0.1194/0.1211 half-angle pair.
+    Then score the UNKNOWN cases:
+    <code>docs/assessment-loss-tangent-unknown-cases.md</code>
+    (Advance 52) — mixed, averaged, and mislabelled half-angle
+    triples must stay UNKNOWN or keep their exact label, and the
+    tolerances must not be widened to force a match.
+    Then read the complex refractive index:
+    <code>docs/complex-refractive-index.md</code>
+    (Advance 53) — N = n′ − jκ from the cited points (muscle
+    7.3118 − j0.8730 at 2.45 GHz), n′ is the slowing factor and
+    κ = α/k₀, |N| = √|ε| is neither part, and √ε′ = 7.2595 is the
+    lossless near-miss.
+    Then recompute it in CoCalc:
+    <code>docs/cocalc-exercise-complex-refractive-index.md</code>
+    (Advance 54, Exercise S) — Python <code>calculate(...)</code>
+    returns n′, κ, and |N| matching the console (muscle
+    7.3118 − j0.8730, |N| 7.3637), checked by n′² − κ² = ε′ and
+    2n′κ = ε″.
+    Then score the ordering:
+    <code>docs/assessment-complex-refractive-index.md</code>
+    (Advance 55) — n′ follows β, κ follows α not tan δ, muscle
+    passes skin on κ only, |N| 7.3637 and √ε′ 7.2595 are not n′,
+    and the κ sweep minimum is claimed only among cited points.
+    N looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-complex-refractive-index.md</code>
+    (Advance 56) — |N| 7.3637 or √ε′ 7.2595 as n′, tan δ 0.2422 or
+    σ 1.74 as κ, σ-as-ε″ near-miss pair 7.2605/0.1198, and α/β filed
+    without dividing by k₀.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-complex-refractive-index-grading.md</code>
+    (Advance 57, Exercise T) — <code>grade_refractive_index(...)</code>
+    classifies the (n′, κ, |N|) triple or returns UNKNOWN; the full
+    triple separates √ε′ 7.2595/κ 0 from σ-as-ε″ 7.2605/0.1198 and
+    the swapped/sign-flipped pairs sharing |N| 7.3637.
+    Then score the UNKNOWN handling:
+    <code>docs/assessment-complex-refractive-index-unknown-cases.md</code>
+    (Advance 58) — rounding grades CORRECT, mixed and averaged
+    triples stay UNKNOWN, and widening κ to ±0.12 to merge
+    σ-as-ε″ 7.2605/0.1198 into lossless √ε′ fails.
+    Then combine α and β as one complex quantity:
+    <code>docs/propagation-constant-gamma.md</code>
+    (Advance 59) — γ = α + jβ, muscle 44.83 + j375.45,
+    |γ| 378.11, ∠γ +83.19° = 90° − ∠η, never the scalar
+    sum 420.27.
+    Then recompute it in CoCalc:
+    <code>docs/cocalc-exercise-propagation-constant.md</code>
+    (Advance 60, Exercise U) — Python <code>calculate(...)</code>
+    returns γ matching the console (muscle 44.83 + j375.45,
+    |γ| 378.11, ∠γ +83.19°), checked by γ = j·k₀·N and
+    ∠γ = 90° − ∠η; lossless phase is exactly +90°.
+    Then score the ordering:
+    <code>docs/assessment-propagation-constant.md</code>
+    (Advance 61) — |γ| follows β, ∠γ nearly reverses it
+    (fat +85.65° highest, blood +81.12° lowest), scalar sum
+    420.27 and swapped phase +6.81° are not γ, and the ∠γ sweep
+    maximum is claimed only among cited points.
+    γ looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-propagation-constant.md</code>
+    (Advance 62) — scalar sum 420.27 or difference 330.62 as |γ|,
+    swapped phase +6.81° (= ∠η), σ-as-ε″ 6.15 + j372.81 near
+    lossless j372.76, and N filed as γ without j·k₀.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-propagation-constant-grading.md</code>
+    (Advance 63, Exercise V) — <code>grade_propagation_constant(...)</code>
+    classifies the (α, β, |γ|, ∠γ) quadruple or returns UNKNOWN;
+    the full quadruple separates lossless j372.76/+90° from
+    σ-as-ε″ 6.15 + j372.81/+89.05° and swapped parts at +6.81°.
+    Then score the UNKNOWN handling:
+    <code>docs/assessment-propagation-constant-unknown-cases.md</code>
+    (Advance 64) — rounding grades CORRECT, mixed and averaged
+    quadruples stay UNKNOWN, and widening α/|γ|/∠γ tolerances to
+    merge σ-as-ε″ 6.15 + j372.81 into lossless j372.76 fails.
+    Then go back to the source quantity:
+    <code>docs/complex-permittivity.md</code>
+    (Advance 65) — ε = ε′ − jε″, muscle 52.70 − j12.766,
+    |ε| 54.22, ∠ε −13.62° = −(loss angle), with N² = ε,
+    ∠η = −∠ε/2, ∠γ = 90° + ∠ε/2; |ε| follows ε′ ordering while
+    |∠ε| follows tan δ (bone/muscle swap), never the scalar
+    sum 65.47.
+    Then recompute it in CoCalc:
+    <code>docs/cocalc-exercise-complex-permittivity.md</code>
+    (Advance 66, Exercise W) — Python <code>calculate(...)</code>
+    returns ε matching the console (muscle 52.70 − j12.766,
+    |ε| 54.22, ∠ε −13.62°), checked by N² = ε,
+    ∠ε = −(loss angle), and ∠γ = 90° + ∠ε/2; lossless phase
+    is exactly 0°.
+    Then score the ordering:
+    <code>docs/assessment-complex-permittivity.md</code>
+    (Advance 67) — |ε| follows ε′ (blood 61.11 to fat 5.34),
+    |∠ε| follows tan δ (bone 14.09° over muscle 13.62°, the
+    swap), scalar sum 65.47 and σ-as-ε″ 52.73/−1.89° are not ε,
+    and the |∠ε| sweep minimum is claimed only among cited
+    points.
+    ε looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-complex-permittivity.md</code>
+    (Advance 68) — scalar sum 65.47 or difference 39.93 as |ε|,
+    σ-as-ε″ 52.73/−1.89° near lossless 52.70/0°, swapped parts
+    at −76.38°, and N filed as ε without squaring.
+    Then grade it by signature:
+    <code>docs/cocalc-exercise-complex-permittivity-grading.md</code>
+    (Advance 69, Exercise X) — the full (real, imag, |ε|, ∠ε)
+    quadruple separates lossless 0° from tan δ-as-ε″ −0.26° and
+    σ-as-ε″ −1.89° at the same |ε| ≈ 52.70; UNKNOWN means log
+    both input sets.
+    Then score the UNKNOWN handling:
+    <code>docs/assessment-complex-permittivity-unknown-cases.md</code>
+    (Advance 70) — rounding grades CORRECT, mixed and averaged
+    quadruples stay UNKNOWN, and widening parts/∠ε tolerances to
+    merge tan δ-as-ε″ −0.2422/−0.26° into lossless 0/0° fails.
+    Then the impedance that ε sets:
+    <code>docs/intrinsic-impedance.md</code>
+    (Advance 71) — η = η₀/√ε, muscle 50.80 + j6.07 Ω,
+    |η| 51.16 Ω, ∠η +6.81° = −∠ε/2; |η| reverses the |ε|
+    ordering (fat 163.01 Ω highest, blood 48.19 Ω lowest)
+    while ∠η follows tan δ (bone/muscle swap), never the
+    scalar sum 56.86 Ω or lossless 51.90 + j0 Ω.
+    Then recompute it in CoCalc:
+    <code>docs/cocalc-exercise-intrinsic-impedance.md</code>
+    (Advance 72, Exercise Y) — Python <code>calculate(...)</code>
+    returns η matching the console (muscle 50.80 + j6.07 Ω,
+    |η| 51.16 Ω, ∠η +6.81°), checked by η·N = η₀,
+    ∠η = −∠ε/2, and ∠η = 90° − ∠γ; lossless phase
+    is exactly 0°.
+    Then score the ordering:
+    <code>docs/assessment-intrinsic-impedance.md</code>
+    (Advance 73) — |η| reverses |ε| (fat 163.01 Ω highest)
+    while ∠η follows tan δ (blood +8.88° highest, bone/muscle
+    swap); Im(η) alone (bone 13.48 Ω) is not a loss ranking,
+    and scalar sum 56.86 Ω / lossless 51.90 + j0 Ω fail.
+    η looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-intrinsic-impedance.md</code>
+    (Advance 74) — scalar sum 56.86 Ω or difference 44.73 Ω as
+    |η|, σ-as-ε″ 51.87 + j0.86 Ω/+0.95° near lossless
+    51.90 + j0 Ω, swapped ε parts at +38.19° with |η| unchanged,
+    and inverted η₀·√ε at 2774.13 Ω.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-intrinsic-impedance-grading.md</code>
+    (Advance 75, Exercise Z) — the full (real, imag, |η|, ∠η)
+    quadruple separates magnitude-only 51.16 + j0 Ω from lossless
+    51.90 + j0 Ω, tan δ-as-ε″ +0.13°, and σ-as-ε″ +0.95°;
+    UNKNOWN means log both input sets.
+    Then score the UNKNOWN handling:
+    <code>docs/assessment-intrinsic-impedance-unknown-cases.md</code>
+    (Advance 76) — rounding grades CORRECT, mixed and averaged
+    quadruples stay UNKNOWN, and widening parts/|η| tolerances to
+    merge lossless 51.90 + j0 Ω into magnitude-only 51.16 + j0 Ω
+    fails.
+    Then invert η:
+    <code>docs/intrinsic-admittance.md</code>
+    (Advance 77) — Y = 1/η = G + jB, muscle 19.41 − j2.32 mS,
+    |Y| 19.55 mS, ∠Y −6.81° = −∠η; G is not σ, and blood
+    |Y| 20.75 mS highest reverses fat |η| highest.
+    Then recompute Y in CoCalc as the second node:
+    <code>docs/cocalc-exercise-intrinsic-admittance.md</code>
+    (Advance 78, Exercise AA) — Python <code>calculate(...)</code>
+    returns G + jB in siemens, muscle 19.41 − j2.32 mS,
+    ∠Y −6.81° = −∠η, Y·η = 1; G is not σ.
+    Then score the ordering:
+    <code>docs/assessment-intrinsic-admittance.md</code>
+    (Advance 79) — |Y| reverses |η| (blood 20.75 mS highest)
+    while |∠Y| follows tan δ (bone/muscle swap); |B| alone
+    (muscle 2.32 &gt; skin 2.28 mS) is not a loss ranking,
+    and scalar sum 17.09 mS / lossless 19.27 + j0 mS fail.
+    Y looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-intrinsic-admittance.md</code>
+    (Advance 80) — scalar sum 17.09 mS or difference 21.73 mS as
+    |Y|, 1/Re(η) 19.69 mS as G, σ-as-ε″ 19.27 − j0.32 mS/−0.95°
+    near lossless 19.27 + j0 mS, swapped ε parts at −38.19° with
+    |Y| unchanged, and missing-root ε/η₀ at 143.93 mS.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-intrinsic-admittance-grading.md</code>
+    (Advance 81, Exercise AB) — the full (G, B, |Y|, ∠Y) quadruple
+    in mS separates magnitude-only 19.55 + j0 mS from lossless
+    19.27 + j0 mS, tan δ-as-ε″ −0.13°, and σ-as-ε″ −0.95°;
+    UNKNOWN means log both input sets.
+    Then score the UNKNOWN handling:
+    <code>docs/assessment-intrinsic-admittance-unknown-cases.md</code>
+    (Advance 82) — rounding grades CORRECT, mixed and averaged
+    quadruples stay UNKNOWN, and widening parts/|Y| tolerances to
+    merge lossless 19.27 + j0 mS into magnitude-only 19.55 + j0 mS
+    fails.
+    Then flip Γ to admittances:
+    <code>docs/interface-gamma-from-admittance.md</code>
+    (Advance 83) — Γ = (Y₁−Y₂)/(Y₁+Y₂),
+    numerator order opposite the η form; fat→muscle
+    −0.522414 + j0.015634 at 178.29°, copying η order
+    into Y gives −Γ with |Γ| unchanged, and
+    τ = 2Y₁/(Y₁+Y₂).
+    Then recompute it in Python:
+    <code>docs/cocalc-exercise-gamma-from-admittance.md</code>
+    (Advance 84, Exercise AC) — <code>interface_reflection(...)</code>
+    returns <code>y1</code>/<code>y2</code>,
+    <code>gamma_from_admittance</code> and
+    <code>tau_from_admittance</code> matching the browser node to
+    &lt;1e-12; η-order copy gives −Γ, |Y|-only −0.522239.
+    Then score the ordering:
+    <code>docs/assessment-gamma-from-admittance.md</code>
+    (Advance 85) — |Γ| fat→muscle 0.5226 down to blood→muscle
+    0.0349, yet blood→muscle ∠Γ −31.11° sits farthest from the
+    0°/180° axis; η-order copy, |Y|-only −0.522239, and the
+    2Y₂ τ slip fail.
+    Γ from Y looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-gamma-from-admittance.md</code>
+    (Advance 86) — η-order copy 0.522414 − j0.015634 at −1.71°,
+    |Y|-only −0.522239, G-only −0.520711, B-only −0.665859,
+    lossless −0.519148 near σ-as-ε″ −0.519211 + j0.002223, and
+    reciprocal (Y₁+Y₂)/(Y₁−Y₂) at |Γ| 1.9133.
+    Then grade it by signature:
+    <code>docs/cocalc-exercise-gamma-from-admittance-grading.md</code>
+    (Advance 87, Exercise AD) — 15 signatures for fat→muscle
+    2.45 GHz separate the on-axis near cluster |Y|-only
+    −0.522239, G-only −0.520711, lossless −0.519148 and
+    σ-as-ε″ −0.519211 + j0.002223; UNKNOWN means log both
+    input sets.
+    Then score the UNKNOWN cases:
+    <code>docs/assessment-gamma-from-admittance-unknown-cases.md</code>
+    (Advance 88) — rounding grades CORRECT, mixed and averaged
+    quadruples stay UNKNOWN, and widening tolerances to merge
+    G-only −0.520711 into |Y|-only −0.522239 fails.
+    Then flip Γ to refractive indices:
+    <code>docs/interface-gamma-from-refractive-index.md</code>
+    (Advance 89) — Γ = (N₁−N₂)/(N₁+N₂) at equal μᵣ,
+    numerator order matching the Y form; fat→muscle
+    −0.522414 + j0.015634 at 178.29°, |N|-only −0.522239,
+    n′-only −0.520711, κ-only −0.665859, and τ = 2N₁/(N₁+N₂).
+    Then recompute it in Python:
+    <code>docs/cocalc-exercise-gamma-from-refractive-index.md</code>
+    (Advance 90, Exercise AE) — <code>interface_reflection(...)</code>
+    returns <code>n1</code>/<code>n2</code>,
+    <code>gamma_from_refractive_index</code> and
+    <code>tau_from_refractive_index</code> matching the browser node
+    and the η/Y forms to &lt;1e-12 at μr = 1; η-order copy gives
+    −Γ, |N|-only −0.522239.
+    Then score the ordering:
+    <code>docs/assessment-gamma-from-refractive-index.md</code>
+    (Advance 91) — |Γ| fat→muscle 0.5226 down to blood→muscle
+    0.0349, yet blood→muscle ∠Γ −31.11° sits farthest from the
+    0°/180° axis; η-order copy, |N|/n′/κ-only, conjugated N, the
+    2N₂ τ slip, and using the N form at unequal μr fail.
+    Γ from N looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-gamma-from-refractive-index.md</code>
+    (Advance 92) — η-order copy 0.522414 − j0.015634 at −1.71°,
+    |N|-only −0.522239, n′-only −0.520711, κ-only −0.665859,
+    lossless −0.519148 near σ-as-ε″ −0.519211 + j0.002223,
+    ε-filed-as-N −0.821152 + j0.014029 (root dropped), and
+    reciprocal (N₁+N₂)/(N₁−N₂) at |Γ| 1.9133.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-gamma-from-refractive-index-grading.md</code>
+    (Advance 93, Exercise AF) — 16 signatures for fat→muscle
+    2.45 GHz; the on-axis near cluster |N|-only −0.522239,
+    n′-only −0.520711, lossless −0.519148 and σ-as-ε″
+    −0.519211 + j0.002223 separates only on the full
+    (Re Γ, Im Γ, reflected %, ∠Γ) quadruple, ε-filed-as-N
+    −0.821152 (root dropped) sits far from it, and mixed or
+    averaged quadruples stay UNKNOWN.
+    Then score the UNKNOWN cases:
+    <code>docs/assessment-gamma-from-refractive-index-unknown-cases.md</code>
+    (Advance 94) — rounding grades CORRECT, an ε-filed-as-N pair
+    beside the correct phase and a CORRECT/EPSILON_AS_N average
+    stay UNKNOWN, and widening tolerances to merge n′-only
+    −0.520711 into |N|-only −0.522239 fails.
+    Then measure loss per wavelength:
+    <code>docs/attenuation-per-wavelength.md</code>
+    (Advance 95) — α·λ = 2πκ/n′; at 2.45 GHz blood 8.52 dB/λ
+    &gt; skin 7.54 &gt; bone 6.74 &gt; muscle 6.52 &gt; fat 4.15,
+    following tan δ, not α (skin passes muscle); muscle field
+    remaining after one λ 47.23%, power 22.31%.
+    Then recompute it in CoCalc:
+    <code>docs/cocalc-exercise-attenuation-per-wavelength.md</code>
+    (Advance 96, Exercise AG) — Python second node must match:
+    muscle 0.7502 Np/λ, 6.52 dB/λ, field left 47.23%, power
+    22.31%, δ = 1.333λ; free-space-λ slip 5.4851 Np and
+    missing-2π 0.1194 fail.
+    Then score the ordering:
+    <code>docs/assessment-attenuation-per-wavelength.md</code>
+    (Advance 97) — α·λ follows tan δ (blood 8.52 &gt; skin 7.54
+    &gt; bone 6.74 &gt; muscle 6.52 &gt; fat 4.15 dB/λ), not α;
+    field/power-left and δ/λ reverse it exactly, and the muscle
+    sweep minimum is the lowest cited point at 2.45 GHz only.
+    α·λ looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-attenuation-per-wavelength.md</code>
+    (Advance 98) — free-space-λ 5.4851, missing-2π 0.1194,
+    tan-δ-for-tan(δ/2) 1.5220, lossless-λ near-miss 0.7556,
+    σ-as-ε″ 0.1037, double-count 1.4419, and field/power-left
+    swapped at muscle 2.45 GHz.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-attenuation-per-wavelength-grading.md</code>
+    (Advance 99, Exercise AH) — 20 signatures for muscle
+    2.45 GHz; the near pairs lossless-λ 0.7556 beside correct
+    0.7502, σ-as-ε″ 0.1037 beside missing-2π 0.1194, and
+    double-count 1.4419 beside tan-δ 1.5220 separate only on
+    the full (Np/λ, dB/λ, field-left %, power-left %, δ/λ)
+    quintuple, lossless δ/λ ∞ matches only ∞, and mixed or
+    averaged quintuples stay UNKNOWN.
+    Then score the UNKNOWN cases:
+    <code>docs/assessment-attenuation-per-wavelength-unknown-cases.md</code>
+    (Advance 100) — rounding grades CORRECT, a lossless-λ α·λ
+    0.7556 beside the correct derived fields and a
+    CORRECT/LOSSLESS_LAMBDA average stay UNKNOWN, and widening
+    tolerances to merge lossless-λ into CORRECT fails.
+    Then measure the wavelength itself:
+    <code>docs/wavelength-in-medium.md</code>
+    (Advance 101) — λ = 2π/β; at 2.45 GHz fat 53.10 mm &gt;
+    bone 35.96 &gt; skin 19.66 &gt; muscle 16.74 &gt; blood
+    15.84 mm against λ₀ 122.36 mm, compression λ₀/λ = n′
+    (muscle 7.3118), muscle λ/2 8.37 mm, λ/4 4.18 mm,
+    59.75 cycles/m (not β = 375.45 rad/m).</p>
   </section>
 
   <section class="panel" aria-labelledby="trouble">

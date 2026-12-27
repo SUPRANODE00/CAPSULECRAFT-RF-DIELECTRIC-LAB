@@ -80,7 +80,14 @@
         ["Wavelength in medium", fmt(r.wavelengthInMediumM * 1000, "mm")],
         ["Wavelength free space", fmt(r.wavelengthFreeSpaceM * 1000, "mm")],
         ["Phase velocity", fmt(r.phaseVelocityMPerS, "m/s")],
-        ["Intrinsic impedance |η|", fmt(r.intrinsicImpedanceMagnitudeOhm, "Ω")],
+        ["Intrinsic impedance η", fmt(r.intrinsicImpedanceRealOhm, "Ω") + " + j" +
+          fmt(r.intrinsicImpedanceImagOhm, "Ω") + " · |η| " +
+          fmt(r.intrinsicImpedanceMagnitudeOhm, "Ω") + " · ∠η " +
+          fmt(r.intrinsicImpedancePhaseDeg, "°")],
+        ["Intrinsic admittance Y = 1/η", fmt(r.intrinsicAdmittanceRealS * 1000, "mS") + (r.intrinsicAdmittanceImagS < 0 ? " − j" : " + j") +
+          fmt(Math.abs(r.intrinsicAdmittanceImagS * 1000), "mS") + " · |Y| " +
+          fmt(r.intrinsicAdmittanceMagnitudeS * 1000, "mS") + " · ∠Y " +
+          fmt(r.intrinsicAdmittancePhaseDeg, "°")],
         ["SAR computed estimate", fmt(r.sarLabEstimateWPerKg, "W/kg") + " — " + r.sarLabel]
       ];
       out.innerHTML = "<table>" + rows.map(function (row) {
