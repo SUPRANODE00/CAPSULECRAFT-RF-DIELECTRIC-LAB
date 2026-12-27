@@ -208,3 +208,37 @@ no separate Android app is required, no credentials in this repo).
     beside missing-2π 0.1194, and double-count 1.4419 beside
     tan-δ-for-tan(δ/2) 1.5220; lossless δ/λ ∞ matches only ∞;
     UNKNOWN means log both input sets, never force a diagnosis.
+
+37. Exercise AI (Advance 102): recompute wavelength in the
+    medium λ = 2π/β in Python with `calculate(...)` — see
+    `docs/cocalc-exercise-wavelength-in-medium.md`. Muscle at
+    2.45 GHz must match the browser node: λ 16.74 mm, λ/2
+    8.37, λ/4 4.18, compression λ₀/λ = n′ 7.3118, 59.75
+    cycles/m (not β 375.45); free-space-λ 122.36 mm,
+    missing-2π 2.66 mm, lossless-λ 16.86 mm near-miss.
+
+38. Exercise AJ (Advance 105): grade a wavelength-in-medium
+    report by signature with `grade_wavelength_in_medium(...)`
+    — see `docs/cocalc-exercise-wavelength-in-medium-grading.md`.
+    The full (λ, λ/2, λ/4, compression, cycles/m, α) sextuple
+    for muscle 2.45 GHz separates the near pair lossless
+    16.8558 beside σ-as-ε″ 16.8535 mm only on α (0 beside
+    6.1529 Np/m); UNKNOWN means log both input sets, never
+    force a diagnosis.
+
+39. Exercise AK (Advance 108): recompute phase delay, period T,
+    and free-space wavenumber k₀ in Python with `calculate(...)`
+    — see `docs/cocalc-exercise-phase-delay.md`. Muscle at
+    2.45 GHz must match the browser node: delay 24.3895 ns/m
+    = 24.3895 ps/mm, k₀ 51.3482 rad/m, T 0.4082 ns, λ/vp = T;
+    k₀/T tissue-invariant, free-space delay 3.3356 ns/m,
+    lossless 24.2150 beside σ-as-ε″ 24.2183 ns/m, group delay
+    UNAVAILABLE from a single cited point.
+
+40. Exercise AL (Advance 111): grade a phase-delay report by
+    signature with `grade_phase_delay(...)`
+    — see `docs/cocalc-exercise-phase-delay-grading.md`. The full
+    (delay ns/m, delay ps/mm, k₀, T, λ/vp, α) sextuple for muscle
+    2.45 GHz separates the near pair lossless 24.2150 beside
+    σ-as-ε″ 24.2183 ns/m only on α (0 beside 6.1529 Np/m);
+    UNKNOWN means log both input sets, never force a diagnosis.

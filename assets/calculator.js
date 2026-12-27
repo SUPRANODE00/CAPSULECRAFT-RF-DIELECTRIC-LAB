@@ -147,6 +147,19 @@
       // on beta only -- not a measured phase, delay, or dose.
       slowingFactor: C0 / phaseVelocity,
       phaseAdvanceDegPerMm: beta * 0.001 * 180 / Math.PI,
+      // Advance 107: free-space wavenumber k0 = omega/c, period
+      // T = 1/f, and phase delay 1/vp = beta/omega = n'/c per metre
+      // (per mm the ps digits equal the ns/m digits). One wavelength
+      // takes exactly one period: lambda/vp = T at every point.
+      // Phase delay only -- group delay needs d(beta)/d(omega) and
+      // stays UNAVAILABLE from a single cited point; no signal or
+      // arrival time, dose, or safe depth is claimed.
+      freeSpaceWavenumberRadPerM: omega / C0,
+      periodS: 1 / f,
+      phaseDelayPerMetreS: 1 / phaseVelocity,
+      phaseDelayPerMmS: 1 / phaseVelocity / 1000,
+      phaseDelayPerWavelengthS: wavelengthInMediumM / phaseVelocity,
+      phaseDelayFreeSpacePerMetreS: 1 / C0,
       intrinsicImpedanceMagnitudeOhm: intrinsicImpedanceMagnitude,
       intrinsicImpedanceRealOhm: intrinsicImpedanceMagnitude * Math.cos(intrinsicImpedancePhaseRad),
       intrinsicImpedanceImagOhm: intrinsicImpedanceMagnitude * Math.sin(intrinsicImpedancePhaseRad),

@@ -611,7 +611,73 @@
     bone 35.96 &gt; skin 19.66 &gt; muscle 16.74 &gt; blood
     15.84 mm against λ₀ 122.36 mm, compression λ₀/λ = n′
     (muscle 7.3118), muscle λ/2 8.37 mm, λ/4 4.18 mm,
-    59.75 cycles/m (not β = 375.45 rad/m).</p>
+    59.75 cycles/m (not β = 375.45 rad/m).
+    Then recompute it in CoCalc:
+    <code>docs/cocalc-exercise-wavelength-in-medium.md</code>
+    (Advance 102, Exercise AI) — Python second node must match:
+    muscle λ 16.74 mm, λ/2 8.37, λ/4 4.18, compression 7.3118,
+    59.75 cycles/m; free-space-λ 122.36 mm and missing-2π
+    2.66 mm fail.
+    Then score the ordering:
+    <code>docs/assessment-wavelength-in-medium.md</code>
+    (Advance 103) — λ fat 53.10 &gt; bone 35.96 &gt; skin 19.66
+    &gt; muscle 16.74 &gt; blood 15.84 mm, compression and
+    cycles/m reverse it exactly, skin/muscle λ ratio 1.1747
+    against α ratio 0.9857, sweep λ ratio 6.038 not 6.444, and
+    β 375.45 filed as cycles/m fails.
+    λ looks wrong? Diagnose by signature:
+    <code>docs/troubleshooting-wavelength-in-medium.md</code>
+    (Advance 104) — λ₀ 122.36 mm filed as λ, missing-2π 2.66 mm,
+    lossless 16.86 beside σ-as-ε″ 16.85 mm separating only on
+    ε″/tan δ/α, |N| 16.62, ε′-as-n′ 2.32, κ-as-n′ 140.17 mm
+    longer than λ₀, and compression/cycles ranked with λ.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-wavelength-in-medium-grading.md</code>
+    (Advance 105, Exercise AJ) — 23 signatures for muscle
+    2.45 GHz; the near pair lossless λ 16.8558 beside σ-as-ε″
+    16.8535 mm separates only on α (0 beside 6.1529 Np/m) in
+    the full (λ, λ/2, λ/4, compression, cycles/m, α) sextuple,
+    and mixed or averaged sextuples stay UNKNOWN.
+    Then score the UNKNOWN cases:
+    <code>docs/assessment-wavelength-in-medium-unknown-cases.md</code>
+    (Advance 106) — rounding grades CORRECT, a lossless λ 16.8558 mm
+    beside the correct derived fields and a CORRECT/LOSSLESS_LAMBDA
+    average stay UNKNOWN, and widening the λ tolerance to merge
+    lossless-λ into CORRECT fails while α is filed.
+    Then read the timing:
+    <code>docs/phase-delay.md</code>
+    (Advance 107) — phase delay 1/vp = n′/c; at 2.45 GHz blood
+    25.7634 &gt; muscle 24.3895 &gt; skin 20.7616 &gt; bone
+    11.3494 &gt; fat 7.6869 ns/m against free space 3.3356 ns/m,
+    k₀ = 51.3482 rad/m and period T = 0.4082 ns the same for every
+    tissue, λ/vp = T exactly, and group delay UNAVAILABLE from a
+    single cited point.
+    Then recompute it in CoCalc:
+    <code>docs/cocalc-exercise-phase-delay.md</code>
+    (Advance 108, Exercise AK) — Python second node must match:
+    muscle delay 24.3895 ns/m = 24.3895 ps/mm, k₀ 51.3482 rad/m,
+    T 0.4082 ns, λ/vp = T; free-space delay 3.3356 ns/m and
+    group-delay claims fail.
+    Then score the ordering:
+    <code>docs/assessment-phase-delay.md</code>
+    (Advance 109) — delay blood 25.7634 &gt; muscle 24.3895 &gt;
+    skin 20.7616 &gt; bone 11.3494 &gt; fat 7.6869 ns/m, vp
+    reverses it, λ/vp = T = 0.4082 ns orders nothing, and k₀/T
+    varying by tissue, a 6.444 sweep ratio for delay, or a
+    group-delay claim all fail.
+    Then diagnose by signature:
+    <code>docs/troubleshooting-phase-delay.md</code>
+    (Advance 110) — delay 3.3356 free-space, 24.2150 lossless
+    beside 24.2183 σ-as-ε″ (separate on α), 24.5627 |N|,
+    175.7883 ε′-as-n′, T 0.0650/2.5646 2π slips, k₀ 375.45
+    β-as-k₀; group-delay and scaled blood 5.8 GHz claims fail.
+    Then grade a report by signature:
+    <code>docs/cocalc-exercise-phase-delay-grading.md</code>
+    (Advance 111, Exercise AL) — grade the (delay ns/m, delay
+    ps/mm, k₀, T, λ/vp, α) sextuple for muscle 2.45 GHz;
+    lossless 24.2150 beside σ-as-ε″ 24.2183 ns/m separates only
+    on α (0 beside 6.1529), and mixed or averaged sextuples stay
+    UNKNOWN.</p>
   </section>
 
   <section class="panel" aria-labelledby="trouble">

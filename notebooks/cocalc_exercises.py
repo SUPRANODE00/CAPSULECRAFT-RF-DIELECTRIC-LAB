@@ -135,6 +135,29 @@ def calculate(frequency_hz, eps_r, conductivity):
     # Ordering follows tan delta, not alpha. Model quantity at one
     # cited point -- not a dose/safe depth/shielding specification.
     alpha_lambda = alpha * (2 * math.pi / beta)
+    # Exercise AI (Advance 102): wavelength in the medium in
+    # Python, second node for Advance 101. lambda = 2*pi/beta =
+    # lambda0/n'; half/quarter are exact fractions (model lengths
+    # only, never a build/exposure thickness); compression
+    # lambda0/lambda = beta/k0 = n'; cycles per metre 1/lambda =
+    # beta/(2*pi), NOT beta. Lossless lambda = lambda0/sqrt(eps')
+    # is the near-miss (muscle 16.856 vs 16.735 mm). Model
+    # quantity at one cited point -- not a dose/safe depth.
+    wavelength_medium = 2 * math.pi / beta
+    wavelength_free_space = C0 / frequency_hz
+    # Exercise AK (Advance 108): phase delay / period / k0 in
+    # Python, second node for Advance 107. k0 = omega/c, T = 1/f
+    # (both tissue-invariant at one frequency); phase delay per
+    # metre 1/vp = beta/omega = n'/c, per mm the same digits in
+    # ps/mm, per wavelength lambda/vp = T exactly; free-space
+    # delay 1/c. Identities beta = n'*k0, alpha = kappa*k0.
+    # Phase delay is not group delay: group delay UNAVAILABLE
+    # from a single cited point, never finite-differenced.
+    # Model quantity at one cited point -- not a dose/safe depth/
+    # signal-arrival time.
+    free_space_wavenumber = omega / C0
+    period = 1 / frequency_hz
+    phase_delay_per_metre = 1 / vp
     # Exercise Q (Advance 48): loss tangent in Python, second node
     # for Advance 47. tan delta = eps''/eps' (dimensionless; eps''
     # first, never sigma/eps'); loss angle atan(tan delta) in
@@ -186,6 +209,18 @@ def calculate(frequency_hz, eps_r, conductivity):
         "power_remaining_after_one_wavelength": math.exp(-2 * alpha_lambda),
         "skin_depth_in_wavelengths": (1 / alpha_lambda
                                       if alpha_lambda > 0 else math.inf),
+        "wavelength_free_space_m": wavelength_free_space,
+        "half_wavelength_in_medium_m": wavelength_medium / 2,
+        "quarter_wavelength_in_medium_m": wavelength_medium / 4,
+        "wavelength_compression_ratio": (wavelength_free_space
+                                         / wavelength_medium),
+        "cycles_per_metre": 1 / wavelength_medium,
+        "free_space_wavenumber_rad_per_m": free_space_wavenumber,
+        "period_s": period,
+        "phase_delay_per_metre_s": phase_delay_per_metre,
+        "phase_delay_per_mm_s": phase_delay_per_metre / 1000,
+        "phase_delay_per_wavelength_s": wavelength_medium / vp,
+        "phase_delay_free_space_per_metre_s": 1 / C0,
     }
 
 
@@ -1036,6 +1071,134 @@ def grade_attenuation_per_wavelength(np_per_lambda, db_per_lambda,
                 power_left_percent, delta_in_wavelengths)
     tolerances = (np_tol, db_tol, percent_tol, percent_tol, delta_tol)
     for signature in ATTENUATION_PER_WAVELENGTH_SIGNATURES:
+        if all(_field_matches(value, sig, tol)
+               for value, sig, tol in zip(reported, signature[1:],
+                                          tolerances)):
+            return signature[0]
+    return "UNKNOWN_LOG_BOTH_INPUT_SETS"
+
+
+# Exercise AJ (Advance 105): grade a wavelength-in-medium report
+# (lambda mm, lambda/2 mm, lambda/4 mm, compression, cycles/m,
+# alpha Np/m) for cited muscle 2.45 GHz. Signatures are the
+# Advance 104 troubleshooting values recomputed from the cited
+# point; each carries the derived fields its filed lambda implies
+# and the alpha its filed loss model implies, except the one-field
+# slips (BETA_AS_CYCLES, COMPRESSION_INVERTED,
+# COMPRESSION_CYCLES_SWAPPED) which keep the correct lambda set
+# with one wrong derived field -- so a wrong lambda beside correct
+# derived fields is mixed and stays UNKNOWN. Alpha is filed
+# because LOSSLESS_LAMBDA 16.8558 beside SIGMA_AS_EPS_PP 16.8535
+# mm separates only on alpha (0 beside 6.1529), never lambda
+# alone. Absolute tolerances: lambda/half/quarter 0.01 mm,
+# compression 0.005, cycles/m 0.05, alpha 0.05. Mixed/averaged/
+# near-miss/nan is UNKNOWN: log both input sets, never force a
+# diagnosis. Blood 5.8 GHz stays UNAVAILABLE, not graded.
+WAVELENGTH_SIGNATURES = [
+    ("CORRECT", 16.7352, 8.3676, 4.1838, 7.3118, 59.7542, 44.8257),
+    ("FREE_SPACE_LAMBDA", 122.3643, 61.1821, 30.5911, 1.0000, 8.1723, 44.8257),
+    ("MISSING_2PI", 2.6635, 1.3317, 0.6659, 45.9413, 375.4466, 44.8257),
+    ("EXTRA_2PI", 105.1505, 52.5753, 26.2876, 1.1637, 9.5102, 44.8257),
+    ("LOSSLESS_LAMBDA", 16.8558, 8.4279, 4.2139, 7.2595, 59.3268, 0.0000),
+    ("SIGMA_AS_EPS_PP", 16.8535, 8.4268, 4.2134, 7.2605, 59.3348, 6.1529),
+    ("DOUBLE_COUNT", 16.4060, 8.2030, 4.1015, 7.4585, 60.9534, 87.8875),
+    ("MAGNITUDE_N", 16.6172, 8.3086, 4.1543, 7.3637, 60.1786, 44.8257),
+    ("EPS_PRIME_AS_N", 2.3219, 1.1610, 0.5805, 52.7000, 430.6813, 44.8257),
+    ("KAPPA_AS_N", 140.1693, 70.0847, 35.0423, 0.8730, 7.1342, 44.8257),
+    ("HALF_AS_LAMBDA", 8.3676, 4.1838, 2.0919, 14.6236, 119.5084, 44.8257),
+    ("QUARTER_AS_LAMBDA", 4.1838, 2.0919, 1.0460, 29.2471, 239.0167, 44.8257),
+    ("DELTA_AS_LAMBDA", 22.3086, 11.1543, 5.5772, 5.4851, 44.8257, 44.8257),
+    ("BETA_AS_CYCLES", 16.7352, 8.3676, 4.1838, 7.3118, 375.4466, 44.8257),
+    ("COMPRESSION_INVERTED", 16.7352, 8.3676, 4.1838, 0.1368, 59.7542, 44.8257),
+    ("COMPRESSION_CYCLES_SWAPPED", 16.7352, 8.3676, 4.1838, 59.7542, 7.3118, 44.8257),
+    ("CM_AS_MM", 1.6735, 0.8368, 0.4184, 73.1178, 597.5418, 44.8257),
+    ("LAMBDA_MM_AS_M", 16735.2296, 8367.6148, 4183.8074, 0.0073, 0.0598, 44.8257),
+    ("WRONG_POINT_0_90_GHZ", 44.2812, 22.1406, 11.0703, 7.5224, 22.5830, 23.5380),
+    ("WRONG_POINT_5_80_GHZ", 7.3337, 3.6668, 1.8334, 7.0481, 136.3568, 132.6135),
+    ("WRONG_TISSUE_SKIN", 19.6595, 9.8297, 4.9149, 6.2242, 50.8660, 44.1846),
+    ("WRONG_TISSUE_BLOOD", 15.8427, 7.9214, 3.9607, 7.7237, 63.1205, 61.9455),
+    ("GHZ_AS_MHZ", 1528.4313, 764.2156, 382.1078, 80.0587, 0.6543, 4.0939),
+]
+
+
+def grade_wavelength_in_medium(lambda_mm, half_lambda_mm,
+                               quarter_lambda_mm, compression,
+                               cycles_per_metre, alpha_np_per_m,
+                               lambda_tol=0.01, compression_tol=0.005,
+                               cycles_tol=0.05, alpha_tol=0.05):
+    """Return the signature name matching a reported (lambda mm,
+    lambda/2 mm, lambda/4 mm, compression, cycles/m, alpha Np/m)
+    sextuple for muscle at 2.45 GHz within the absolute tolerances
+    on every field, else UNKNOWN_LOG_BOTH_INPUT_SETS. A nan field
+    never matches."""
+    reported = (lambda_mm, half_lambda_mm, quarter_lambda_mm,
+                compression, cycles_per_metre, alpha_np_per_m)
+    tolerances = (lambda_tol, lambda_tol, lambda_tol,
+                  compression_tol, cycles_tol, alpha_tol)
+    for signature in WAVELENGTH_SIGNATURES:
+        if all(_field_matches(value, sig, tol)
+               for value, sig, tol in zip(reported, signature[1:],
+                                          tolerances)):
+            return signature[0]
+    return "UNKNOWN_LOG_BOTH_INPUT_SETS"
+
+
+# Exercise AL (Advance 111): grade a phase-delay report (delay
+# ns/m, delay ps/mm, k0 rad/m, period T ns, delay per wavelength
+# lambda/vp ns, alpha Np/m) for cited muscle 2.45 GHz. Signatures
+# are the Advance 110 troubleshooting values recomputed from the
+# cited point; each carries the fields its filed error implies,
+# except the one-field slips (PER_WAVELENGTH_AS_PER_METRE,
+# PERIOD_MISSING_2PI, PERIOD_EXTRA_2PI, BETA_AS_K0, CYCLES_AS_K0,
+# PS_PER_CM_AS_NS_PER_M, PS_PER_MM_1000X) which keep the correct
+# set with one wrong field -- so a wrong delay beside correct
+# derived fields is mixed and stays UNKNOWN. Alpha is filed
+# because LOSSLESS_DELAY 24.2150 beside SIGMA_AS_EPS_PP 24.2183
+# ns/m separates only on alpha (0 beside 6.1529), never delay
+# alone. Absolute tolerances: delay 0.01, k0 0.05, T/lambda-vp
+# 0.005, alpha 0.05. Mixed/averaged/near-miss/nan is UNKNOWN:
+# log both input sets, never force a diagnosis. Group delay and
+# blood 5.8 GHz stay UNAVAILABLE, not graded.
+PHASE_DELAY_SIGNATURES = [
+    ("CORRECT", 24.3895, 24.3895, 51.3482, 0.4082, 0.4082, 44.8257),
+    ("FREE_SPACE_DELAY", 3.3356, 3.3356, 51.3482, 0.4082, 0.4082, 44.8257),
+    ("LOSSLESS_DELAY", 24.2150, 24.2150, 51.3482, 0.4082, 0.4082, 0.0000),
+    ("SIGMA_AS_EPS_PP", 24.2183, 24.2183, 51.3482, 0.4082, 0.4082, 6.1529),
+    ("MAGNITUDE_N", 24.5627, 24.5627, 51.3482, 0.4082, 0.4082, 44.8257),
+    ("DOUBLE_COUNT", 24.8790, 24.8790, 51.3482, 0.4082, 0.4082, 87.8875),
+    ("EPS_PRIME_AS_N", 175.7883, 175.7883, 51.3482, 0.4082, 0.4082, 44.8257),
+    ("KAPPA_AS_N", 2.9119, 2.9119, 51.3482, 0.4082, 0.4082, 44.8257),
+    ("INVERTED_N", 0.4562, 0.4562, 51.3482, 0.4082, 0.4082, 44.8257),
+    ("PER_WAVELENGTH_AS_PER_METRE", 0.4082, 24.3895, 51.3482, 0.4082, 0.4082, 44.8257),
+    ("PERIOD_MISSING_2PI", 24.3895, 24.3895, 51.3482, 0.0650, 0.4082, 44.8257),
+    ("PERIOD_EXTRA_2PI", 24.3895, 24.3895, 51.3482, 2.5646, 0.4082, 44.8257),
+    ("BETA_AS_K0", 24.3895, 24.3895, 375.4466, 0.4082, 0.4082, 44.8257),
+    ("CYCLES_AS_K0", 24.3895, 24.3895, 8.1723, 0.4082, 0.4082, 44.8257),
+    ("PS_PER_CM_AS_NS_PER_M", 243.8946, 24.3895, 51.3482, 0.4082, 0.4082, 44.8257),
+    ("PS_PER_MM_1000X", 24.3895, 24389.4632, 51.3482, 0.4082, 0.4082, 44.8257),
+    ("WRONG_POINT_0_90_GHZ", 25.0922, 25.0922, 18.8626, 1.1111, 1.1111, 23.5380),
+    ("WRONG_POINT_5_80_GHZ", 23.5098, 23.5098, 121.5590, 0.1724, 0.1724, 132.6135),
+    ("WRONG_TISSUE_SKIN", 20.7616, 20.7616, 51.3482, 0.4082, 0.4082, 44.1846),
+    ("WRONG_TISSUE_BLOOD", 25.7634, 25.7634, 51.3482, 0.4082, 0.4082, 61.9455),
+    ("GHZ_AS_MHZ", 267.0472, 267.0472, 0.0513, 408.1633, 408.1633, 4.0939),
+]
+
+
+def grade_phase_delay(delay_ns_per_m, delay_ps_per_mm,
+                      k0_rad_per_m, period_ns,
+                      delay_per_wavelength_ns, alpha_np_per_m,
+                      delay_tol=0.01, k0_tol=0.05,
+                      period_tol=0.005, alpha_tol=0.05):
+    """Return the signature name matching a reported (delay ns/m,
+    delay ps/mm, k0 rad/m, T ns, lambda/vp ns, alpha Np/m)
+    sextuple for muscle at 2.45 GHz within the absolute
+    tolerances on every field, else UNKNOWN_LOG_BOTH_INPUT_SETS.
+    A nan field never matches."""
+    reported = (delay_ns_per_m, delay_ps_per_mm, k0_rad_per_m,
+                period_ns, delay_per_wavelength_ns, alpha_np_per_m)
+    tolerances = (delay_tol, delay_tol, k0_tol,
+                  period_tol, period_tol, alpha_tol)
+    for signature in PHASE_DELAY_SIGNATURES:
         if all(_field_matches(value, sig, tol)
                for value, sig, tol in zip(reported, signature[1:],
                                           tolerances)):
@@ -2145,6 +2308,147 @@ def main():
                                             np_tol=0.006, db_tol=0.10,
                                             percent_tol=0.30,
                                             delta_tol=0.015) == "CORRECT"
+    # Exercise AI self-checks: wavelength in the medium matches
+    # browser node; lambda ordering reverses beta/n', cycles/m
+    # follows beta; identities compression = n', cycles*2*pi =
+    # beta, half/quarter exact; sweep ratio 6.038 not 6.444;
+    # lossless lambda near-miss separates at 3 decimals.
+    ai_pts = [(5.28, 0.11, 53.0983), (11.4, 0.39, 35.9634),
+              (38, 1.46, 19.6595), (52.7, 1.74, 16.7352),
+              (58.2, 2.54, 15.8427)]
+    ai_rows = [calculate(2.45e9, e, sg) for e, sg, _ in ai_pts]
+    for r, (_, _, mm_exp) in zip(ai_rows, ai_pts):
+        assert abs(r["wavelength_in_medium_m"] * 1000 - mm_exp) < 0.001, r
+        assert abs(r["half_wavelength_in_medium_m"] * 2
+                   - r["wavelength_in_medium_m"]) < 1e-15, r
+        assert abs(r["quarter_wavelength_in_medium_m"] * 4
+                   - r["wavelength_in_medium_m"]) < 1e-15, r
+        assert abs(r["wavelength_compression_ratio"]
+                   - r["refractive_index_real"]) < 1e-6, r
+        assert abs(r["cycles_per_metre"] * 2 * math.pi
+                   - r["phase_constant_rad_per_m"]) < 1e-9, r
+        assert abs(r["wavelength_free_space_m"] * 1000 - 122.3643) < 0.001, r
+    assert all(ai_rows[i]["wavelength_in_medium_m"]
+               > ai_rows[i + 1]["wavelength_in_medium_m"]
+               for i in range(4))
+    assert all(ai_rows[i]["cycles_per_metre"]
+               < ai_rows[i + 1]["cycles_per_metre"] for i in range(4))
+    ai_m = ai_rows[3]
+    assert abs(ai_m["half_wavelength_in_medium_m"] * 1000 - 8.3676) < 0.001
+    assert abs(ai_m["quarter_wavelength_in_medium_m"] * 1000 - 4.1838) < 0.001
+    assert abs(ai_m["wavelength_compression_ratio"] - 7.3118) < 0.001
+    assert abs(ai_m["cycles_per_metre"] - 59.7542) < 0.001
+    assert abs(ai_rows[0]["wavelength_in_medium_m"]
+               / ai_rows[4]["wavelength_in_medium_m"] - 3.3516) < 0.001
+    ai_sweep = [(0.90, 55.03, 0.94, 44.2812), (1.80, 53.55, 1.34, 22.5868),
+                (2.45, 52.7, 1.74, 16.7352), (3.00, 52.06, 2.14, 13.7476),
+                (5.80, 48.485, 4.962, 7.3337)]
+    ai_vals = []
+    for ghz, e, sg, exp in ai_sweep:
+        r = calculate(ghz * 1e9, e, sg)
+        assert abs(r["wavelength_in_medium_m"] * 1000 - exp) < 0.001, r
+        ai_vals.append(r["wavelength_in_medium_m"])
+    assert abs(ai_vals[0] / ai_vals[4] - 6.038) < 0.005
+    # Error signatures: missing 2*pi, lossless near-miss.
+    assert abs(1000 / ai_m["phase_constant_rad_per_m"] - 2.6635) < 0.001
+    ai_lossless = calculate(2.45e9, 52.7, 0)
+    assert abs(ai_lossless["wavelength_in_medium_m"] * 1000 - 16.8558) < 0.001
+    assert abs(ai_lossless["wavelength_compression_ratio"]
+               - math.sqrt(52.7)) < 1e-6
+    print("exercise AI wavelength-in-medium self-check PASS (muscle lambda 16.74 mm, lambda/2 8.37, lambda/4 4.18, compression 7.3118, 59.75 cycles/m)")
+    # Exercise AJ self-checks: each signature grades to itself;
+    # rounding is CORRECT; mixed/averaged/nan UNKNOWN; near pair
+    # lossless/sigma-as-epspp separates only on alpha.
+    for sig in WAVELENGTH_SIGNATURES:
+        assert grade_wavelength_in_medium(*sig[1:]) == sig[0], sig[0]
+    assert grade_wavelength_in_medium(16.74, 8.37, 4.18, 7.31, 59.75, 44.83) == "CORRECT"
+    assert grade_wavelength_in_medium(16.8558, 8.3676, 4.1838, 7.3118, 59.7542, 44.8257) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_wavelength_in_medium(16.7955, 8.3978, 4.1989, 7.2857, 59.5405, 22.4129) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_wavelength_in_medium(math.nan, 8.3676, 4.1838, 7.3118, 59.7542, 44.8257) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_wavelength_in_medium(16.8558, 8.4279, 4.2139, 7.2595, 59.3268, 0.0) == "LOSSLESS_LAMBDA"
+    assert grade_wavelength_in_medium(16.8535, 8.4268, 4.2134, 7.2605, 59.3348, 6.1529) == "SIGMA_AS_EPS_PP"
+    # Widening lambda alone cannot merge lossless into CORRECT
+    # while alpha is filed (0 beside 44.8257).
+    assert grade_wavelength_in_medium(16.8558, 8.4279, 4.2139, 7.2595, 59.3268, 0.0,
+                                      lambda_tol=0.13) == "LOSSLESS_LAMBDA"
+    print("exercise AJ wavelength-in-medium grading self-check PASS (23 signatures + UNKNOWN gate)")
+    # Exercise AK self-checks: phase delay matches browser node;
+    # delay ordering follows n'/beta (reverse of lambda), k0 and
+    # T tissue-invariant; identities beta = n'*k0, alpha =
+    # kappa*k0, lambda/vp = T, delay/free-space = n'; sweep k0
+    # ratio 6.444 but delay ratio 1.0673; lossless/sigma near pair.
+    ak_pts = [(58.2, 2.54, 25.7634), (52.7, 1.74, 24.3895),
+              (38, 1.46, 20.7616), (11.4, 0.39, 11.3494),
+              (5.28, 0.11, 7.6869)]
+    ak_rows = [calculate(2.45e9, e, sg) for e, sg, _ in ak_pts]
+    for r, (_, _, ns_exp) in zip(ak_rows, ak_pts):
+        assert abs(r["phase_delay_per_metre_s"] * 1e9 - ns_exp) < 0.001, r
+        assert abs(r["phase_delay_per_mm_s"] * 1e12 - ns_exp) < 0.001, r
+        assert abs(r["free_space_wavenumber_rad_per_m"] - 51.3482) < 0.001, r
+        assert abs(r["period_s"] * 1e9 - 0.4082) < 0.001, r
+        assert abs(r["phase_delay_per_wavelength_s"]
+                   - r["period_s"]) < 1e-18, r
+        assert abs(r["refractive_index_real"]
+                   * r["free_space_wavenumber_rad_per_m"]
+                   - r["phase_constant_rad_per_m"]) < 1e-6, r
+        assert abs(r["extinction_coefficient"]
+                   * r["free_space_wavenumber_rad_per_m"]
+                   - r["attenuation_np_per_m"]) < 1e-6, r
+        assert abs(r["phase_delay_per_metre_s"]
+                   / r["phase_delay_free_space_per_metre_s"]
+                   - r["refractive_index_real"]) < 1e-6, r
+    assert all(ak_rows[i]["phase_delay_per_metre_s"]
+               > ak_rows[i + 1]["phase_delay_per_metre_s"]
+               for i in range(4))
+    ak_m = ak_rows[1]
+    assert abs(ak_m["phase_delay_free_space_per_metre_s"] * 1e9
+               - 3.3356) < 0.001
+    assert abs(ak_rows[0]["phase_delay_per_metre_s"]
+               / ak_rows[1]["phase_delay_per_metre_s"] - 1.0563) < 0.001
+    assert abs(ak_rows[0]["phase_delay_per_metre_s"]
+               / ak_rows[4]["phase_delay_per_metre_s"] - 3.3516) < 0.001
+    ak_sweep = [(0.90, 55.03, 0.94, 18.8626, 1.1111, 25.0922),
+                (1.80, 53.55, 1.34, 37.7252, 0.5556, 24.5964),
+                (2.45, 52.7, 1.74, 51.3482, 0.4082, 24.3895),
+                (3.00, 52.06, 2.14, 62.8754, 0.3333, 24.2467),
+                (5.80, 48.485, 4.962, 121.5590, 0.1724, 23.5098)]
+    ak_k0, ak_delay = [], []
+    for ghz, e, sg, k0_exp, t_exp, d_exp in ak_sweep:
+        r = calculate(ghz * 1e9, e, sg)
+        assert abs(r["free_space_wavenumber_rad_per_m"] - k0_exp) < 0.001, r
+        assert abs(r["period_s"] * 1e9 - t_exp) < 0.001, r
+        assert abs(r["phase_delay_per_metre_s"] * 1e9 - d_exp) < 0.001, r
+        ak_k0.append(r["free_space_wavenumber_rad_per_m"])
+        ak_delay.append(r["phase_delay_per_metre_s"])
+    assert abs(ak_k0[4] / ak_k0[0] - 6.444) < 0.005
+    assert abs(ak_delay[0] / ak_delay[4] - 1.0673) < 0.001
+    # Error signatures: lossless/sigma near pair, period slips.
+    ak_lossless = calculate(2.45e9, 52.7, 0)
+    assert abs(ak_lossless["phase_delay_per_metre_s"] * 1e9
+               - 24.2150) < 0.001
+    assert ak_lossless["attenuation_np_per_m"] == 0
+    # sigma filed as eps'': eps'' = 1.74, so sigma_eff = 1.74*omega*eps0.
+    ak_sigma = calculate(2.45e9, 52.7, 1.74 * 2 * math.pi * 2.45e9 * EPS0)
+    assert abs(ak_sigma["phase_delay_per_metre_s"] * 1e9 - 24.2183) < 0.001
+    assert abs(1 / (2 * math.pi * 2.45e9) * 1e9 - 0.0650) < 0.001
+    assert abs(2 * math.pi / 2.45 - 2.5646) < 0.001
+    print("exercise AK phase-delay self-check PASS (muscle delay 24.3895 ns/m = 24.3895 ps/mm, k0 51.3482 rad/m, T 0.4082 ns, lambda/vp = T)")
+    # Exercise AL self-checks: each signature grades to itself;
+    # rounding is CORRECT; mixed/averaged/nan UNKNOWN; near pair
+    # lossless/sigma-as-epspp separates only on alpha.
+    for sig in PHASE_DELAY_SIGNATURES:
+        assert grade_phase_delay(*sig[1:]) == sig[0], sig[0]
+    assert grade_phase_delay(24.39, 24.39, 51.35, 0.41, 0.41, 44.83) == "CORRECT"
+    assert grade_phase_delay(24.2150, 24.3895, 51.3482, 0.4082, 0.4082, 44.8257) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_phase_delay(24.3023, 24.3023, 51.3482, 0.4082, 0.4082, 22.4129) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_phase_delay(math.nan, 24.3895, 51.3482, 0.4082, 0.4082, 44.8257) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_phase_delay(24.2150, 24.2150, 51.3482, 0.4082, 0.4082, 0.0) == "LOSSLESS_DELAY"
+    assert grade_phase_delay(24.2183, 24.2183, 51.3482, 0.4082, 0.4082, 6.1529) == "SIGMA_AS_EPS_PP"
+    # Widening delay alone cannot merge lossless into CORRECT
+    # while alpha is filed (0 beside 44.8257).
+    assert grade_phase_delay(24.2150, 24.2150, 51.3482, 0.4082, 0.4082, 0.0,
+                             delay_tol=0.20) == "LOSSLESS_DELAY"
+    print("exercise AL phase-delay grading self-check PASS (21 signatures + UNKNOWN gate)")
     for label, f, eps_r, sigma, rho, source in POINTS:
         r = calculate(f, eps_r, sigma)
         print(

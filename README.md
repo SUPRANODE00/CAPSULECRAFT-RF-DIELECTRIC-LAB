@@ -174,6 +174,16 @@ Example real point: muscle at 2.45 GHz, ε′ 52.7, σ 1.74 S/m, ρ 1090 kg/m³
 | CoCalc Exercise AH: grade attenuation-per-wavelength signatures (Advance 99) | `docs/cocalc-exercise-attenuation-per-wavelength-grading.md` |
 | Assessment item: Exercise AH UNKNOWN cases (Advance 100) | `docs/assessment-attenuation-per-wavelength-unknown-cases.md` |
 | Wavelength in the medium λ = 2π/β, λ/2, λ/4, compression (Advance 101) | `docs/wavelength-in-medium.md` |
+| CoCalc Exercise AI: wavelength in the medium in Python, second node (Advance 102) | `docs/cocalc-exercise-wavelength-in-medium.md` |
+| Assessment item: wavelength-in-medium ordering (Advance 103) | `docs/assessment-wavelength-in-medium.md` |
+| Troubleshooting case: wavelength-in-medium error signatures (Advance 104) | `docs/troubleshooting-wavelength-in-medium.md` |
+| CoCalc Exercise AJ: grade wavelength-in-medium signatures (Advance 105) | `docs/cocalc-exercise-wavelength-in-medium-grading.md` |
+| Assessment item: Exercise AJ UNKNOWN cases (Advance 106) | `docs/assessment-wavelength-in-medium-unknown-cases.md` |
+| Phase delay, period T, free-space wavenumber k₀ (Advance 107) | `docs/phase-delay.md` |
+| CoCalc Exercise AK: phase delay in Python, second node (Advance 108) | `docs/cocalc-exercise-phase-delay.md` |
+| Assessment item: phase-delay ordering (Advance 109) | `docs/assessment-phase-delay.md` |
+| Troubleshooting case: phase-delay error signatures (Advance 110) | `docs/troubleshooting-phase-delay.md` |
+| CoCalc Exercise AL: grade phase-delay signatures (Advance 111) | `docs/cocalc-exercise-phase-delay-grading.md` |
 | Python model on cited data only, JSON report (Advance 4) | `models/real_dielectric_lab.py` |
 | Health / mode declaration | `health.json` |
 | Calculator + real-data tests | `tests/test_calculator.js` |

@@ -191,6 +191,36 @@ beside the correct derived fields, and widening the Np/λ ±0.0005 /
 dB/λ ±0.05 / field-power ±0.05 / δ/λ ±0.005 tolerances to merge
 LOSSLESS_LAMBDA into CORRECT all fail.
 
+Thirty-third worked item: `docs/assessment-wavelength-in-medium.md`
+(Advance 103) scores wavelength-in-medium ordering — filing the λ
+ranking for compression/cycles (both reverse it exactly), reading λ
+off the α near-tie (skin/muscle λ ratio 1.1747 vs α ratio 0.9857),
+the free-space-λ 122.36 / missing-2π 2.66 / lossless-λ 16.86 /
+|N| 16.62 / ε′-as-n′ 2.32 / λ/2-as-λ 8.37 slips, β 375.45 filed as
+cycles/m, the 1/f sweep ratio 6.444 for 6.038, an interpolated
+uncited-frequency λ, averaging disagreeing nodes, a scaled blood
+5.8 GHz λ, or calling λ/4 a safe depth/build thickness all fail.
+
+Thirty-fourth worked item: `docs/assessment-wavelength-in-medium-unknown-cases.md`
+(Advance 106) scores Exercise AJ UNKNOWN handling — forced labels,
+averaging CORRECT with LOSSLESS_LAMBDA, filing the lossless λ
+16.8558 mm beside the correct derived fields, and widening the
+λ/λ/2/λ/4 ±0.01 mm / compression ±0.005 / cycles/m ±0.05 /
+α ±0.05 tolerances to merge LOSSLESS_LAMBDA (or SIGMA_AS_EPS_PP,
+λ 0.0023 mm away) into CORRECT all fail.
+
+Thirty-fifth worked item: `docs/assessment-phase-delay.md`
+(Advance 109) scores phase-delay ordering — filing the delay
+ranking for vp (reverses it) or λ/vp (= T = 0.4082 ns, orders
+nothing), reading delay off the α near-tie (skin/muscle delay ratio
+0.8513 vs α ratio 0.9857), k₀ or T varying by tissue, the
+free-space 3.3356 / lossless 24.2150 / σ-as-ε″ 24.2183 / |N| 24.5627
+/ ε′-as-n′ 175.7883 / double-count 24.8790 slips, β 375.45 filed as
+k₀, the 1/f sweep ratio 6.444 for 1.0673, a finite-difference group
+delay, an interpolated uncited-frequency delay, averaging
+disagreeing nodes, a scaled blood 5.8 GHz delay, or calling delay a
+signal-arrival/safe timing all fail.
+
 Fail conditions at any level: inventing or interpolating a data value,
 presenting a computed estimate as a measurement, committing a credential or
 coordinate, or claiming LIVE/connected where the check shows UNAVAILABLE.

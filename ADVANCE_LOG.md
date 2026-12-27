@@ -2316,3 +2316,221 @@ by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT"
 - Queued advances: verified blood 5.8 GHz point if an authoritative
   tabulated source is found, CoCalc Exercise AI wavelength in the
   medium in Python — each verified before it is called done.
+- 2026-12-27 — Advance 102 (hourly loop, real only): CoCalc Exercise
+  AI wavelength in the medium in Python
+  (`docs/cocalc-exercise-wavelength-in-medium.md` +
+  `wavelength_free_space_m` / `half_wavelength_in_medium_m` /
+  `quarter_wavelength_in_medium_m` /
+  `wavelength_compression_ratio` / `cycles_per_metre` in
+  `notebooks/cocalc_exercises.py` `calculate(...)`, linked
+  index.html + README + cocalc-exercises list) — second node for
+  Advance 101, λ = 2π/β = λ₀/n′; 2.45 GHz fat 53.10 > bone 35.96 >
+  skin 19.66 > muscle 16.74 > blood 15.84 mm vs λ₀ 122.36 mm,
+  muscle λ/2 8.37, λ/4 4.18, compression 7.3118, 59.75 cycles/m
+  (not β 375.45); sweep λ ratio 6.038 not 6.444; lossless-λ
+  16.86 near-miss, missing-2π 2.66. Blood 5.8 GHz stays
+  UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2262/2262 +
+  Python 6/6 + CoCalc self-check PASS incl. Exercise AI, scrub
+  clean. Real endpoint check 2026-12-27 04:36 CST: live Pages
+  console loaded (crawled 2026-12-27 10:36 UTC) serving
+  Advance 101 — Advances 5–101 live; Advance 102 local only,
+  push queued for Erik's approval tap, not claimed live until
+  pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, assessment wavelength-in-medium
+  ordering — each verified before it is called done.
+- 2026-12-27 — Advance 103 (hourly loop, real only): assessment
+  wavelength-in-medium ordering
+  (`docs/assessment-wavelength-in-medium.md`, linked index.html +
+  README + assessment rubric thirty-third worked item) — scores
+  Advances 101–102; λ fat 53.10 > bone 35.96 > skin 19.66 > muscle
+  16.74 > blood 15.84 mm, compression/cycles reverse exactly
+  (fat/blood 3.3516 both directions), skin/muscle λ ratio 1.1747
+  vs α ratio 0.9857, slips λ₀ 122.36 / missing-2π 2.66 / lossless
+  16.86 / |N| 16.62 / ε′-as-n′ 2.32 / λ/2-as-λ 8.37 / β-as-cycles
+  375.45, sweep λ ratio 6.038 not 6.444. Blood 5.8 GHz stays
+  UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2282/2282 +
+  Python 6/6 + CoCalc self-check PASS, scrub clean. Real
+  endpoint check 2026-12-27 05:39 CST: live Pages console loaded
+  (crawled 2026-12-27 11:39 UTC) serving Advance 101 — Advances
+  5–101 live; Advances 102–103 local only, push queued for Erik's
+  approval tap, not claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, troubleshooting wavelength-in-medium
+  errors — each verified before it is called done.
+- 2026-12-27 — Advance 104 (hourly loop, real only): troubleshooting
+  wavelength-in-medium errors by signature
+  (`docs/troubleshooting-wavelength-in-medium.md`, linked index.html +
+  README + troubleshooting index) — muscle 2.45 GHz λ 16.74 mm,
+  λ/2 8.37, λ/4 4.18, compression 7.3118, 59.75 cycles/m;
+  signatures λ₀ 122.36, missing-2π 2.66, extra-2π 105.15, lossless
+  16.8558 beside σ-as-ε″ 16.8535 (0.0023 mm apart, separate only on
+  ε″/tan δ/α), double-count 16.41, |N| 16.62, ε′-as-n′ 2.32,
+  κ-as-n′ 140.17 longer than λ₀, δ-as-λ 22.31, inverted compression
+  0.1368, wrong point/tissue, GHz-as-MHz 1.528 m. Blood 5.8 GHz
+  stays UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2314/2314 + Python 6/6
+  + CoCalc self-check PASS, scrub clean. Real endpoint check
+  2026-12-27 06:36 CST: live Pages console loaded (crawled
+  2026-12-27 12:36 UTC) serving Advance 101 — Advances 5–101 live;
+  Advances 102–104 local only, push queued for Erik's approval tap,
+  not claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, CoCalc Exercise AJ grading
+  wavelength-in-medium signatures — each verified before it is
+  called done.
+- 2026-12-27 — Advance 105 (hourly loop, real only): CoCalc Exercise
+  AJ grading wavelength-in-medium signatures
+  (`docs/cocalc-exercise-wavelength-in-medium-grading.md` +
+  `grade_wavelength_in_medium(...)` / `WAVELENGTH_SIGNATURES` in
+  `notebooks/cocalc_exercises.py`, linked index.html + README +
+  cocalc-exercises list) — 23 signatures on the (λ, λ/2, λ/4,
+  compression, cycles/m, α) sextuple for muscle 2.45 GHz; correct
+  16.7352 / 8.3676 / 4.1838 mm, compression 7.3118, 59.7542
+  cycles/m, α 44.8257; near pair lossless 16.8558 beside
+  σ-as-ε″ 16.8535 mm separates only on α (0 beside 6.1529),
+  β-as-cycles 375.4466, κ-as-n′ 140.1693, GHz-as-MHz 1528.4313;
+  rounding CORRECT, mixed/averaged/nan UNKNOWN. Blood 5.8 GHz
+  stays UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2342/2342 + Python
+  6/6 + CoCalc self-check PASS incl. Exercise AJ, scrub clean.
+  Real endpoint check 2026-12-27 07:39 CST: live Pages console
+  loaded (crawled 2026-12-27 13:39 UTC) serving Advance 101 —
+  Advances 5–101 live; Advances 102–105 local only, push queued
+  for Erik's approval tap, not claimed live until pushed and
+  re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, assessment Exercise AJ UNKNOWN
+  cases — each verified before it is called done.
+- 2026-12-27 — Advance 106 (hourly loop, real only): assessment
+  Exercise AJ UNKNOWN cases
+  (`docs/assessment-wavelength-in-medium-unknown-cases.md`, linked
+  index.html + README + rubric thirty-fourth item) — rounding
+  (16.74, 8.37, 4.18, 7.31, 59.75, 44.83) CORRECT; mixed lossless
+  λ 16.8558 beside correct derived fields UNKNOWN; averaged
+  CORRECT/LOSSLESS_LAMBDA (16.7955, 8.3978, 4.1989, 7.2857,
+  59.5405, 22.4129) UNKNOWN; lossless exact grades
+  LOSSLESS_LAMBDA and widening λ to ±0.13 mm cannot merge it into
+  CORRECT while α 0 beside 44.8257 is filed (SIGMA_AS_EPS_PP λ
+  0.0023 mm away); scaled blood 5.8 GHz / λ/4-as-safe-depth fail.
+  Blood 5.8 GHz stays UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2355/2355 + Python
+  6/6 + CoCalc self-check PASS, scrub clean (policy word only).
+  Real endpoint check 2026-12-27 08:37 CST: live Pages console
+  loaded (crawled 2026-12-27 14:37 UTC) serving Advance 101 —
+  Advances 5–101 live; Advances 102–106 local only, push queued
+  for Erik's approval tap, not claimed live until pushed and
+  re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, the next real quantity — each verified
+  before it is called done.
+- 2026-12-27 — Advance 107 (hourly loop, real only): phase delay,
+  period T, free-space wavenumber k₀
+  (`docs/phase-delay.md` + `freeSpaceWavenumberRadPerM`/`periodS`/
+  `phaseDelayPerMetreS`/`phaseDelayPerMmS`/
+  `phaseDelayPerWavelengthS`/`phaseDelayFreeSpacePerMetreS` in
+  `assets/calculator.js`, console row in `assets/app.js`, linked
+  index.html + README) — delay 1/vp = n′/c; 2.45 GHz blood 25.7634 >
+  muscle 24.3895 > skin 20.7616 > bone 11.3494 > fat 7.6869 ns/m vs
+  free space 3.3356, k₀ 51.3482 rad/m and T 0.4082 ns tissue-invariant,
+  λ/vp = T, β = n′k₀, α = κk₀; sweep delay 25.0922 → 23.5098 ns/m
+  (ratio 1.0673) while k₀ ratio 6.444; lossless 24.2150 beside
+  σ-as-ε″ 24.2183 near pair, group delay UNAVAILABLE single point.
+  Blood 5.8 GHz stays UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2409/2409 + Python 6/6
+  + CoCalc self-check PASS, scrub clean. Real endpoint check
+  2026-12-27 09:36 CST: live Pages console loaded (crawled
+  2026-12-27 15:36 UTC) serving Advance 101 — Advances 5–101 live;
+  Advances 102–107 local only, push queued for Erik's approval tap,
+  not claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, CoCalc Exercise AK phase delay in
+  Python — each verified before it is called done.
+- 2026-12-27 — Advance 108 (hourly loop, real only): CoCalc Exercise
+  AK phase delay in Python
+  (`docs/cocalc-exercise-phase-delay.md` +
+  `free_space_wavenumber_rad_per_m`/`period_s`/
+  `phase_delay_per_metre_s`/`phase_delay_per_mm_s`/
+  `phase_delay_per_wavelength_s`/
+  `phase_delay_free_space_per_metre_s` in
+  `notebooks/cocalc_exercises.py` `calculate()`, linked index.html +
+  README + cocalc-exercises list) — second node Advance 107, delay
+  1/vp = n′/c; 2.45 GHz blood 25.7634 > muscle 24.3895 > skin
+  20.7616 > bone 11.3494 > fat 7.6869 ns/m vs free 3.3356, k₀
+  51.3482 rad/m + T 0.4082 ns tissue-invariant, λ/vp = T, β = n′k₀,
+  α = κk₀; sweep k₀ ratio 6.444, delay ratio 1.0673; lossless
+  24.2150 beside σ-as-ε″ 24.2183, group delay UNAVAILABLE. Blood
+  5.8 GHz stays UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2422/2422 + Python 6/6
+  + CoCalc self-check PASS incl. Exercise AK, scrub clean. Real
+  endpoint check 2026-12-27 10:36 CST: live Pages console loaded
+  (crawled 2026-12-27 16:36 UTC) serving Advance 101 — Advances
+  5–101 live; Advances 102–108 local only, push queued for Erik's
+  approval tap, not claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, assessment phase-delay ordering —
+  each verified before it is called done.
+- 2026-12-27 — Advance 109 (hourly loop, real only): assessment
+  phase-delay ordering (`docs/assessment-phase-delay.md`, linked
+  index.html + README + rubric thirty-fifth item) — delay blood
+  25.7634 > muscle 24.3895 > skin 20.7616 > bone 11.3494 > fat
+  7.6869 ns/m vs free 3.3356, vp reverses it, λ/vp = T = 0.4082 ns
+  orders nothing, k₀ 51.3482 rad/m + T tissue-invariant; skin/muscle
+  delay ratio 0.8513 vs α 0.9857, skin β 319.60 = n′k₀; slips
+  3.3356/24.2150/24.2183/24.5627/175.7883/24.8790, T 0.0650/2.5646,
+  β-as-k₀ 375.45; sweep delay ratio 1.0673 not 6.444, group delay
+  UNAVAILABLE. Blood 5.8 GHz stays UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2438/2438 + Python 6/6
+  + CoCalc self-check PASS, scrub clean. Real endpoint check
+  2026-12-27 11:37 CST: live Pages console loaded (crawled
+  2026-12-27 17:37 UTC) serving Advance 101 — Advances 5–101 live;
+  Advances 102–109 local only, push queued for Erik's approval tap,
+  not claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, troubleshooting phase-delay errors —
+  each verified before it is called done.
+- 2026-12-27 — Advance 110 (hourly loop, real only): troubleshooting
+  phase-delay errors by signature
+  (`docs/troubleshooting-phase-delay.md`, linked index.html + README +
+  troubleshooting.md) — muscle 2.45 GHz delay 24.3895 ns/m, k₀
+  51.3482 rad/m, T 0.4082 ns; signatures 3.3356 free-space, 24.2150
+  lossless beside 24.2183 σ-as-ε″ (separate on α), 24.5627 |N|,
+  24.8790 double-count, 175.7883 ε′-as-n′, 2.9120 κ-as-n′, 0.4562
+  inverted, T 0.0650/2.5646 2π slips, k₀ 375.45 β-as-k₀ / 8.1723
+  cycles, unit slips, wrong point/tissue, GHz-as-MHz 267.0472;
+  group delay UNAVAILABLE. Blood 5.8 GHz stays UNAVAILABLE; live RF
+  UNAVAILABLE; `external_actions_enabled=false`. Tests JS 2458/2458
+  + Python 6/6 + CoCalc self-check PASS, scrub clean. Real endpoint
+  check 2026-12-27 12:38 CST: live Pages console loaded (crawled
+  2026-12-27 18:38 UTC) serving Advance 101 — Advances 5–101 live;
+  Advances 102–110 local only, push queued for Erik's approval tap,
+  not claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, CoCalc Exercise AL grading phase-delay
+  signatures — each verified before it is called done.
+- 2026-12-27 — Advance 111 (hourly loop, real only): CoCalc Exercise
+  AL grading phase-delay signatures
+  (`docs/cocalc-exercise-phase-delay-grading.md` +
+  `grade_phase_delay()` / `PHASE_DELAY_SIGNATURES` in
+  `notebooks/cocalc_exercises.py`, linked index.html + README +
+  cocalc-exercises list) — 21 signatures on the (delay ns/m, delay
+  ps/mm, k₀, T, λ/vp, α) sextuple for cited muscle 2.45 GHz;
+  CORRECT 24.3895/24.3895/51.3482/0.4082/0.4082/44.8257, lossless
+  24.2150 beside σ-as-ε″ 24.2183 separates only on α (0 beside
+  6.1529), κ-as-n′ 2.9119, β-as-k₀ 375.4466, T 0.0650/2.5646,
+  GHz-as-MHz 267.0472/408.1633; rounding CORRECT, mixed/averaged
+  (24.3023, α 22.4129)/nan UNKNOWN, widening delay cannot merge
+  lossless into CORRECT while α filed. Blood 5.8 GHz and group
+  delay stay UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2478/2478 + Python
+  6/6 + CoCalc self-check PASS incl. Exercise AL, scrub clean
+  (policy word only). Real endpoint check 2026-12-27 13:38 CST:
+  live Pages console loaded (crawled 2026-12-27 19:38 UTC) serving
+  Advance 101 — Advances 5–101 live; Advances 102–111 local only,
+  push queued for Erik's approval tap, not claimed live until
+  pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, assessment Exercise AL UNKNOWN
+  cases — each verified before it is called done.

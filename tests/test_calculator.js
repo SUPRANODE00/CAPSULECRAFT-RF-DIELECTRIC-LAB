@@ -2937,4 +2937,322 @@ ok(Math.abs(16.8558 - 16.7352) > 0.1, "101 lossless separates at 3 decimals");
 ok(/16\.74/.test(waveDoc) && /122\.36/.test(waveDoc) && /59\.75/.test(waveDoc), "101 printed values present");
 
 
+// Advance 102: CoCalc Exercise AI wavelength in medium in Python.
+const aiDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercise-wavelength-in-medium.md"), "utf8");
+ok(/Advance 102/.test(aiDoc) && /Exercise AI/.test(aiDoc), "exercise AI titled");
+ok(/ERIK IVAN RIVERA/.test(aiDoc), "exercise AI attribution");
+ok(/external_actions_enabled=false/.test(aiDoc), "exercise AI external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(aiDoc), "exercise AI live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(aiDoc), "exercise AI blood 5.8 UNAVAILABLE");
+ok(/never an exposure/.test(aiDoc), "exercise AI never exposure instruction");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(aiDoc), "exercise AI no email addresses");
+ok(/cocalc-exercise-wavelength-in-medium\.md/.test(indexHtml), "console links exercise AI");
+ok(/cocalc-exercise-wavelength-in-medium\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links exercise AI");
+ok(/cocalc-exercise-wavelength-in-medium\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercises.md"), "utf8")), "cocalc list links exercise AI");
+ok(/half_wavelength_in_medium_m/.test(aiDoc) && /16\.74/.test(aiDoc) && /122\.36/.test(aiDoc) && /59\.75/.test(aiDoc),
+  "exercise AI printed signatures present");
+const aiNotebook = fs.readFileSync(path.join(__dirname, "..", "notebooks", "cocalc_exercises.py"), "utf8");
+ok(/half_wavelength_in_medium_m/.test(aiNotebook) && /wavelength_compression_ratio/.test(aiNotebook) &&
+   /cycles_per_metre/.test(aiNotebook) && /exercise AI wavelength-in-medium self-check PASS/.test(aiNotebook),
+  "notebook carries exercise AI fields + self-check");
+
+// Advance 103: assessment wavelength-in-medium ordering.
+const waveAssessDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-wavelength-in-medium.md"), "utf8");
+ok(/Advance 103/.test(waveAssessDoc) && /wavelength-in-medium ordering/.test(waveAssessDoc), "103 titled");
+ok(/ERIK IVAN RIVERA/.test(waveAssessDoc), "103 attribution");
+ok(/external_actions_enabled=false/.test(waveAssessDoc), "103 external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(waveAssessDoc), "103 live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(waveAssessDoc), "103 blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(waveAssessDoc), "103 never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(waveAssessDoc), "103 no email addresses");
+ok(/assessment-wavelength-in-medium\.md/.test(indexHtml), "console links 103");
+ok(/assessment-wavelength-in-medium\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links 103");
+ok(/assessment-wavelength-in-medium\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-rubric.md"), "utf8")), "rubric links 103");
+// Compression and cycles orderings are the exact reverse of lambda.
+ok(wOrder.every((w, i) => i === 0 || w.wavelengthCompressionRatio > wOrder[i-1].wavelengthCompressionRatio),
+  "103 compression ascending fat<...<blood");
+near(wOrder[4].wavelengthCompressionRatio / wOrder[0].wavelengthCompressionRatio, 3.3516, 0.001,
+  "103 blood/fat compression ratio = fat/blood lambda ratio");
+near(wOrder[0].cyclesPerMetre, 18.8330, 0.001, "103 fat cycles/m");
+near(wOrder[4].cyclesPerMetre, 63.1205, 0.001, "103 blood cycles/m");
+// Lambda reads epsilon-prime scale, not the alpha near-tie.
+near(wOrder[2].wavelengthInMediumM / wMuscle.wavelengthInMediumM, 1.1747, 0.001, "103 skin/muscle lambda ratio");
+near(wOrder[2].attenuationNpPerM / wMuscle.attenuationNpPerM, 0.9857, 0.001, "103 skin/muscle alpha ratio");
+ok(wOrder[1].attenuationNpPerM < wMuscle.attenuationNpPerM / 2 &&
+   wOrder[1].wavelengthInMediumM > 2 * wMuscle.wavelengthInMediumM,
+  "103 bone alpha under half, lambda over double muscle");
+// Slips separate from the correct muscle lambda at printed precision.
+ok(Math.abs(16.8558 - 16.7352) > 0.1 && Math.abs(16.6172 - 16.7352) > 0.1, "103 near slips separate");
+near(wMuscle.phaseConstantRadPerM / wMuscle.cyclesPerMetre, 2 * Math.PI, 1e-9, "103 beta/cycles = 2pi");
+ok(/53\.10/.test(waveAssessDoc) && /1\.1747/.test(waveAssessDoc) && /6\.038/.test(waveAssessDoc) &&
+   /375\.45/.test(waveAssessDoc), "103 printed values present");
+
+
+// Advance 104: troubleshooting wavelength-in-medium signatures.
+const waveTroubleDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "troubleshooting-wavelength-in-medium.md"), "utf8");
+ok(/Advance 104/.test(waveTroubleDoc), "104 titled");
+ok(/ERIK IVAN RIVERA/.test(waveTroubleDoc), "104 attribution");
+ok(/external_actions_enabled=false/.test(waveTroubleDoc), "104 external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(waveTroubleDoc), "104 live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(waveTroubleDoc), "104 blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(waveTroubleDoc), "104 never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(waveTroubleDoc), "104 no email addresses");
+ok(/troubleshooting-wavelength-in-medium\.md/.test(indexHtml), "console links 104");
+ok(/troubleshooting-wavelength-in-medium\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links 104");
+ok(/troubleshooting-wavelength-in-medium\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "troubleshooting.md"), "utf8")), "troubleshooting index links 104");
+// Signatures recomputed from the cited muscle 2.45 GHz point.
+near(1 / wMuscle.wavelengthFreeSpaceM, 8.1723, 0.001, "104 free-space cycles/m 8.17");
+near(wMuscle.wavelengthInMediumM * 2 * Math.PI * 1000, 105.1505, 0.001, "104 extra-2pi lambda mm");
+const wSigma = calculate({ frequencyHz: 2.45e9, relativePermittivity: 52.7, conductivity: 0, lossTangent: 1.74 / 52.7 });
+near(wSigma.wavelengthInMediumM * 1000, 16.8535, 0.001, "104 sigma-as-epspp lambda mm");
+near(wSigma.attenuationNpPerM, 6.1529, 0.001, "104 sigma-as-epspp alpha");
+near(wSigma.wavelengthCompressionRatio, 7.2605, 0.001, "104 sigma-as-epspp compression");
+const wLossless = calculate({ frequencyHz: 2.45e9, relativePermittivity: 52.7, conductivity: 0 });
+near(wLossless.wavelengthInMediumM * 1000, 16.8558, 0.001, "104 lossless lambda mm");
+ok(wLossless.attenuationNpPerM === 0, "104 lossless alpha zero names it");
+// Near pair: lossless vs sigma-as-epspp separate only off lambda.
+ok(Math.abs(wLossless.wavelengthInMediumM - wSigma.wavelengthInMediumM) * 1000 < 0.01,
+  "104 lossless/sigma lambda near pair within 0.01 mm");
+ok(Math.abs(wLossless.attenuationNpPerM - wSigma.attenuationNpPerM) > 1,
+  "104 lossless/sigma separate on alpha");
+const wDouble = calculate({ frequencyHz: 2.45e9, relativePermittivity: 52.7, conductivity: 1.74, lossTangent: wMuscle.effectiveLossTangent });
+near(wDouble.wavelengthInMediumM * 1000, 16.4060, 0.001, "104 double-count lambda mm");
+near(wDouble.relativePermittivityDoublePrime, 25.5320, 0.001, "104 double-count epspp");
+near(wDouble.cyclesPerMetre, 60.9534, 0.001, "104 double-count cycles/m");
+near(wMuscle.wavelengthFreeSpaceM / wMuscle.extinctionCoefficient * 1000, 140.1693, 0.001, "104 kappa-as-n lambda mm");
+ok(wMuscle.wavelengthFreeSpaceM / wMuscle.extinctionCoefficient > wMuscle.wavelengthFreeSpaceM,
+  "104 kappa-as-n lambda exceeds free space");
+near(wMuscle.skinDepthM * 1000, 22.3086, 0.001, "104 skin depth filed as lambda mm");
+near(1 / wMuscle.wavelengthCompressionRatio, 0.1368, 0.0005, "104 inverted compression");
+near(wMuscle.wavelengthCompressionRatio / wMuscle.wavelengthFreeSpaceM, wMuscle.cyclesPerMetre, 1e-9,
+  "104 cycles = compression/lambda0");
+near(wMuscle.cyclesPerMetre * wMuscle.wavelengthInMediumM, 1, 1e-12, "104 cycles*lambda = 1");
+const wMHz = calculate({ frequencyHz: 2.45e6, relativePermittivity: 52.7, conductivity: 1.74 });
+near(wMHz.wavelengthInMediumM, 1.5284, 0.001, "104 GHz-as-MHz lambda m");
+near(wMHz.wavelengthCompressionRatio, 80.0587, 0.001, "104 GHz-as-MHz compression");
+near(wMHz.cyclesPerMetre, 0.6543, 0.001, "104 GHz-as-MHz cycles/m");
+ok(/122\.36/.test(waveTroubleDoc) && /16\.8535/.test(waveTroubleDoc) && /140\.17/.test(waveTroubleDoc) &&
+   /105\.15/.test(waveTroubleDoc) && /1\.528/.test(waveTroubleDoc),
+  "104 printed signatures present");
+
+// Advance 105: CoCalc Exercise AJ grading wavelength signatures.
+const ajDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercise-wavelength-in-medium-grading.md"), "utf8");
+ok(/Advance 105/.test(ajDoc) && /Exercise AJ/.test(ajDoc), "exercise AJ titled");
+ok(/ERIK IVAN RIVERA/.test(ajDoc), "exercise AJ attribution");
+ok(/external_actions_enabled=false/.test(ajDoc), "exercise AJ external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(ajDoc), "exercise AJ live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(ajDoc), "exercise AJ blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(ajDoc), "exercise AJ never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(ajDoc), "exercise AJ no email addresses");
+ok(/cocalc-exercise-wavelength-in-medium-grading\.md/.test(indexHtml), "console links exercise AJ");
+ok(/cocalc-exercise-wavelength-in-medium-grading\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links exercise AJ");
+ok(/cocalc-exercise-wavelength-in-medium-grading\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercises.md"), "utf8")), "cocalc list links exercise AJ");
+// Signatures recomputed from the cited muscle 2.45 GHz point.
+near(wMuscle.wavelengthInMediumM * 1000, 16.7352, 0.001, "AJ correct lambda");
+near(wMuscle.wavelengthFreeSpaceM * 1000 / (1000 / wMuscle.phaseConstantRadPerM), 45.9413, 0.001, "AJ missing-2pi compression");
+near(wMuscle.phaseConstantRadPerM, 375.4466, 0.001, "AJ beta-as-cycles / missing-2pi cycles");
+near(wDouble.attenuationNpPerM, 87.8875, 0.001, "AJ double-count alpha");
+near(wMuscle.refractiveIndexMagnitude, 7.3637, 0.001, "AJ |N| compression");
+near(1000 / (wMuscle.skinDepthM * 1000), 44.8257, 0.001, "AJ delta-as-lambda cycles = alpha");
+near(waveAt("skin-dry", 2.45).attenuationNpPerM, 44.1846, 0.001, "AJ wrong-tissue skin alpha");
+near(waveAt("blood", 2.45).attenuationNpPerM, 61.9455, 0.001, "AJ wrong-tissue blood alpha");
+near(waveAt("muscle", 0.9).attenuationNpPerM, 23.5380, 0.001, "AJ wrong-point 0.90 alpha");
+near(waveAt("muscle", 5.8).attenuationNpPerM, 132.6135, 0.001, "AJ wrong-point 5.80 alpha");
+near(wMHz.attenuationNpPerM, 4.0939, 0.001, "AJ GHz-as-MHz alpha");
+// Near pair separates only on alpha, beyond grading tolerance.
+ok(Math.abs(16.8558 - 16.8535) <= 0.01, "AJ lossless/sigma lambda within tolerance");
+ok(Math.abs(0 - 6.1529) > 2 * 0.05, "AJ lossless/sigma separate on alpha");
+ok(Math.abs(16.8558 - 16.7352) > 2 * 0.01, "AJ lossless separates from correct on lambda");
+// Rounding stays inside every tolerance; midpoint outside both.
+ok(Math.abs(16.74 - 16.7352) <= 0.01 && Math.abs(7.31 - 7.3118) <= 0.005 &&
+   Math.abs(59.75 - 59.7542) <= 0.05 && Math.abs(44.83 - 44.8257) <= 0.05,
+  "AJ rounding within tolerances");
+ok(Math.abs(16.7955 - 16.7352) > 0.01 && Math.abs(16.7955 - 16.8558) > 0.01,
+  "AJ midpoint lambda outside both parents");
+const ajNotebook = fs.readFileSync(path.join(__dirname, "..", "notebooks", "cocalc_exercises.py"), "utf8");
+ok(/grade_wavelength_in_medium/.test(ajNotebook) && /WAVELENGTH_SIGNATURES/.test(ajNotebook) &&
+   /exercise AJ wavelength-in-medium grading self-check PASS/.test(ajNotebook),
+  "notebook carries exercise AJ grader + self-check");
+ok(/16\.8535/.test(ajDoc) && /375\.4466/.test(ajDoc) && /1528\.4313/.test(ajDoc) &&
+   /UNKNOWN_LOG_BOTH_INPUT_SETS/.test(ajDoc),
+  "exercise AJ printed signatures present");
+
+// Advance 106: assessment Exercise AJ UNKNOWN cases.
+const ajUnknownDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-wavelength-in-medium-unknown-cases.md"), "utf8");
+ok(/Advance 106/.test(ajUnknownDoc) && /Exercise AJ UNKNOWN/.test(ajUnknownDoc), "AJ unknown titled");
+ok(/ERIK IVAN RIVERA/.test(ajUnknownDoc), "AJ unknown attribution");
+ok(/external_actions_enabled=false/.test(ajUnknownDoc), "AJ unknown external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(ajUnknownDoc), "AJ unknown live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(ajUnknownDoc), "AJ unknown blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(ajUnknownDoc), "AJ unknown never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(ajUnknownDoc), "AJ unknown no email addresses");
+ok(/assessment-wavelength-in-medium-unknown-cases\.md/.test(indexHtml), "console links AJ unknown");
+ok(/assessment-wavelength-in-medium-unknown-cases\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links AJ unknown");
+ok(/assessment-wavelength-in-medium-unknown-cases\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-rubric.md"), "utf8")), "rubric links AJ unknown");
+ok(/16\.7955/.test(ajUnknownDoc) && /22\.4129/.test(ajUnknownDoc) && /UNKNOWN_LOG_BOTH_INPUT_SETS/.test(ajUnknownDoc), "AJ unknown printed cases present");
+ok(Math.abs(16.8558 - 16.7352) > 0.13 - 0.01, "AJ unknown widened lambda window arithmetic");
+ok(Math.abs(0 - 44.8257) > 2 * 0.05, "AJ unknown alpha blocks lossless merge");
+
+// Advance 107: phase delay, period, free-space wavenumber k0.
+const delayDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "phase-delay.md"), "utf8");
+ok(/Advance 107/.test(delayDoc), "107 titled");
+ok(/ERIK IVAN RIVERA/.test(delayDoc), "107 attribution");
+ok(/external_actions_enabled=false/.test(delayDoc), "107 external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(delayDoc), "107 live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(delayDoc), "107 blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(delayDoc), "107 never a dose");
+ok(/group delay/i.test(delayDoc) && /UNAVAILABLE/.test(delayDoc), "107 group delay UNAVAILABLE");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(delayDoc), "107 no email addresses");
+ok(/phase-delay\.md/.test(indexHtml), "console links 107");
+ok(/phase-delay\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links 107");
+near(wMuscle.freeSpaceWavenumberRadPerM, 51.3482, 0.001, "107 muscle k0");
+near(wMuscle.periodS * 1e9, 0.4082, 0.001, "107 muscle period ns");
+near(wMuscle.phaseDelayPerMetreS * 1e9, 24.3895, 0.001, "107 muscle delay ns/m");
+near(wMuscle.phaseDelayPerMmS * 1e12, 24.3895, 0.001, "107 muscle delay ps/mm same digits");
+near(wMuscle.phaseDelayFreeSpacePerMetreS * 1e9, 3.3356, 0.001, "107 free-space delay ns/m");
+near(wMuscle.phaseDelayPerWavelengthS, wMuscle.periodS, 1e-18, "107 lambda/vp = T identity");
+near(wMuscle.refractiveIndexReal * wMuscle.freeSpaceWavenumberRadPerM,
+  wMuscle.phaseConstantRadPerM, 1e-6, "107 beta = n' k0 identity");
+near(wMuscle.extinctionCoefficient * wMuscle.freeSpaceWavenumberRadPerM,
+  wMuscle.attenuationNpPerM, 1e-6, "107 alpha = kappa k0 identity");
+near(wMuscle.phaseDelayPerMetreS / wMuscle.phaseDelayFreeSpacePerMetreS,
+  wMuscle.refractiveIndexReal, 1e-6, "107 delay ratio = n' identity");
+// Ordering follows n'/beta, reverse of lambda; k0 and T tissue-invariant.
+const dOrder = ["blood", "muscle", "skin-dry", "bone-cortical", "fat-not-infiltrated"].map(id => waveAt(id, 2.45));
+const dNs = [25.7634, 24.3895, 20.7616, 11.3494, 7.6869];
+dOrder.forEach((w, i) => near(w.phaseDelayPerMetreS * 1e9, dNs[i], 0.001, `107 delay order ${i}`));
+ok(dOrder.every((w, i) => i === 0 || w.phaseDelayPerMetreS < dOrder[i-1].phaseDelayPerMetreS),
+  "107 delay descending blood>...>fat");
+ok(dOrder.every(w => Math.abs(w.freeSpaceWavenumberRadPerM - 51.3482) < 0.001 &&
+  Math.abs(w.periodS * 1e9 - 0.4082) < 0.001), "107 k0/T same every tissue");
+near(dOrder[0].phaseDelayPerMetreS / dOrder[1].phaseDelayPerMetreS, 1.0563, 0.001, "107 blood/muscle delay ratio");
+near(dOrder[0].phaseDelayPerMetreS / dOrder[4].phaseDelayPerMetreS, 3.3516, 0.001, "107 blood/fat delay ratio");
+// Muscle sweep: k0 proportional to f, delay reads n'/c only.
+for (const [ghz, k0, tNs, delay] of [[0.9,18.8626,1.1111,25.0922],[1.8,37.7252,0.5556,24.5964],
+  [2.45,51.3482,0.4082,24.3895],[3.0,62.8754,0.3333,24.2467],[5.8,121.5590,0.1724,23.5098]]) {
+  const w = waveAt("muscle", ghz);
+  near(w.freeSpaceWavenumberRadPerM, k0, 0.001, `107 sweep k0 ${ghz}`);
+  near(w.periodS * 1e9, tNs, 0.001, `107 sweep T ${ghz}`);
+  near(w.phaseDelayPerMetreS * 1e9, delay, 0.001, `107 sweep delay ${ghz}`);
+}
+near(waveAt("muscle", 5.8).freeSpaceWavenumberRadPerM / waveAt("muscle", 0.9).freeSpaceWavenumberRadPerM,
+  6.444, 0.005, "107 sweep k0 ratio = f ratio");
+near(waveAt("muscle", 0.9).phaseDelayPerMetreS / waveAt("muscle", 5.8).phaseDelayPerMetreS,
+  1.0673, 0.001, "107 sweep delay ratio reads n'");
+// Error signatures, muscle 2.45 GHz.
+near(Math.sqrt(52.7) / 299792458 * 1e9, 24.2150, 0.001, "107 lossless delay near-miss");
+near(wSigma.phaseDelayPerMetreS * 1e9, 24.2183, 0.001, "107 sigma-as-epspp delay beside lossless");
+ok(Math.abs(wSigma.phaseDelayPerMetreS - Math.sqrt(52.7) / 299792458) * 1e9 < 0.01,
+  "107 lossless/sigma delay near pair");
+near(wMuscle.refractiveIndexMagnitude / 299792458 * 1e9, 24.5627, 0.001, "107 |N| delay high");
+near(52.7 / 299792458 * 1e9, 175.7883, 0.001, "107 eps-as-n delay gross");
+near(wDouble.phaseDelayPerMetreS * 1e9, 24.8790, 0.001, "107 double-count delay high");
+near(1 / wMuscle.omegaRadPerS * 1e9, 0.0650, 0.001, "107 1/omega period slip");
+near(2 * Math.PI / 2.45, 2.5646, 0.001, "107 2pi/f period slip ns");
+ok(/24\.3895/.test(delayDoc) && /51\.3482/.test(delayDoc) && /0\.4082/.test(delayDoc) &&
+   /3\.3356/.test(delayDoc), "107 printed values present");
+
+// Advance 108: CoCalc Exercise AK phase delay in Python.
+const akDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercise-phase-delay.md"), "utf8");
+ok(/Advance 108/.test(akDoc) && /Exercise AK/.test(akDoc), "exercise AK titled");
+ok(/ERIK IVAN RIVERA/.test(akDoc), "exercise AK attribution");
+ok(/external_actions_enabled=false/.test(akDoc), "exercise AK external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(akDoc), "exercise AK live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(akDoc), "exercise AK blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(akDoc), "exercise AK never a dose");
+ok(/group delay/i.test(akDoc) && /UNAVAILABLE/.test(akDoc), "exercise AK group delay UNAVAILABLE");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(akDoc), "exercise AK no email addresses");
+ok(/cocalc-exercise-phase-delay\.md/.test(indexHtml), "console links exercise AK");
+ok(/cocalc-exercise-phase-delay\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links exercise AK");
+ok(/cocalc-exercise-phase-delay\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercises.md"), "utf8")), "cocalc list links exercise AK");
+ok(/phase_delay_per_metre_s/.test(akDoc) && /24\.3895/.test(akDoc) && /51\.3482/.test(akDoc) && /0\.4082/.test(akDoc),
+  "exercise AK printed signatures present");
+const akNotebook = fs.readFileSync(path.join(__dirname, "..", "notebooks", "cocalc_exercises.py"), "utf8");
+ok(/free_space_wavenumber_rad_per_m/.test(akNotebook) && /phase_delay_per_wavelength_s/.test(akNotebook) &&
+   /phase_delay_free_space_per_metre_s/.test(akNotebook) && /exercise AK phase-delay self-check PASS/.test(akNotebook),
+  "notebook carries exercise AK fields + self-check");
+
+// Advance 109: assessment phase-delay ordering.
+const delayAssessDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-phase-delay.md"), "utf8");
+ok(/Advance 109/.test(delayAssessDoc), "assessment phase-delay titled");
+ok(/ERIK IVAN RIVERA/.test(delayAssessDoc), "assessment phase-delay attribution");
+ok(/external_actions_enabled=false/.test(delayAssessDoc), "assessment phase-delay external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(delayAssessDoc), "assessment phase-delay live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(delayAssessDoc), "assessment phase-delay blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(delayAssessDoc), "assessment phase-delay never a dose");
+ok(/Group delay is UNAVAILABLE/.test(delayAssessDoc), "assessment phase-delay group delay UNAVAILABLE");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(delayAssessDoc), "assessment phase-delay no email addresses");
+ok(/assessment-phase-delay\.md/.test(indexHtml), "console links assessment phase-delay");
+ok(/assessment-phase-delay\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links assessment phase-delay");
+ok(/assessment-phase-delay\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-rubric.md"), "utf8")), "rubric links assessment phase-delay");
+near(waveAt("skin-dry", 2.45).phaseDelayPerMetreS / wMuscle.phaseDelayPerMetreS,
+  0.8513, 0.001, "109 skin/muscle delay ratio no tie");
+near(waveAt("skin-dry", 2.45).attenuationNpPerM / wMuscle.attenuationNpPerM,
+  0.9857, 0.001, "109 skin/muscle alpha near tie");
+near(waveAt("skin-dry", 2.45).phaseConstantRadPerM, 319.60, 0.05, "109 skin beta = n'k0");
+ok(Math.abs(waveAt("fat-not-infiltrated", 2.45).phaseDelayPerWavelengthS - waveAt("blood", 2.45).phaseDelayPerWavelengthS) < 1e-18,
+  "109 lambda/vp = T orders nothing");
+ok(/25\.7634/.test(delayAssessDoc) && /20\.7616/.test(delayAssessDoc) && /0\.8513/.test(delayAssessDoc) &&
+   /1\.0673/.test(delayAssessDoc) && /319\.60/.test(delayAssessDoc),
+  "109 printed values present");
+
+
+// Advance 110: troubleshooting phase-delay errors by signature.
+const delayTroubleDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "troubleshooting-phase-delay.md"), "utf8");
+ok(/Advance 110/.test(delayTroubleDoc), "troubleshooting phase-delay titled");
+ok(/ERIK IVAN RIVERA/.test(delayTroubleDoc), "troubleshooting phase-delay attribution");
+ok(/external_actions_enabled=false/.test(delayTroubleDoc), "troubleshooting phase-delay external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(delayTroubleDoc), "troubleshooting phase-delay live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(delayTroubleDoc), "troubleshooting phase-delay blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(delayTroubleDoc), "troubleshooting phase-delay never a dose");
+ok(/Group delay is UNAVAILABLE/.test(delayTroubleDoc), "troubleshooting phase-delay group delay UNAVAILABLE");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(delayTroubleDoc), "troubleshooting phase-delay no email addresses");
+ok(/troubleshooting-phase-delay\.md/.test(indexHtml), "console links troubleshooting phase-delay");
+ok(/troubleshooting-phase-delay\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links troubleshooting phase-delay");
+ok(/troubleshooting-phase-delay\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "troubleshooting.md"), "utf8")), "troubleshooting index links phase-delay case");
+near(wMuscle.extinctionCoefficient / 299792458 * 1e9, 2.9120, 0.001, "110 kappa-as-n delay under free space");
+near((1 / wMuscle.refractiveIndexReal) / 299792458 * 1e9, 0.4562, 0.001, "110 inverted-n delay");
+near(wMuscle.freeSpaceWavenumberRadPerM / (2 * Math.PI), 8.1723, 0.001, "110 cycles filed as k0");
+near(wMuscle.phaseDelayPerMetreS * 1e9 * 10, 243.895, 0.01, "110 delay ps per cm unit slip");
+const delayMHz = calculate({ frequencyHz: 2.45e6, relativePermittivity: 52.7, conductivity: 1.74 });
+near(delayMHz.phaseDelayPerMetreS * 1e9, 267.0472, 0.001, "110 GHz-as-MHz delay");
+near(delayMHz.periodS * 1e9, 408.1633, 0.001, "110 GHz-as-MHz period");
+near(delayMHz.freeSpaceWavenumberRadPerM, 0.0513, 0.001, "110 GHz-as-MHz k0");
+ok(Math.abs(wSigma.phaseDelayPerMetreS * 1e9 - 24.2150) < 0.01 &&
+   Math.abs(wSigma.attenuationNpPerM - 6.1529) < 0.001, "110 lossless/sigma pair separates on alpha");
+ok(/24\.3895/.test(delayTroubleDoc) && /267\.0472/.test(delayTroubleDoc) &&
+   /2\.9120/.test(delayTroubleDoc) && /8\.1723/.test(delayTroubleDoc),
+  "110 printed signatures present");
+
+
+// Advance 111: CoCalc Exercise AL grading phase-delay signatures.
+const alDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercise-phase-delay-grading.md"), "utf8");
+ok(/Advance 111/.test(alDoc) && /Exercise AL/.test(alDoc), "exercise AL titled");
+ok(/ERIK IVAN RIVERA/.test(alDoc), "exercise AL attribution");
+ok(/external_actions_enabled=false/.test(alDoc), "exercise AL external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(alDoc), "exercise AL live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(alDoc), "exercise AL blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(alDoc), "exercise AL never a dose");
+ok(/Group delay/.test(alDoc) && /UNAVAILABLE/.test(alDoc), "exercise AL group delay UNAVAILABLE");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(alDoc), "exercise AL no email addresses");
+ok(/cocalc-exercise-phase-delay-grading\.md/.test(indexHtml), "console links exercise AL");
+ok(/cocalc-exercise-phase-delay-grading\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links exercise AL");
+ok(/cocalc-exercise-phase-delay-grading\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercises.md"), "utf8")), "cocalc list links exercise AL");
+ok(/grade_phase_delay/.test(alDoc) && /24\.3895/.test(alDoc) && /24\.2150/.test(alDoc) &&
+   /24\.2183/.test(alDoc) && /UNKNOWN_LOG_BOTH_INPUT_SETS/.test(alDoc),
+  "exercise AL printed signatures present");
+const alNotebook = fs.readFileSync(path.join(__dirname, "..", "notebooks", "cocalc_exercises.py"), "utf8");
+ok(/PHASE_DELAY_SIGNATURES/.test(alNotebook) && /def grade_phase_delay/.test(alNotebook) &&
+   /exercise AL phase-delay grading self-check PASS/.test(alNotebook),
+  "notebook carries exercise AL grader + self-check");
+// Recompute the graded signatures from the cited point, not the table.
+near(wMuscle.phaseDelayPerMetreS * 1e9, 24.3895, 0.001, "111 CORRECT delay recomputed");
+near(wMuscle.extinctionCoefficient / 299792458 * 1e9, 2.9119, 0.001, "111 KAPPA_AS_N delay recomputed");
+near(wMuscle.phaseConstantRadPerM, 375.4466, 0.001, "111 BETA_AS_K0 recomputed");
+near(wDouble.attenuationNpPerM, 87.8875, 0.001, "111 DOUBLE_COUNT alpha recomputed");
+ok(Math.abs(wSigma.phaseDelayPerMetreS * 1e9 - 24.2150) < 0.01 &&
+   Math.abs(wSigma.attenuationNpPerM - 6.1529) < 0.001, "111 near pair separates only on alpha");
+near((24.3895 + 24.2150) / 2, 24.3023, 0.001, "111 averaged midpoint delay");
+near(44.8257 / 2, 22.4129, 0.001, "111 averaged midpoint alpha");
+
 console.log(`PASS ${n}/${n} calculator + real-data tests`);

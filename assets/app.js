@@ -80,6 +80,9 @@
         ["Wavelength in medium", fmt(r.wavelengthInMediumM * 1000, "mm")],
         ["Wavelength free space", fmt(r.wavelengthFreeSpaceM * 1000, "mm")],
         ["Phase velocity", fmt(r.phaseVelocityMPerS, "m/s")],
+        ["Phase delay (model only, not group/signal delay)", fmt(r.phaseDelayPerMetreS * 1e9, "ns/m") +
+          " · period " + fmt(r.periodS * 1e9, "ns") +
+          " · k₀ " + fmt(r.freeSpaceWavenumberRadPerM, "rad/m")],
         ["Intrinsic impedance η", fmt(r.intrinsicImpedanceRealOhm, "Ω") + " + j" +
           fmt(r.intrinsicImpedanceImagOhm, "Ω") + " · |η| " +
           fmt(r.intrinsicImpedanceMagnitudeOhm, "Ω") + " · ∠η " +
