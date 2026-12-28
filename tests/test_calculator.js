@@ -3255,4 +3255,409 @@ ok(Math.abs(wSigma.phaseDelayPerMetreS * 1e9 - 24.2150) < 0.01 &&
 near((24.3895 + 24.2150) / 2, 24.3023, 0.001, "111 averaged midpoint delay");
 near(44.8257 / 2, 22.4129, 0.001, "111 averaged midpoint alpha");
 
+// Advance 112: assessment Exercise AL UNKNOWN cases.
+const alUnknownDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-phase-delay-unknown-cases.md"), "utf8");
+ok(/Advance 112/.test(alUnknownDoc) && /Exercise AL UNKNOWN/.test(alUnknownDoc), "assessment AL unknown titled");
+ok(/ERIK IVAN RIVERA/.test(alUnknownDoc), "assessment AL unknown attribution");
+ok(/external_actions_enabled=false/.test(alUnknownDoc), "assessment AL unknown external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(alUnknownDoc), "assessment AL unknown live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(alUnknownDoc), "assessment AL unknown blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(alUnknownDoc), "assessment AL unknown never a dose");
+ok(/Group delay is UNAVAILABLE/.test(alUnknownDoc), "assessment AL unknown group delay UNAVAILABLE");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(alUnknownDoc), "assessment AL unknown no email addresses");
+ok(/assessment-phase-delay-unknown-cases\.md/.test(indexHtml), "console links assessment AL unknown");
+ok(/assessment-phase-delay-unknown-cases\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links assessment AL unknown");
+ok(/assessment-phase-delay-unknown-cases\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-rubric.md"), "utf8")), "rubric links assessment AL unknown");
+near(24.3895 - 24.2150, 0.1745, 0.0001, "112 lossless delay gap");
+near(24.2183 - 24.2150, 0.0033, 0.0001, "112 lossless/sigma delay gap");
+near((24.3895 + 24.2150) / 2, 24.3023, 0.001, "112 averaged delay midpoint");
+ok(/24\.3023/.test(alUnknownDoc) && /UNKNOWN_LOG_BOTH_INPUT_SETS/.test(alUnknownDoc) &&
+   /LOSSLESS_DELAY/.test(alUnknownDoc) && /SIGMA_AS_EPS_PP/.test(alUnknownDoc),
+  "112 printed cases present");
+
+
+// Advance 113: charge-relaxation time tau = eps0*eps'/sigma_eff.
+const relaxDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "charge-relaxation-time.md"), "utf8");
+ok(/Advance 113/.test(relaxDoc), "charge-relaxation titled");
+ok(/ERIK IVAN RIVERA/.test(relaxDoc), "charge-relaxation attribution");
+ok(/external_actions_enabled=false/.test(relaxDoc), "charge-relaxation external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(relaxDoc), "charge-relaxation live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(relaxDoc), "charge-relaxation blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(relaxDoc), "charge-relaxation never a dose");
+ok(/formal/i.test(relaxDoc) && /UNAVAILABLE/.test(relaxDoc), "charge-relaxation formal fr only");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(relaxDoc), "charge-relaxation no email addresses");
+ok(/charge-relaxation-time\.md/.test(indexHtml), "console links charge-relaxation");
+ok(/charge-relaxation-time\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links charge-relaxation");
+near(wMuscle.chargeRelaxationTimeS * 1e12, 268.1699, 0.001, "113 muscle tau ps");
+near(waveAt("fat-not-infiltrated", 2.45).chargeRelaxationTimeS * 1e12, 425.0010, 0.001, "113 fat tau highest");
+near(waveAt("blood", 2.45).chargeRelaxationTimeS * 1e12, 202.8794, 0.001, "113 blood tau lowest");
+near(waveAt("bone-cortical", 2.45).chargeRelaxationTimeS * 1e12, 258.8147, 0.001, "113 bone tau");
+near(waveAt("skin-dry", 2.45).chargeRelaxationTimeS * 1e12, 230.4515, 0.001, "113 skin tau");
+near(wMuscle.chargeRelaxationOmegaTau, wMuscle.qualityFactor, 1e-9, "113 omega tau = Q exactly");
+near(wMuscle.formalRelaxationFrequencyHz / 1e9, 0.5935, 0.0001, "113 formal fr GHz");
+near(wMuscle.periodS / wMuscle.chargeRelaxationTimeS, 1.5220, 0.0001, "113 T/tau = 2pi tan");
+near(waveAt("fat-not-infiltrated", 2.45).chargeRelaxationTimeS /
+     waveAt("blood", 2.45).chargeRelaxationTimeS, 2.0949, 0.0001, "113 fat/blood tau ratio");
+near(wMuscle.chargeRelaxationTimeS / waveAt("bone-cortical", 2.45).chargeRelaxationTimeS,
+  1.0361, 0.0001, "113 muscle/bone near pair");
+ok(waveAt("fat-not-infiltrated", 2.45).chargeRelaxationTimeS >
+   waveAt("fat-not-infiltrated", 2.45).periodS, "113 fat only tau > T");
+near(waveAt("muscle", 0.9).chargeRelaxationTimeS * 1e12, 518.35, 0.01, "113 sweep tau 0.9 GHz");
+near(waveAt("muscle", 5.8).chargeRelaxationTimeS * 1e12, 86.52, 0.01, "113 sweep tau 5.8 GHz");
+ok(wMuscle.chargeRelaxationOmegaTau > waveAt("muscle", 3.0).chargeRelaxationOmegaTau &&
+   wMuscle.chargeRelaxationOmegaTau > waveAt("muscle", 1.8).chargeRelaxationOmegaTau,
+  "113 omega tau max at 2.45 GHz cited");
+const relaxLossless = calculate({ frequencyHz: 2.45e9, relativePermittivity: 52.7, conductivity: 0 });
+ok(relaxLossless.chargeRelaxationTimeS === Infinity &&
+   relaxLossless.chargeRelaxationOmegaTau === Infinity &&
+   relaxLossless.formalRelaxationFrequencyHz === 0, "113 lossless tau Infinity fr 0");
+near(wDouble.chargeRelaxationTimeS * 1e12, 134.0850, 0.001, "113 double-count tau halves");
+near(8.8541878128e-12 / 1.74 * 1e12, 5.0886, 0.0001, "113 eps-prime-dropped signature");
+near(1 / wMuscle.omegaRadPerS * 1e12, 64.9612, 0.0001, "113 eps-pp signature = 1/omega");
+ok(/268\.1699/.test(relaxDoc) && /425\.0010/.test(relaxDoc) && /2\.0949/.test(relaxDoc) &&
+   /1967\.5030/.test(relaxDoc), "113 printed values present");
+
+// Advance 114: CoCalc Exercise AM charge relaxation in Python.
+const amDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercise-charge-relaxation.md"), "utf8");
+ok(/Advance 114/.test(amDoc) && /Exercise AM/.test(amDoc), "exercise AM titled");
+ok(/ERIK IVAN RIVERA/.test(amDoc), "exercise AM attribution");
+ok(/external_actions_enabled=false/.test(amDoc), "exercise AM external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(amDoc), "exercise AM live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(amDoc), "exercise AM blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(amDoc), "exercise AM never a dose");
+ok(/formal/i.test(amDoc) && /UNAVAILABLE/.test(amDoc), "exercise AM formal fr UNAVAILABLE crossover");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(amDoc), "exercise AM no email addresses");
+ok(/cocalc-exercise-charge-relaxation\.md/.test(indexHtml), "console links exercise AM");
+ok(/cocalc-exercise-charge-relaxation\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links exercise AM");
+ok(/cocalc-exercise-charge-relaxation\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercises.md"), "utf8")), "cocalc list links exercise AM");
+ok(/charge_relaxation_time_s/.test(amDoc) && /268\.1699/.test(amDoc) && /4\.1282/.test(amDoc) && /0\.5935/.test(amDoc),
+  "exercise AM printed signatures present");
+const amNotebook = fs.readFileSync(path.join(__dirname, "..", "notebooks", "cocalc_exercises.py"), "utf8");
+ok(/charge_relaxation_time_s/.test(amNotebook) && /charge_relaxation_omega_tau/.test(amNotebook) &&
+   /formal_relaxation_frequency_hz/.test(amNotebook) && /exercise AM charge-relaxation self-check PASS/.test(amNotebook),
+  "notebook carries exercise AM fields + self-check");
+
+
+// Advance 115: assessment charge-relaxation ordering.
+const relaxAssessDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-charge-relaxation.md"), "utf8");
+ok(/Advance 115/.test(relaxAssessDoc), "assessment charge-relaxation titled");
+ok(/ERIK IVAN RIVERA/.test(relaxAssessDoc), "assessment charge-relaxation attribution");
+ok(/external_actions_enabled=false/.test(relaxAssessDoc), "assessment charge-relaxation external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(relaxAssessDoc), "assessment charge-relaxation live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(relaxAssessDoc), "assessment charge-relaxation blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(relaxAssessDoc), "assessment charge-relaxation never a dose");
+ok(/formal/i.test(relaxAssessDoc) && /UNAVAILABLE/.test(relaxAssessDoc), "assessment charge-relaxation formal fr only");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(relaxAssessDoc), "assessment charge-relaxation no email addresses");
+ok(/assessment-charge-relaxation\.md/.test(indexHtml), "console links assessment charge-relaxation");
+ok(/assessment-charge-relaxation\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links assessment charge-relaxation");
+ok(/assessment-charge-relaxation\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-rubric.md"), "utf8")), "rubric links assessment charge-relaxation");
+near(waveAt("skin-dry", 2.45).chargeRelaxationTimeS / wMuscle.chargeRelaxationTimeS, 0.8593, 0.0001, "115 skin/muscle tau ratio");
+near(waveAt("muscle", 0.9).chargeRelaxationTimeS / waveAt("muscle", 5.8).chargeRelaxationTimeS, 5.991, 0.001, "115 sweep tau ratio not 6.444");
+near(waveAt("blood", 2.45).formalRelaxationFrequencyHz / 1e9, 0.7845, 0.0001, "115 blood formal fr highest");
+near(waveAt("fat-not-infiltrated", 2.45).formalRelaxationFrequencyHz / 1e9, 0.3745, 0.0001, "115 fat formal fr lowest");
+ok(/425\.0010/.test(relaxAssessDoc) && /0\.8593/.test(relaxAssessDoc) && /5\.991/.test(relaxAssessDoc) &&
+   /1967\.5030/.test(relaxAssessDoc), "115 printed values present");
+
+// Advance 116: troubleshooting charge-relaxation error signatures.
+const relaxTroubleDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "troubleshooting-charge-relaxation.md"), "utf8");
+ok(/Advance 116/.test(relaxTroubleDoc), "troubleshooting charge-relaxation titled");
+ok(/ERIK IVAN RIVERA/.test(relaxTroubleDoc), "troubleshooting charge-relaxation attribution");
+ok(/external_actions_enabled=false/.test(relaxTroubleDoc), "troubleshooting charge-relaxation external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(relaxTroubleDoc), "troubleshooting charge-relaxation live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(relaxTroubleDoc), "troubleshooting charge-relaxation blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(relaxTroubleDoc), "troubleshooting charge-relaxation never a dose");
+ok(/formal/i.test(relaxTroubleDoc) && /UNAVAILABLE/.test(relaxTroubleDoc), "troubleshooting charge-relaxation formal fr only");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(relaxTroubleDoc), "troubleshooting charge-relaxation no email addresses");
+ok(/troubleshooting-charge-relaxation\.md/.test(indexHtml), "console links troubleshooting charge-relaxation");
+ok(/troubleshooting-charge-relaxation\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links troubleshooting charge-relaxation");
+near(8.8541878128e-12 * Math.hypot(52.7, wMuscle.relativePermittivityDoublePrime) / 1.74 * 1e12, 275.9259, 0.001, "116 |eps| near-miss signature");
+near(8.8541878128e-12 * Math.sqrt(52.7) / 1.74 * 1e12, 36.9407, 0.0001, "116 sqrt eps-prime signature");
+near(52.7 / 1.74, 30.2874, 0.0001, "116 eps0-dropped signature");
+near(1 / wMuscle.chargeRelaxationTimeS / 1e9, 3.7289, 0.0001, "116 1/tau formal fr slip");
+near(wMuscle.effectiveLossTangent, 0.2422, 0.0001, "116 inverted omega tau = tan delta");
+near(wMuscle.chargeRelaxationOmegaTau / 1000, 0.0041, 0.0001, "116 GHz-as-MHz omega tau collapse, tau unmoved");
+near(waveAt("muscle", 0.9).chargeRelaxationTimeS * 1e12, 518.3468, 0.001, "116 wrong-point 0.90 GHz tau");
+near(waveAt("muscle", 3.0).chargeRelaxationTimeS * 1e12, 215.3967, 0.001, "116 wrong-point 3.00 GHz tau");
+ok(/275\.9259/.test(relaxTroubleDoc) && /1967\.5030/.test(relaxTroubleDoc) && /0\.0041/.test(relaxTroubleDoc) &&
+   /3\.7289/.test(relaxTroubleDoc), "116 printed signatures present");
+
+
+// Advance 117: CoCalc Exercise AN grading charge-relaxation signatures.
+const relaxGradeDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercise-charge-relaxation-grading.md"), "utf8");
+ok(/Advance 117/.test(relaxGradeDoc), "exercise AN titled");
+ok(/ERIK IVAN RIVERA/.test(relaxGradeDoc), "exercise AN attribution");
+ok(/external_actions_enabled=false/.test(relaxGradeDoc), "exercise AN external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(relaxGradeDoc), "exercise AN live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(relaxGradeDoc), "exercise AN blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(relaxGradeDoc), "exercise AN never a dose");
+ok(/formal/i.test(relaxGradeDoc) && /UNAVAILABLE/.test(relaxGradeDoc), "exercise AN formal fr only");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(relaxGradeDoc), "exercise AN no email addresses");
+ok(/cocalc-exercise-charge-relaxation-grading\.md/.test(indexHtml), "console links exercise AN");
+ok(/cocalc-exercise-charge-relaxation-grading\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links exercise AN");
+ok(/cocalc-exercise-charge-relaxation-grading\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercises.md"), "utf8")), "cocalc list links exercise AN");
+const anNotebook = fs.readFileSync(path.join(__dirname, "..", "notebooks", "cocalc_exercises.py"), "utf8");
+ok(/grade_charge_relaxation/.test(anNotebook) && /CHARGE_RELAXATION_SIGNATURES/.test(anNotebook) &&
+   /exercise AN charge-relaxation grading self-check PASS/.test(anNotebook),
+  "notebook carries exercise AN grader + self-check");
+near(8.8541878128e-12 / 1.74 * 1e12, 5.0886, 0.001, "117 eps-prime-dropped tau");
+near(8.8541878128e-12 * wMuscle.relativePermittivityDoublePrime / 1.74 * 1e12, 64.9612, 0.001, "117 epspp-for-eps-prime tau = 1/omega");
+near(wMuscle.chargeRelaxationTimeS * 1e12 * 2 * Math.PI, 1684.9614, 0.001, "117 two-pi-high tau");
+near(wMuscle.chargeRelaxationTimeS * 1e12 / (2 * Math.PI), 42.6806, 0.001, "117 two-pi-low tau");
+near(1 / wMuscle.chargeRelaxationTimeS / 1e9, 3.7290, 0.001, "117 fr missing 2pi = two-pi-low fr");
+near(waveAt("bone-cortical", 2.45).chargeRelaxationTimeS * 1e12, 258.8147, 0.001, "117 wrong-tissue bone tau nearest");
+near(waveAt("bone-cortical", 2.45).chargeRelaxationOmegaTau, 3.9841, 0.001, "117 wrong-tissue bone omega tau");
+const anGhzMhz = calculate({ frequencyHz: 2.45e6, relativePermittivity: 52.7, lossTangent: 0, conductivity: 1.74 });
+near(anGhzMhz.chargeRelaxationTimeS * 1e12, 268.1699, 0.001, "117 GHz-as-MHz tau unmoved");
+near(anGhzMhz.chargeRelaxationOmegaTau, 0.0041, 0.0001, "117 GHz-as-MHz omega tau collapses");
+near(anGhzMhz.formalRelaxationFrequencyHz / 1e9, 0.5935, 0.001, "117 GHz-as-MHz formal fr unmoved");
+ok(/275\.9259/.test(relaxGradeDoc) && /1967\.5030/.test(relaxGradeDoc) && /0\.0041/.test(relaxGradeDoc) &&
+   /201\.1275/.test(relaxGradeDoc) && /UNKNOWN_LOG_BOTH_INPUT_SETS/.test(relaxGradeDoc), "117 printed signatures present");
+
+
+// Advance 118: assessment Exercise AN UNKNOWN cases.
+const relaxUnknownDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-charge-relaxation-unknown-cases.md"), "utf8");
+ok(/Advance 118/.test(relaxUnknownDoc), "assessment AN unknown titled");
+ok(/ERIK IVAN RIVERA/.test(relaxUnknownDoc), "assessment AN unknown attribution");
+ok(/external_actions_enabled=false/.test(relaxUnknownDoc), "assessment AN unknown external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(relaxUnknownDoc), "assessment AN unknown live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(relaxUnknownDoc), "assessment AN unknown blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(relaxUnknownDoc), "assessment AN unknown never a dose");
+ok(/formal/i.test(relaxUnknownDoc) && /UNAVAILABLE/.test(relaxUnknownDoc), "assessment AN unknown formal fr only");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(relaxUnknownDoc), "assessment AN unknown no email addresses");
+ok(/assessment-charge-relaxation-unknown-cases\.md/.test(indexHtml), "console links assessment AN unknown");
+ok(/assessment-charge-relaxation-unknown-cases\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links assessment AN unknown");
+ok(/assessment-charge-relaxation-unknown-cases\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-rubric.md"), "utf8")), "rubric links assessment AN unknown");
+near(275.9259 - wMuscle.chargeRelaxationTimeS * 1e12, 7.7560, 0.001, "118 magnitude-eps tau gap");
+near((wMuscle.chargeRelaxationTimeS * 1e12 + wMuscle.chargeRelaxationTimeS * 1e12 / 2) / 2, 201.1275, 0.001, "118 averaged tau midpoint");
+near(wMuscle.chargeRelaxationTimeS * 1e12 - waveAt("bone-cortical", 2.45).chargeRelaxationTimeS * 1e12, 9.3552, 0.001, "118 bone tau gap");
+ok(/275\.9259/.test(relaxUnknownDoc) && /201\.1275/.test(relaxUnknownDoc) && /UNKNOWN_LOG_BOTH_INPUT_SETS/.test(relaxUnknownDoc) &&
+   /MAGNITUDE_EPS/.test(relaxUnknownDoc), "118 printed cases present");
+
+
+// Advance 119: conduction vs displacement current density per unit E-field.
+const currentDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "conduction-displacement-current.md"), "utf8");
+ok(/Advance 119/.test(currentDoc), "conduction-displacement titled");
+ok(/ERIK IVAN RIVERA/.test(currentDoc), "conduction-displacement attribution");
+ok(/external_actions_enabled=false/.test(currentDoc), "conduction-displacement external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(currentDoc), "conduction-displacement live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(currentDoc), "conduction-displacement blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(currentDoc), "conduction-displacement never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(currentDoc), "conduction-displacement no email addresses");
+ok(/conduction-displacement-current\.md/.test(indexHtml), "console links conduction-displacement");
+ok(/conduction-displacement-current\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "README links conduction-displacement");
+near(wMuscle.conductionCurrentDensityPerUnitEField, 1.7400, 0.0001, "119 muscle Jc = sigma");
+near(wMuscle.displacementCurrentDensityPerUnitEField, 7.1830, 0.0001, "119 muscle Jd");
+near(wMuscle.totalCurrentDensityMagnitudePerUnitEField, 7.3907, 0.0001, "119 muscle |J| hypotenuse not sum 8.9230");
+near(wMuscle.conductionToDisplacementRatio, wMuscle.effectiveLossTangent, 1e-12, "119 Jc/Jd = tan delta exactly");
+near(wMuscle.displacementToConductionRatio, wMuscle.qualityFactor, 1e-9, "119 Jd/Jc = Q exactly");
+near(wMuscle.totalCurrentPhaseDeg, 76.3830, 0.0001, "119 muscle phase(J/E)");
+near(wMuscle.totalCurrentPhaseDeg + wMuscle.lossAngleDeg, 90, 1e-9, "119 phase + loss angle = 90");
+near(waveAt("blood", 2.45).totalCurrentDensityMagnitudePerUnitEField, 8.3294, 0.0001, "119 blood |J| highest");
+near(waveAt("fat-not-infiltrated", 2.45).totalCurrentDensityMagnitudePerUnitEField, 0.7280, 0.0001, "119 fat |J| lowest");
+near(waveAt("fat-not-infiltrated", 2.45).totalCurrentPhaseDeg, 81.3096, 0.0001, "119 fat phase closest to 90");
+near(waveAt("bone-cortical", 2.45).conductionToDisplacementRatio, 0.2510, 0.0001, "119 bone ratio passes muscle");
+near(waveAt("muscle", 5.8).displacementCurrentDensityPerUnitEField, 15.6446, 0.0001, "119 muscle 5.8 Jd");
+near(waveAt("muscle", 0.9).conductionToDisplacementRatio, 0.3412, 0.0001, "119 muscle 0.9 ratio highest in sweep");
+const lossless119 = calculate({ frequencyHz: 2.45e9, relativePermittivity: 52.7, lossTangent: 0, conductivity: 0 });
+ok(lossless119.conductionCurrentDensityPerUnitEField === 0 && lossless119.conductionToDisplacementRatio === 0 &&
+   lossless119.displacementToConductionRatio === Infinity && Math.abs(lossless119.totalCurrentPhaseDeg - 90) < 1e-9,
+   "119 lossless Jc 0, ratio 0/Infinity, phase 90");
+ok(/7\.1830/.test(currentDoc) && /8\.9230/.test(currentDoc) && /76\.3830/.test(currentDoc) &&
+   /11\.4415/.test(currentDoc), "119 printed values present");
+
+// Advance 120: CoCalc Exercise AO conduction vs displacement in Python.
+const currentAoDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercise-conduction-displacement-current.md"), "utf8");
+ok(/Advance 120/.test(currentAoDoc) && /Exercise AO/.test(currentAoDoc), "120 titled");
+ok(/ERIK IVAN RIVERA/.test(currentAoDoc), "120 attribution");
+ok(/external_actions_enabled=false/.test(currentAoDoc), "120 external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(currentAoDoc), "120 live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(currentAoDoc), "120 blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(currentAoDoc), "120 never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(currentAoDoc), "120 no email addresses");
+ok(/cocalc-exercise-conduction-displacement-current\.md/.test(indexHtml), "120 console links AO");
+ok(/cocalc-exercise-conduction-displacement-current\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "120 README links AO");
+ok(/Exercise AO \(Advance 120\)/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercises.md"), "utf8")), "120 cocalc list links AO");
+ok(/conduction_current_density_per_unit_e_field/.test(currentAoDoc) &&
+   /total_current_phase_deg/.test(currentAoDoc), "120 python field names printed");
+ok(/1\.7400/.test(currentAoDoc) && /7\.3907/.test(currentAoDoc) && /76\.3830/.test(currentAoDoc) &&
+   /8\.9230/.test(currentAoDoc) && /242\.2389/.test(currentAoDoc), "120 printed values present");
+near(wMuscle.conductionCurrentDensityPerUnitEField + wMuscle.displacementCurrentDensityPerUnitEField,
+     8.9230, 0.0001, "120 scalar sum signature, not |J|");
+near(waveAt("blood", 2.45).totalCurrentDensityMagnitudePerUnitEField /
+     waveAt("fat-not-infiltrated", 2.45).totalCurrentDensityMagnitudePerUnitEField,
+     11.4415, 0.001, "120 blood/fat |J| ratio");
+
+
+// Advance 121: assessment conduction-vs-displacement ordering.
+const currentAssessDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-conduction-displacement-current.md"), "utf8");
+ok(/Advance 121/.test(currentAssessDoc), "121 titled");
+ok(/ERIK IVAN RIVERA/.test(currentAssessDoc), "121 attribution");
+ok(/external_actions_enabled=false/.test(currentAssessDoc), "121 external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(currentAssessDoc), "121 live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(currentAssessDoc), "121 blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(currentAssessDoc), "121 never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(currentAssessDoc), "121 no email addresses");
+ok(/assessment-conduction-displacement-current\.md/.test(indexHtml), "121 console links assessment");
+ok(/assessment-conduction-displacement-current\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "121 README links assessment");
+ok(/assessment-conduction-displacement-current\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-rubric.md"), "utf8")), "121 rubric links assessment");
+near(waveAt("skin-dry", 2.45).totalCurrentDensityMagnitudePerUnitEField / wMuscle.totalCurrentDensityMagnitudePerUnitEField,
+     0.7281, 0.0001, "121 skin/muscle |J| ratio, no alpha near-tie");
+near(waveAt("bone-cortical", 2.45).conductionToDisplacementRatio / wMuscle.conductionToDisplacementRatio,
+     1.0361, 0.0001, "121 bone/muscle ratio passes");
+near(waveAt("bone-cortical", 2.45).totalCurrentDensityMagnitudePerUnitEField / wMuscle.totalCurrentDensityMagnitudePerUnitEField,
+     0.2168, 0.0001, "121 bone/muscle |J| far below");
+near(waveAt("blood", 2.45).totalCurrentDensityMagnitudePerUnitEField / waveAt("fat-not-infiltrated", 2.45).totalCurrentDensityMagnitudePerUnitEField,
+     11.4411, 0.0001, "121 blood/fat |J| ratio");
+near(waveAt("muscle", 5.8).totalCurrentDensityMagnitudePerUnitEField / waveAt("muscle", 0.9).totalCurrentDensityMagnitudePerUnitEField,
+     5.6377, 0.0001, "121 sweep |J| ratio not 6.444");
+near(wMuscle.displacementCurrentDensityPerUnitEField - wMuscle.conductionCurrentDensityPerUnitEField,
+     5.4430, 0.0001, "121 difference signature");
+ok(/8\.3294/.test(currentAssessDoc) && /81\.3096/.test(currentAssessDoc) && /5\.6377/.test(currentAssessDoc) &&
+   /242\.2389/.test(currentAssessDoc), "121 printed values present");
+
+
+// Advance 122: troubleshooting conduction-vs-displacement signatures.
+const currentTroubleDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "troubleshooting-conduction-displacement-current.md"), "utf8");
+ok(/Advance 122/.test(currentTroubleDoc), "122 titled");
+ok(/ERIK IVAN RIVERA/.test(currentTroubleDoc), "122 attribution");
+ok(/external_actions_enabled=false/.test(currentTroubleDoc), "122 external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(currentTroubleDoc), "122 live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(currentTroubleDoc), "122 blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(currentTroubleDoc), "122 never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(currentTroubleDoc), "122 no email addresses");
+ok(/troubleshooting-conduction-displacement-current\.md/.test(indexHtml), "122 console links troubleshooting");
+ok(/troubleshooting-conduction-displacement-current\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "122 README links troubleshooting");
+const w122 = 2 * Math.PI * 2.45e9, eps0_122 = 8.8541878128e-12;
+near(wMuscle.conductionCurrentDensityPerUnitEField + wMuscle.displacementCurrentDensityPerUnitEField, 8.9230, 0.0001, "122 scalar sum signature");
+near((wMuscle.totalCurrentDensityMagnitudePerUnitEField + 8.9230) / 2, 8.1569, 0.0001, "122 averaged |J| is neither");
+near(w122 * eps0_122, 0.1363, 0.0001, "122 eps-prime-dropped Jd");
+near(w122 * eps0_122 * wMuscle.relativePermittivityDoublePrime, 1.7400, 0.0001, "122 epspp-for-eps-prime Jd = Jc");
+near(wMuscle.conductionCurrentDensityPerUnitEField / wMuscle.totalCurrentDensityMagnitudePerUnitEField, 0.2354, 0.0001, "122 magnitude-eps ratio near-miss");
+near(Math.atan2(wMuscle.totalCurrentDensityMagnitudePerUnitEField, wMuscle.conductionCurrentDensityPerUnitEField) * 180 / Math.PI, 76.7521, 0.0001, "122 magnitude-eps phase near-miss");
+near(2.45e9 * eps0_122 * 52.7, 1.1432, 0.0001, "122 f-for-omega Jd");
+near(wMuscle.conductionCurrentDensityPerUnitEField / (2.45e9 * eps0_122 * 52.7), 1.5220, 0.0001, "122 f-for-omega ratio crosses 1");
+near(wMuscle.displacementCurrentDensityPerUnitEField * 2 * Math.PI, 45.1321, 0.0001, "122 two-pi-twice Jd");
+near(w122 * eps0_122 * 1.74, 0.2372, 0.0001, "122 sigma-as-epspp Jc");
+const double122 = calculate({ frequencyHz: 2.45e9, relativePermittivity: 52.7, lossTangent: wMuscle.effectiveLossTangent, conductivity: 1.74 });
+near(double122.conductionCurrentDensityPerUnitEField, 3.4800, 0.0001, "122 double-count Jc doubles");
+near(double122.totalCurrentDensityMagnitudePerUnitEField, 7.9816, 0.0001, "122 double-count |J|");
+near(double122.totalCurrentPhaseDeg, 64.1508, 0.0001, "122 double-count phase");
+const ghzMhz122 = calculate({ frequencyHz: 2.45e6, relativePermittivity: 52.7, lossTangent: 0, conductivity: 1.74 });
+near(ghzMhz122.conductionCurrentDensityPerUnitEField, 1.7400, 0.0001, "122 GHz-as-MHz Jc unmoved");
+near(ghzMhz122.displacementCurrentDensityPerUnitEField, 0.0072, 0.0001, "122 GHz-as-MHz Jd collapses");
+near(ghzMhz122.conductionToDisplacementRatio, 242.2389, 0.001, "122 GHz-as-MHz ratio explodes");
+near(ghzMhz122.totalCurrentPhaseDeg, 0.2365, 0.0001, "122 GHz-as-MHz phase collapses");
+ok(/8\.9230/.test(currentTroubleDoc) && /7\.3907/.test(currentTroubleDoc) && /1\.1432/.test(currentTroubleDoc) &&
+   /242\.2389/.test(currentTroubleDoc), "122 printed signatures present");
+
+
+// Advance 123: CoCalc Exercise AP grading conduction-vs-displacement.
+const currentApDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercise-conduction-displacement-grading.md"), "utf8");
+ok(/Advance 123/.test(currentApDoc) && /Exercise AP/.test(currentApDoc), "123 titled");
+ok(/ERIK IVAN RIVERA/.test(currentApDoc), "123 attribution");
+ok(/external_actions_enabled=false/.test(currentApDoc), "123 external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(currentApDoc), "123 live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(currentApDoc), "123 blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(currentApDoc), "123 never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(currentApDoc), "123 no email addresses");
+ok(/cocalc-exercise-conduction-displacement-grading\.md/.test(indexHtml), "123 console links AP");
+ok(/cocalc-exercise-conduction-displacement-grading\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "123 README links AP");
+ok(/Exercise AP \(Advance 123\)/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "cocalc-exercises.md"), "utf8")), "123 cocalc list links AP");
+ok(/grade_conduction_displacement/.test(currentApDoc) &&
+   /UNKNOWN_LOG_BOTH_INPUT_SETS/.test(currentApDoc), "123 grader + UNKNOWN gate printed");
+const nb123 = fs.readFileSync(path.join(__dirname, "..", "notebooks", "cocalc_exercises.py"), "utf8");
+ok(/CONDUCTION_DISPLACEMENT_SIGNATURES/.test(nb123) &&
+   /def grade_conduction_displacement/.test(nb123), "123 notebook grader present");
+const w123 = 2 * Math.PI * 2.45e9, eps0_123 = 8.8541878128e-12;
+near(Math.hypot(1.74, w123 * eps0_123 * Math.hypot(52.7, wMuscle.relativePermittivityDoublePrime)),
+     7.5928, 0.0001, "123 magnitude-eps |J| signature");
+near(w123 * eps0_123 * 52.7 / 1.74, 4.1282, 0.0001, "123 ratio-inverted Q signature");
+near(Math.atan2(1.74, 7.1830) * 180 / Math.PI, 13.6170, 0.001, "123 phase-swapped loss angle");
+near(waveAt("muscle", 3.0).conductionToDisplacementRatio, 0.2463, 0.0001, "123 wrong-point 3GHz ratio passes muscle");
+near(waveAt("bone-cortical", 2.45).conductionToDisplacementRatio, 0.2510, 0.0001, "123 wrong-tissue bone ratio passes muscle");
+near(Math.hypot(0.2372, 7.1830), 7.1869, 0.001, "123 sigma-as-epspp |J| beside Jd");
+ok(/8\.9230/.test(currentApDoc) && /7\.5928/.test(currentApDoc) &&
+   /242\.2389/.test(currentApDoc) && /8\.1569/.test(currentApDoc),
+   "123 printed signatures present");
+
+// Advance 124: assessment Exercise AP UNKNOWN cases.
+const currentUnknownDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-conduction-displacement-unknown-cases.md"), "utf8");
+ok(/Advance 124/.test(currentUnknownDoc) && /Exercise AP UNKNOWN/.test(currentUnknownDoc), "124 titled");
+ok(/ERIK IVAN RIVERA/.test(currentUnknownDoc), "124 attribution");
+ok(/external_actions_enabled=false/.test(currentUnknownDoc), "124 external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(currentUnknownDoc), "124 live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(currentUnknownDoc), "124 blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(currentUnknownDoc), "124 never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(currentUnknownDoc), "124 no email addresses");
+ok(/assessment-conduction-displacement-unknown-cases\.md/.test(indexHtml), "124 console links AP unknown");
+ok(/assessment-conduction-displacement-unknown-cases\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "124 README links AP unknown");
+ok(/assessment-conduction-displacement-unknown-cases\.md/.test(fs.readFileSync(path.join(__dirname, "..", "docs", "assessment-rubric.md"), "utf8")), "124 rubric links AP unknown");
+near(wMuscle.totalCurrentDensityMagnitudePerUnitEField - wMuscle.displacementCurrentDensityPerUnitEField, 0.2077, 0.0001, "124 magnitude-eps Jd gap = |J|-Jd");
+near((wMuscle.totalCurrentDensityMagnitudePerUnitEField + 8.9230) / 2, 8.1569, 0.0001, "124 averaged |J| midpoint");
+near(waveAt("bone-cortical", 2.45).conductionToDisplacementRatio - wMuscle.conductionToDisplacementRatio, 0.0088, 0.0001, "124 bone ratio within widened window");
+near(waveAt("muscle", 3.0).conductionToDisplacementRatio - wMuscle.conductionToDisplacementRatio, 0.0041, 0.0001, "124 3GHz ratio within widened window");
+ok(Math.abs(0.2354 - wMuscle.conductionToDisplacementRatio) > 0.0005 &&
+   Math.abs(76.7521 - wMuscle.totalCurrentPhaseDeg) > 0.05, "124 magnitude-eps separates on ratio/phase");
+ok(/7\.3907/.test(currentUnknownDoc) && /8\.1569/.test(currentUnknownDoc) &&
+   /UNKNOWN_LOG_BOTH_INPUT_SETS/.test(currentUnknownDoc) && /MAGNITUDE_EPS/.test(currentUnknownDoc),
+   "124 printed cases present");
+
+
+// Advance 125: complex Poynting / time-average power density per unit RMS E.
+const poyntingDoc = fs.readFileSync(path.join(__dirname, "..", "docs", "complex-poynting-power-density.md"), "utf8");
+ok(/Advance 125/.test(poyntingDoc), "125 titled");
+ok(/ERIK IVAN RIVERA/.test(poyntingDoc), "125 attribution");
+ok(/external_actions_enabled=false/.test(poyntingDoc), "125 external actions false");
+ok(/Live RF measurement: UNAVAILABLE/.test(poyntingDoc), "125 live RF UNAVAILABLE");
+ok(/Blood at 5\.8 GHz is `UNAVAILABLE`/.test(poyntingDoc), "125 blood 5.8 UNAVAILABLE");
+ok(/never a dose/.test(poyntingDoc), "125 never a dose");
+ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(poyntingDoc), "125 no email addresses");
+ok(/complex-poynting-power-density\.md/.test(indexHtml), "125 console links poynting");
+ok(/complex-poynting-power-density\.md/.test(fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")), "125 README links poynting");
+near(wMuscle.complexPoyntingRealPerUnitRmsEFieldWPerM2 * 1000, 19.4085, 0.0001, "125 muscle Re(S) mW/m2");
+near(wMuscle.complexPoyntingImagPerUnitRmsEFieldWPerM2 * 1000, 2.3172, 0.0001, "125 muscle Im(S) reactive");
+near(wMuscle.complexPoyntingMagnitudePerUnitRmsEFieldWPerM2 * 1000, 19.5464, 0.0001, "125 muscle |S|");
+near(wMuscle.complexPoyntingPhaseDeg, 6.8085, 0.0001, "125 muscle phase = eta phase");
+near(wMuscle.complexPoyntingPhaseDeg, wMuscle.intrinsicImpedancePhaseDeg, 1e-12, "125 phase(S) = phase(eta) exactly");
+near(wMuscle.reactiveToRealPoyntingRatio, 0.1194, 0.0001, "125 Im/Re = kappa/n'");
+near(wMuscle.reactiveToRealPoyntingRatio,
+     wMuscle.extinctionCoefficient / wMuscle.refractiveIndexReal, 1e-12, "125 Im/Re identity");
+ok(Math.abs(wMuscle.reactiveToRealPoyntingRatio - wMuscle.effectiveLossTangent) > 0.1,
+   "125 Im/Re is not tan delta");
+near(wMuscle.timeAveragePowerDensityPerUnitRmsEFieldWPerM2,
+     wMuscle.complexPoyntingRealPerUnitRmsEFieldWPerM2, 0, "125 <S> = Re(S)");
+near(wMuscle.complexPoyntingRealPerUnitRmsEFieldWPerM2, wMuscle.intrinsicAdmittanceRealS, 0, "125 Re(S) = G");
+near(wMuscle.complexPoyntingImagPerUnitRmsEFieldWPerM2, -wMuscle.intrinsicAdmittanceImagS, 0, "125 Im(S) = -B, conj(Y)");
+near(2 * wMuscle.attenuationNpPerM * wMuscle.complexPoyntingRealPerUnitRmsEFieldWPerM2,
+     1.7400, 0.0001, "125 2*alpha*Re(S) = sigma_eff");
+near(waveAt("blood", 2.45).complexPoyntingRealPerUnitRmsEFieldWPerM2 * 1000, 20.5019, 0.0001, "125 blood Re(S) highest");
+near(waveAt("fat-not-infiltrated", 2.45).complexPoyntingPhaseDeg, 4.3452, 0.0001, "125 fat phase lowest");
+near(waveAt("blood", 2.45).complexPoyntingRealPerUnitRmsEFieldWPerM2 /
+     waveAt("fat-not-infiltrated", 2.45).complexPoyntingRealPerUnitRmsEFieldWPerM2,
+     3.3516, 0.0001, "125 blood/fat <S> = n' ratio not sigma ratio");
+near(waveAt("skin-dry", 2.45).reactiveToRealPoyntingRatio, 0.1382, 0.0001, "125 skin Im/Re passes muscle");
+near(waveAt("muscle", 0.9).complexPoyntingRealPerUnitRmsEFieldWPerM2 * 1000, 19.9677, 0.0001, "125 sweep Re(S) highest at 0.9");
+near(waveAt("muscle", 5.8).complexPoyntingRealPerUnitRmsEFieldWPerM2 * 1000, 18.7085, 0.0001, "125 sweep Re(S) falls as sigma rises");
+ok(waveAt("muscle", 2.45).complexPoyntingImagPerUnitRmsEFieldWPerM2 <
+   waveAt("muscle", 1.8).complexPoyntingImagPerUnitRmsEFieldWPerM2 &&
+   waveAt("muscle", 2.45).complexPoyntingImagPerUnitRmsEFieldWPerM2 <
+   waveAt("muscle", 3.0).complexPoyntingImagPerUnitRmsEFieldWPerM2,
+   "125 sweep Im(S) lowest at 2.45 cited");
+const lossless125 = calculate({ frequencyHz: 2.45e9, relativePermittivity: 52.7, lossTangent: 0, conductivity: 0 });
+near(lossless125.complexPoyntingRealPerUnitRmsEFieldWPerM2 * 1000, 19.2697, 0.0001, "125 lossless Re(S) = sqrt(eps')/eta0");
+ok(lossless125.complexPoyntingImagPerUnitRmsEFieldWPerM2 === 0 &&
+   lossless125.complexPoyntingPhaseDeg === 0 &&
+   lossless125.reactiveToRealPoyntingRatio === 0, "125 lossless reactive exactly zero");
+near(wMuscle.complexPoyntingRealPerUnitRmsEFieldWPerM2 * 500, 9.7043, 0.0001, "125 peak-phasor half signature");
+near(1000 / wMuscle.intrinsicImpedanceRealOhm, 19.6852, 0.0001, "125 1/Re(eta) signature");
+const double125 = calculate({ frequencyHz: 2.45e9, relativePermittivity: 52.7, lossTangent: wMuscle.effectiveLossTangent, conductivity: 1.74 });
+near(double125.complexPoyntingImagPerUnitRmsEFieldWPerM2 * 1000, 4.5433, 0.0001, "125 double-count Im nearly doubles");
+near(double125.complexPoyntingPhaseDeg, 12.9246, 0.0001, "125 double-count phase");
+const ghzMhz125 = calculate({ frequencyHz: 2.45e6, relativePermittivity: 52.7, lossTangent: 0, conductivity: 1.74 });
+near(ghzMhz125.complexPoyntingRealPerUnitRmsEFieldWPerM2 * 1000, 212.5094, 0.001, "125 GHz-as-MHz Re(S)");
+near(ghzMhz125.complexPoyntingPhaseDeg, 44.8817, 0.0001, "125 GHz-as-MHz phase toward 45");
+ok(/19\.4085/.test(poyntingDoc) && /212\.5094/.test(poyntingDoc) &&
+   /3\.3516/.test(poyntingDoc) && /9\.7043/.test(poyntingDoc),
+   "125 printed values present");
+
 console.log(`PASS ${n}/${n} calculator + real-data tests`);

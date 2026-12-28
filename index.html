@@ -677,7 +677,99 @@
     ps/mm, k₀, T, λ/vp, α) sextuple for muscle 2.45 GHz;
     lossless 24.2150 beside σ-as-ε″ 24.2183 ns/m separates only
     on α (0 beside 6.1529), and mixed or averaged sextuples stay
-    UNKNOWN.</p>
+    UNKNOWN.
+    Then score the UNKNOWN cases:
+    <code>docs/assessment-phase-delay-unknown-cases.md</code>
+    (Advance 112) — rounding grades CORRECT, a lossless delay
+    24.2150 ns/m beside the correct derived fields and a
+    CORRECT/LOSSLESS_DELAY average stay UNKNOWN, and widening the
+    delay tolerance to merge lossless-delay into CORRECT fails
+    while α is filed; group-delay and scaled blood 5.8 GHz
+    claims fail.
+    Then read the relaxation time:
+    <code>docs/charge-relaxation-time.md</code>
+    (Advance 113) — τ = ε₀ε′/σ, ωτ = Q exactly; at 2.45 GHz fat
+    425.0010 &gt; muscle 268.1699 &gt; bone 258.8147 &gt; skin
+    230.4515 &gt; blood 202.8794 ps, formal f_r = f·tan δ is
+    arithmetic only (no cited crossover), and lossless τ is
+    Infinity.
+    Then recompute it in CoCalc:
+    <code>docs/cocalc-exercise-charge-relaxation.md</code>
+    (Advance 114, Exercise AM) — Python second node must match:
+    muscle τ 268.1699 ps, ωτ 4.1282 = Q exactly, formal
+    f_r 0.5935 GHz arithmetic only; fat only τ &gt; T, lossless
+    τ Infinity, and crossover claims at f_r fail.
+    Then score the ordering:
+    <code>docs/assessment-charge-relaxation.md</code>
+    (Advance 115) — τ ranking is the Q ranking (fat 425.0010 &gt;
+    blood 202.8794 ps), tan δ and formal f_r reverse it, fat alone
+    has τ &gt; T, and crossover/dose claims fail.
+    Then diagnose by signature:
+    <code>docs/troubleshooting-charge-relaxation.md</code>
+    (Advance 116) — τ 5.0886 ε′-dropped, 64.9612 ε″-for-ε′ (= 1/ω),
+    408.1633 T-as-τ, 275.9259 |ε| near-miss (separate on ωτ = Q),
+    1967.5030 σ-as-ε″; GHz-as-MHz leaves τ unmoved and collapses
+    ωτ to 0.0041, and crossover/scaled blood 5.8 GHz claims fail.
+    Then grade it in CoCalc:
+    <code>docs/cocalc-exercise-charge-relaxation-grading.md</code>
+    (Advance 117, Exercise AN) — <code>grade_charge_relaxation(...)</code>
+    classifies the (τ ps, ωτ, formal f_r GHz) triple or returns
+    UNKNOWN; GHz-as-MHz shares the correct τ and formal f_r and
+    separates only on ωτ 0.0041, and the |ε| near-miss 275.9259 ps
+    separates only through ωτ = Q.
+    Then score the UNKNOWN gate:
+    <code>docs/assessment-charge-relaxation-unknown-cases.md</code>
+    (Advance 118) — rounding (268.17, 4.13, 0.594) is CORRECT, the
+    |ε| τ 275.9259 ps beside the correct ωτ is UNKNOWN, averaging
+    CORRECT with DOUBLE_COUNT fails, and widening τ ±8 ps cannot
+    merge MAGNITUDE_EPS into CORRECT while ωτ = Q is filed.
+    Then split the current phasor:
+    <code>docs/conduction-displacement-current.md</code>
+    (Advance 119) — per unit E-field J_c = σ, J_d = ωε₀ε′,
+    J_c/J_d = tan δ exactly; at 2.45 GHz blood |J| 8.3294 &gt;
+    muscle 7.3907 &gt; fat 0.7280 A/m² per V/m, displacement
+    dominates every cited point while only J_c dissipates, and
+    phase(J/E) = 90° − loss angle.
+    Then recompute it in CoCalc as the second node:
+    <code>docs/cocalc-exercise-conduction-displacement-current.md</code>
+    (Advance 120, Exercise AO) — Python J_c 1.7400 / J_d 7.1830 /
+    |J| 7.3907 A/m² per V/m and phase 76.3830° must match this
+    console; scalar sum 8.9230 and GHz-as-MHz (J_c unmoved, J_d
+    0.0072) are errors, and |J| is never a dose.
+    Then score the ordering:
+    <code>docs/assessment-conduction-displacement-current.md</code>
+    (Advance 121) — |J| ranking (blood 8.3294 &gt; fat 0.7280) is
+    the |ε| ranking, J_c/J_d = tan δ lets skin and bone pass
+    muscle, phase reverses the loss angle (fat 81.3096° closest to
+    90°), and dose/safe-depth claims fail.
+    Then diagnose by signature:
+    <code>docs/troubleshooting-conduction-displacement-current.md</code>
+    (Advance 122) — |J| 8.9230 scalar sum, 5.4430 difference,
+    J_d 0.1363 ε′-dropped, 1.7400 ε″-for-ε′ (= J_c), 7.3907
+    |ε| near-miss (= |J| itself, separate on ratio/phase),
+    1.1432 f-for-ω; GHz-as-MHz leaves J_c unmoved and collapses
+    J_d to 0.0072, and dose/scaled blood 5.8 GHz claims fail.
+    Then grade the signatures:
+    <code>docs/cocalc-exercise-conduction-displacement-grading.md</code>
+    (Advance 123, Exercise AP) — 23 signatures on the full
+    (J_c, J_d, |J|, J_c/J_d, phase) quintuple; MAGNITUDE_EPS
+    files J_d 7.3907 = |J| itself and separates on ratio/phase,
+    GHz-as-MHz leaves J_c 1.7400 unmoved, mixed/averaged/nan
+    grade UNKNOWN, never forced.
+    Then score the UNKNOWN gate:
+    <code>docs/assessment-conduction-displacement-unknown-cases.md</code>
+    (Advance 124) — rounding (1.74, 7.18, 7.39, 0.242, 76.38) is
+    CORRECT, the |ε| J_d 7.3907 beside the correct |J| is UNKNOWN,
+    averaging CORRECT with SCALAR_SUM fails, and widening currents
+    ±0.25 cannot merge MAGNITUDE_EPS into CORRECT while ratio/phase
+    are filed.
+    Then state the power flow:
+    <code>docs/complex-poynting-power-density.md</code>
+    (Advance 125) — per unit RMS E-field S_c = conj(Y) = G − jB,
+    muscle 2.45 GHz 19.4085 + j2.3172 mW/m² per (V/m)², phase
+    +6.8085° = η phase, Im/Re = κ/n′ = 0.1194 not tan δ;
+    2α·Re(S_c) = σ_eff, peak-phasor values are exactly half, and
+    &lt;S&gt; per unit E is never a dose.</p>
   </section>
 
   <section class="panel" aria-labelledby="trouble">

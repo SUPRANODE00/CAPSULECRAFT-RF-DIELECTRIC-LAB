@@ -2534,3 +2534,333 @@ by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT"
 - Queued advances: verified blood 5.8 GHz point if an authoritative
   tabulated source is found, assessment Exercise AL UNKNOWN
   cases — each verified before it is called done.
+- 2026-12-27 — Advance 112 (hourly loop, real only): assessment
+  Exercise AL UNKNOWN cases
+  (`docs/assessment-phase-delay-unknown-cases.md`, linked index.html +
+  README + rubric thirty-sixth item; notebook self-checks) —
+  rounding (24.39, 24.39, 51.35, 0.41, 0.41, 44.83) CORRECT;
+  mixed lossless delay 24.2150 beside correct derived fields
+  UNKNOWN; averaged CORRECT/LOSSLESS_DELAY (24.3023, 24.3023,
+  51.3482, 0.4082, 0.4082, 22.4129) UNKNOWN; lossless exact
+  LOSSLESS_DELAY, widening delay ±0.20 cannot merge into CORRECT
+  while α 0 beside 44.8257 filed (asserted), σ-as-ε″ 24.2183
+  separates only on α; scaled blood 5.8 GHz + group-delay +
+  signal-arrival/safe-timing claims fail. Blood 5.8 GHz and group
+  delay stay UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2493/2493 + Python 6/6
+  + CoCalc self-check PASS, scrub clean (policy word only). Real
+  endpoint check 2026-12-27 14:37 CST: live Pages console loaded
+  (crawled 2026-12-27 20:37 UTC) serving Advance 111 — Advances
+  5–111 live, prior tap resolved; Advance 112 local only, push
+  queued for Erik's approval tap, not claimed live until pushed
+  and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, the next real quantity — each verified
+  before it is called done.
+- 2026-12-27 — Advance 113 (hourly loop, real only): charge-relaxation
+  time τ = ε₀ε′/σ_eff (`docs/charge-relaxation-time.md` +
+  chargeRelaxationTimeS/chargeRelaxationOmegaTau/
+  formalRelaxationFrequencyHz in assets/calculator.js, linked
+  index.html + README) — ωτ = Q exactly, formal f_r = f·tan δ
+  arithmetic only (no cited crossover, UNAVAILABLE); 2.45 GHz τ fat
+  425.0010 > muscle 268.1699 > bone 258.8147 > skin 230.4515 > blood
+  202.8794 ps, fat only τ > T, muscle sweep τ 518.35 → 86.52 ps with
+  ωτ max at 2.45 GHz cited; lossless τ Infinity. Blood 5.8 GHz
+  UNAVAILABLE; live RF UNAVAILABLE; `external_actions_enabled=false`.
+  Tests JS 2522/2522 + Python 6/6 + CoCalc self-check PASS, scrub
+  clean. Real endpoint check 2026-12-27 15:37 CST: live Pages console
+  loaded (crawled 2026-12-27 21:37 UTC) serving Advance 111 —
+  Advances 5–111 live; Advances 112–113 local only, ride the same
+  pending approval tap, no duplicate queued, not claimed live until
+  pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, CoCalc Exercise AM charge relaxation in
+  Python (Advance 114) — each verified before it is called done.
+- 2026-12-27 — Advance 114 (hourly loop, real only): CoCalc Exercise
+  AM charge relaxation in Python
+  (`docs/cocalc-exercise-charge-relaxation.md` +
+  charge_relaxation_time_s/charge_relaxation_omega_tau/
+  formal_relaxation_frequency_hz in notebooks/cocalc_exercises.py
+  calculate(), linked index.html + README + cocalc-exercises list) —
+  second node Advance 113, τ = ε₀ε′/σ, ωτ = Q exactly, formal
+  f_r = f·tan δ arithmetic only (crossover UNAVAILABLE); 2.45 GHz τ fat
+  425.0010 > muscle 268.1699 > bone 258.8147 > skin 230.4515 > blood
+  202.8794 ps, fat only τ > T, sweep τ 518.35 → 86.52 ps ωτ max
+  2.45 GHz cited, lossless τ Infinity, GHz-as-MHz leaves τ / collapses
+  ωτ. Blood 5.8 GHz UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2535/2535 + Python 6/6 +
+  CoCalc self-check PASS incl. Exercise AM, scrub clean. Real endpoint
+  check 2026-12-27 16:37 CST: live Pages console loaded (crawled
+  2026-12-27 22:37 UTC) serving Advance 111 — Advances 5–111 live;
+  Advances 112–114 local only, ride the same pending approval tap, no
+  duplicate queued, not claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, assessment charge-relaxation ordering
+  (Advance 115) — each verified before it is called done.
+- 2026-12-27 — Advance 115 (hourly loop, real only): assessment
+  charge-relaxation ordering (`docs/assessment-charge-relaxation.md`,
+  linked index.html + README + rubric thirty-seventh item) — τ
+  fat 425.0010 > muscle 268.1699 > bone 258.8147 > skin 230.4515 >
+  blood 202.8794 ps is the Q ordering, tan δ/formal f_r reverse it,
+  fat/blood 2.0949, fat alone τ > T; skin/muscle τ 0.8593 vs α
+  0.9857, muscle/bone 1.0361, density never enters; slips
+  5.0886/64.9612/408.1633/1684.9614/42.6806/134.0850/1967.5030,
+  finite lossless τ fails; sweep τ ratio 5.991 not 6.444, ωτ max
+  2.45 GHz cited, crossover at formal f_r UNAVAILABLE; scaled blood
+  5.8 + dose/decay claims fail. Blood 5.8 GHz UNAVAILABLE; live RF
+  UNAVAILABLE; `external_actions_enabled=false`. Tests JS 2551/2551 + Python
+  6/6 + CoCalc self-check PASS, scrub clean. Real endpoint check
+  2026-12-27 17:36 CST: live Pages console loaded (crawled
+  2026-12-27 23:36 UTC) serving Advance 111 — Advances 5–111 live;
+  Advances 112–115 local only, ride the same pending approval tap,
+  no duplicate queued, not claimed live until pushed and
+  re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, troubleshooting charge-relaxation
+  errors (Advance 116) — each verified before it is called done.
+- 2026-12-27 — Advance 116 (hourly loop, real only): troubleshooting
+  charge-relaxation errors
+  (`docs/troubleshooting-charge-relaxation.md`, linked index.html +
+  README) — diagnose by the (τ, ωτ, formal f_r) triple for cited
+  muscle 2.45 GHz (268.1699 ps, 4.1282, 0.5935 GHz); signatures
+  5.0886 ε′-dropped, 64.9612 ε″-for-ε′ (= 1/ω, tissue-invariant),
+  408.1633 T-as-τ, 1684.9614/42.6806 2π slips, 134.0850
+  double-counted, 1967.5030 σ-as-ε″, 275.9259 |ε| near-miss
+  (separates only on ωτ = Q), 36.9407 √ε′, 30.2874 ε₀-dropped,
+  ωτ 0.2422 inverted, formal f_r 3.7289 GHz 1/τ slip, unit slips,
+  reversed/α rankings, wrong point/tissue, GHz-as-MHz leaves τ
+  unmoved / collapses ωτ to 0.0041, density/finite-lossless fail;
+  crossover at formal f_r and scaled blood 5.8 GHz UNAVAILABLE.
+  Blood 5.8 GHz UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2570/2570 + Python 6/6
+  + CoCalc self-check PASS, scrub clean (policy word only). Real
+  endpoint check 2026-12-27 18:37 CST: live Pages console loaded
+  (crawled 2026-12-28 00:37 UTC) serving Advance 111 — Advances
+  5–111 live; Advances 112–116 local only, ride the same pending
+  approval tap, no duplicate queued, not claimed live until pushed
+  and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, CoCalc Exercise AN grading
+  charge-relaxation signatures (Advance 117) — each verified before
+  it is called done.
+- 2026-12-27 — Advance 117 (hourly loop, real only): CoCalc Exercise
+  AN grading charge-relaxation signatures
+  (`docs/cocalc-exercise-charge-relaxation-grading.md` +
+  grade_charge_relaxation()/CHARGE_RELAXATION_SIGNATURES in
+  notebooks/cocalc_exercises.py, linked index.html + README +
+  cocalc-exercises list) — 22 signatures cited muscle 2.45 GHz
+  (τ ps, ωτ, formal f_r GHz): CORRECT 268.1699/4.1282/0.5935;
+  ε′-dropped 5.0886, ε″-for-ε′ 64.9612/1.0000/2.4500, T-as-τ
+  408.1633, 2π slips 1684.9614/42.6806, double-count 134.0850,
+  σ-as-ε″ 1967.5030/30.2874, |ε| near-miss 275.9259/4.2475,
+  √ε′ 36.9407, ε₀-dropped 30.2874, ωτ-inverted 0.2422 and
+  f_r-missing-2π 3.7290 one-field slips, unit slips
+  0.2682/268169.9412, wrong-point 518.3468/86.5166, wrong-tissue
+  fat 425.0010/bone 258.8147/blood 202.8794, GHz-as-MHz correct
+  τ+f_r with ωτ 0.0041, lossless inf/inf/0; tolerances τ ±0.05 ps,
+  ωτ ±0.005, f_r ±0.005 GHz, rounding CORRECT, mixed/averaged
+  201.1275/nan UNKNOWN. Blood 5.8 GHz UNAVAILABLE; live RF
+  UNAVAILABLE; `external_actions_enabled=false`. Tests JS
+  2593/2593 + Python 6/6 + CoCalc self-check PASS incl. Exercise
+  AN, scrub clean. Real endpoint check 2026-12-27 19:37 CST: live
+  Pages console loaded (crawled 2026-12-28 01:37 UTC) serving
+  Advance 111 — Advances 5–111 live; Advances 112–117 local only,
+  ride the same pending approval tap, no duplicate queued, not
+  claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, assessment Exercise AN UNKNOWN cases
+  (Advance 118) — each verified before it is called done.
+- 2026-12-27 — Advance 118 (hourly loop, real only): assessment
+  Exercise AN UNKNOWN cases
+  (`docs/assessment-charge-relaxation-unknown-cases.md`, linked
+  index.html + README + rubric thirty-eighth item; notebook
+  self-checks) — rounding (268.17, 4.13, 0.594) CORRECT; mixed
+  |ε| τ 275.9259 beside correct ωτ/formal f_r UNKNOWN; averaged
+  CORRECT/DOUBLE_COUNT (201.1275, 3.0961, 0.8902) UNKNOWN;
+  MAGNITUDE_EPS exact, widening τ ±8 ps cannot merge while
+  ωτ = Q filed; scaled blood 5.8 + crossover at formal f_r +
+  dose/decay fail. Blood 5.8 GHz UNAVAILABLE; live RF
+  UNAVAILABLE; `external_actions_enabled=false`. Tests JS
+  2608/2608 + Python 6/6 + CoCalc self-check PASS, scrub clean
+  (policy word only). Real endpoint check 2026-12-27 20:37 CST:
+  live Pages console loaded (crawled 2026-12-28 02:37 UTC)
+  serving Advance 111 — Advances 5–111 live; Advances 112–118
+  local only, ride the same pending approval tap, no duplicate
+  queued, not claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, next real quantity (Advance 119) —
+  each verified before it is called done.
+- 2026-12-27 — Advance 119 (hourly loop, real only): conduction vs
+  displacement current density per unit E-field
+  (`docs/conduction-displacement-current.md` + six fields in
+  `assets/calculator.js` calculate(), linked index.html + README) —
+  J_c = σ_eff, J_d = ωε₀ε′, J_c/J_d = tan δ exactly, J_d/J_c = Q = ωτ,
+  phase(J/E) = 90° − loss angle; muscle 2.45 GHz J_c 1.7400 /
+  J_d 7.1830 / |J| 7.3907 A/m² per V/m, ratio 0.2422, phase
+  76.3830°; blood |J| 8.3294 highest, fat 0.7280 lowest (phase
+  81.3096° closest to lossless 90°), bone ratio 0.2510 passes
+  muscle; displacement dominates every cited point while only J_c
+  dissipates; scalar-sum 8.9230 / ε″-for-ε′ (= J_c) / |ε| near-miss
+  (= |J|) signatures; lossless J_c 0, phase 90°. Blood 5.8 GHz
+  UNAVAILABLE; live RF UNAVAILABLE; `external_actions_enabled=false`.
+  Tests JS 2632/2632 + Python 6/6 + CoCalc self-check PASS, scrub
+  clean (policy word only). Real endpoint check 2026-12-27 21:38 CST:
+  live Pages console loaded (crawled 2026-12-28 03:38 UTC) serving
+  Advance 111 — Advances 5–111 live; Advances 112–119 local only,
+  ride the same pending approval tap, no duplicate queued, not
+  claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, CoCalc Exercise AO conduction vs
+  displacement current in Python (Advance 120) — each verified
+  before it is called done.
+- 2026-12-27 — Advance 120 (hourly loop, real only): CoCalc Exercise
+  AO conduction vs displacement current in Python
+  (`docs/cocalc-exercise-conduction-displacement-current.md` + six
+  fields in `notebooks/cocalc_exercises.py` calculate(), linked
+  index.html + README + cocalc-exercises list) — second node
+  Advance 119, per unit E-field J_c = ωε₀ε″ = σ, J_d = ωε₀ε′,
+  |J| = ωε₀|ε| hypotenuse never scalar sum 8.9230, J_c/J_d = tan δ
+  exactly, J_d/J_c = Q = ωτ, phase(J/E) = 90° − loss angle; muscle
+  2.45 GHz J_c 1.7400 / J_d 7.1830 / |J| 7.3907 A/m² per V/m, ratio
+  0.2422, phase 76.3830°; blood |J| 8.3294 highest, fat 0.7280
+  lowest (phase 81.3096° closest to lossless 90°), bone ratio
+  0.2510 passes muscle; displacement dominates every cited point
+  while only J_c dissipates; sweep |J| rises, ratio lowest cited
+  2.45 GHz; lossless J_c 0, phase 90°, GHz-as-MHz J_c unmoved /
+  J_d 0.0072 / ratio 242.2389. Blood 5.8 GHz UNAVAILABLE; live RF
+  UNAVAILABLE; `external_actions_enabled=false`. Tests JS
+  2646/2646 + Python 6/6 + CoCalc self-check PASS incl. Exercise
+  AO, scrub clean. Real endpoint check 2026-12-27 22:36 CST: live
+  Pages console loaded (crawled 2026-12-28 04:36 UTC) serving
+  Advance 111 — Advances 5–111 live; Advances 112–120 local only,
+  ride the same pending approval tap, no duplicate queued, not
+  claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, assessment conduction-vs-displacement
+  ordering (Advance 121) — each verified before it is called done.
+- 2026-12-27 — Advance 121 (hourly loop, real only): assessment
+  conduction-vs-displacement ordering
+  (`docs/assessment-conduction-displacement-current.md`, linked
+  index.html + README + rubric thirty-ninth item) — |J| blood
+  8.3294>muscle 7.3907>skin 5.3812>bone 1.6020>fat 0.7280 is |ε|
+  ordering, J_c/J_d=tan δ blood 0.3202>skin 0.2819>bone 0.2510>
+  muscle 0.2422>fat 0.1528, phase fat 81.3096°>blood 72.2451°
+  reverses loss angle; skin/muscle |J| 0.7281 vs α 0.9857,
+  bone/muscle ratio 1.0361 vs |J| 0.2168; sweep |J| ratio 5.6377
+  not 6.444, ratio lowest cited 2.45 GHz, conduction dominance
+  fails; scaled blood 5.8 + dose/safe-depth fail. Blood 5.8 GHz
+  UNAVAILABLE; live RF UNAVAILABLE; `external_actions_enabled=false`.
+  Tests JS 2663/2663 + Python 6/6 + CoCalc self-check PASS, scrub
+  clean. Real endpoint check 2026-12-27 23:36 CST: live Pages
+  console loaded (crawled 2026-12-28 05:36 UTC) serving Advance
+  111 — Advances 5–111 live; Advances 112–121 local only, ride the
+  same pending approval tap, no duplicate queued, not claimed live
+  until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, troubleshooting
+  conduction-vs-displacement errors (Advance 122) — each verified
+  before it is called done.
+- 2026-12-28 — Advance 122 (hourly loop, real only): troubleshooting
+  conduction-vs-displacement errors by signature
+  (`docs/troubleshooting-conduction-displacement-current.md`, linked
+  index.html + README) — muscle 2.45 GHz J_c 1.7400 / J_d 7.1830 /
+  |J| 7.3907 A/m² per V/m, ratio 0.2422, phase 76.3830°; signatures
+  scalar sum 8.9230 (averaged 8.1569 is neither), difference 5.4430,
+  ε′-dropped J_d 0.1363, ε″-for-ε′ J_d 1.7400 = J_c (ratio 1.0000,
+  phase 45°), |ε| near-miss J_d 7.3907 = |J| (ratio 0.2354, phase
+  76.7521°, separate on ratio/phase), √ε′ 0.9895, f-for-ω J_d 1.1432
+  ratio 1.5220 falsely crossing 1, 2π-twice 45.1321, σ-as-ε″ J_c
+  0.2372, double-count J_c 3.4800 / |J| 7.9816 / phase 64.1508°,
+  phase-swap 13.6170° = loss angle, inverted ratio 4.1282 = Q;
+  wrong-point/wrong-tissue/GHz-as-MHz (J_c unmoved, J_d 0.0072,
+  ratio 242.2389, phase 0.2365°) separate on the filed triple;
+  displacement-dominance-as-no-dissipation, dose, and scaled blood
+  5.8 GHz fail. Blood 5.8 GHz UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2690/2690 + Python 6/6
+  + CoCalc self-check PASS, scrub clean. Real endpoint check
+  2026-12-28 00:36 CST: live Pages console loaded (crawled
+  2026-12-28 06:36 UTC) serving Advance 111 — Advances 5–111 live;
+  Advances 112–122 local only, ride the same pending approval tap,
+  no duplicate queued, not claimed live until pushed and
+  re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, CoCalc Exercise AP grading
+  conduction-vs-displacement signatures (Advance 123) — each
+  verified before it is called done.
+- 2026-12-28 — Advance 123 (hourly loop, real only): CoCalc
+  Exercise AP grading conduction-vs-displacement signatures
+  (`docs/cocalc-exercise-conduction-displacement-grading.md` +
+  `grade_conduction_displacement()`/23 signatures in
+  `notebooks/cocalc_exercises.py`, linked index.html + README +
+  cocalc-exercises list) — quintuple (J_c, J_d, |J|, J_c/J_d,
+  phase°) cited muscle 2.45 GHz, CORRECT 1.7400/7.1830/7.3907/
+  0.2422/76.3830; scalar-sum 8.9230, difference 5.4430,
+  ε′-dropped 0.1363, ε″-for-ε′ 1.7400/1.0000/45°, |ε| near-miss
+  J_d 7.3907 = |J| itself (|J| 7.5928, ratio 0.2354, phase
+  76.7521°), √ε′ 0.9895, f-for-ω 1.1432/1.5220, 2π-twice
+  45.1321, σ-as-ε″ 0.2372, double-count 3.4800/7.9816/64.1508°,
+  phase-swapped 13.6170°, ratio-inverted 4.1282, wrong-point/
+  wrong-tissue, GHz-as-MHz J_c unmoved/J_d 0.0072/ratio
+  242.2389, lossless 0/0/90°; tolerances currents ±0.005, ratio
+  ±0.0005, phase ±0.05°, rounding CORRECT, mixed/averaged
+  8.1569/nan UNKNOWN. Blood 5.8 GHz UNAVAILABLE; live RF
+  UNAVAILABLE; `external_actions_enabled=false`. Tests JS
+  2709/2709 + Python 6/6 + CoCalc self-check PASS incl. Exercise
+  AP, scrub clean. Real endpoint check 2026-12-28 01:39 CST:
+  live Pages console loaded (crawled 07:39 UTC) serving Advance
+  111 — Advances 5–111 live; Advances 112–123 local only, ride
+  the same pending approval tap, no duplicate queued, not
+  claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, assessment Exercise AP UNKNOWN
+  cases (Advance 124) — each verified before it is called done.
+- 2026-12-28 — Advance 124 (hourly loop, real only): assessment
+  Exercise AP UNKNOWN cases
+  (`docs/assessment-conduction-displacement-unknown-cases.md`,
+  linked index.html + README + rubric fortieth item; notebook
+  self-checks) — rounding (1.74, 7.18, 7.39, 0.242, 76.38)
+  CORRECT; mixed |ε| J_d 7.3907 (= |J| itself) beside correct
+  |J|/ratio/phase UNKNOWN (own 7.5928/0.2354/76.7521° are
+  0.2021/0.0068/0.3691° away); averaged CORRECT/SCALAR_SUM
+  |J| 8.1569 UNKNOWN, 0.7662 from both parents; MAGNITUDE_EPS
+  exact label, widening currents ±0.25 alone cannot merge it
+  into CORRECT while ratio/phase filed, widening ratio ±0.01
+  would reach bone 0.2510 (0.0088 gap) and 3.00 GHz 0.2463
+  (0.0041); scaled blood 5.8 GHz + displacement-dominance-as-
+  no-dissipation + |J|-as-dose fail. Blood 5.8 GHz UNAVAILABLE;
+  live RF UNAVAILABLE; `external_actions_enabled=false`. Tests
+  JS 2725/2725 + Python 6/6 + CoCalc self-check PASS incl.
+  Advance 124 cases, scrub clean. Real endpoint check
+  2026-12-28 02:51 CST: live Pages console loaded (crawled
+  08:51 UTC) serving Advance 111 — Advances 5–111 live;
+  Advances 112–124 local only, ride the same pending approval
+  tap, no duplicate queued, not claimed live until pushed and
+  re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, next real quantity: complex Poynting
+  / time-average power density per unit E-field (Advance 125)
+  — each verified before it is called done.
+- 2026-12-28 — Advance 125 (hourly loop, real only): complex
+  Poynting vector / time-average power density per unit RMS
+  E-field (`docs/complex-poynting-power-density.md` + 6 fields in
+  `assets/calculator.js`, linked index.html + README) — RMS
+  phasors S_c = conj(Y) = G − jB, <S> = Re(S_c) = n′/η₀,
+  Im(S_c) = κ/η₀ reactive, phase(S_c) = +phase(η),
+  Im/Re = κ/n′ = tan(loss angle/2) not tan δ; muscle 2.45 GHz
+  19.4085 + j2.3172 mW/m² per (V/m)², |S_c| 19.5464, phase
+  +6.8085°, Im/Re 0.1194; blood <S> 20.5019 > fat 6.1171
+  (ratio 3.3516 = n′ ratio, not σ ratio), sweep Re(S_c) falls
+  19.9677 → 18.7085 while σ rises, Im lowest at 2.45 GHz cited;
+  identity 2α·Re(S_c) = σ_eff (muscle 1.7400), peak-phasor
+  values exactly half 9.7043 + j1.1586, lossless Im/phase
+  exactly 0. Blood 5.8 GHz UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2762/2762 +
+  Python 6/6 + CoCalc self-check PASS, scrub clean (policy
+  word only). Real endpoint check 2026-12-28 03:38 CST: live
+  Pages console loaded (crawled 09:38 UTC) serving Advance
+  111 — Advances 5–111 live; Advances 112–125 local only, ride
+  the same pending approval tap, no duplicate queued, not
+  claimed live until pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, CoCalc Exercise AQ complex Poynting
+  in Python (Advance 126) — each verified before it is called done.

@@ -158,6 +158,33 @@ def calculate(frequency_hz, eps_r, conductivity):
     free_space_wavenumber = omega / C0
     period = 1 / frequency_hz
     phase_delay_per_metre = 1 / vp
+    # Exercise AM (Advance 114): charge-relaxation time in
+    # Python, second node for Advance 113. tau = eps0*eps'/sigma
+    # = eps'/(omega*eps''); omega*tau = eps'/eps'' = Q exactly;
+    # formal f_r = 1/(2*pi*tau) = f*tan(delta), arithmetic only
+    # (eps'/sigma at f_r are uncited, no crossover claimed).
+    # Lossless: tau and omega*tau math.inf, formal f_r 0. Tau has
+    # no f in it, so GHz-as-MHz leaves tau and collapses omega*tau.
+    # Model quantity at one cited point -- not a dose/safe depth/
+    # measured decay.
+    charge_relaxation_time = (EPS0 * eps_r / conductivity
+                              if conductivity > 0 else math.inf)
+    charge_relaxation_omega_tau = (eps_r / eps_pp
+                                   if eps_pp > 0 else math.inf)
+    formal_relaxation_frequency = (frequency_hz * ratio
+                                   if eps_pp > 0 else 0)
+    # Exercise AO (Advance 120): conduction vs displacement
+    # current density per unit E-field in Python, second node
+    # for Advance 119. J_c = omega*eps0*eps'' = sigma_eff (in
+    # phase with E), J_d = omega*eps0*eps' (90 deg ahead, the j
+    # term), |J| = omega*eps0*|eps| hypotenuse, never scalar
+    # sum; J_c/J_d = tan delta exactly, J_d/J_c = Q = omega*tau,
+    # phase(J/E) = atan2(J_d, J_c) = 90 deg - loss angle (90 deg
+    # lossless, J_c 0, J_d/J_c math.inf). Displacement dominates
+    # every cited point; only J_c dissipates. Model quantity at
+    # one cited point -- not a measured current/dose/exposure.
+    conduction_current = omega * EPS0 * eps_pp
+    displacement_current = omega * EPS0 * eps_r
     # Exercise Q (Advance 48): loss tangent in Python, second node
     # for Advance 47. tan delta = eps''/eps' (dimensionless; eps''
     # first, never sigma/eps'); loss angle atan(tan delta) in
@@ -221,6 +248,18 @@ def calculate(frequency_hz, eps_r, conductivity):
         "phase_delay_per_mm_s": phase_delay_per_metre / 1000,
         "phase_delay_per_wavelength_s": wavelength_medium / vp,
         "phase_delay_free_space_per_metre_s": 1 / C0,
+        "charge_relaxation_time_s": charge_relaxation_time,
+        "charge_relaxation_omega_tau": charge_relaxation_omega_tau,
+        "formal_relaxation_frequency_hz": formal_relaxation_frequency,
+        "conduction_current_density_per_unit_e_field": conduction_current,
+        "displacement_current_density_per_unit_e_field": displacement_current,
+        "total_current_density_magnitude_per_unit_e_field": math.hypot(
+            conduction_current, displacement_current),
+        "conduction_to_displacement_ratio": ratio,
+        "displacement_to_conduction_ratio": (1 / ratio
+                                             if ratio > 0 else math.inf),
+        "total_current_phase_deg": math.degrees(
+            math.atan2(displacement_current, conduction_current)),
     }
 
 
@@ -1199,6 +1238,110 @@ def grade_phase_delay(delay_ns_per_m, delay_ps_per_mm,
     tolerances = (delay_tol, delay_tol, k0_tol,
                   period_tol, period_tol, alpha_tol)
     for signature in PHASE_DELAY_SIGNATURES:
+        if all(_field_matches(value, sig, tol)
+               for value, sig, tol in zip(reported, signature[1:],
+                                          tolerances)):
+            return signature[0]
+    return "UNKNOWN_LOG_BOTH_INPUT_SETS"
+
+
+# Exercise AN (Advance 117): grade a charge-relaxation report by
+# signature. Reference is the cited muscle 2.45 GHz point (Moqadam &
+# Kazemi 2023 Table 2: eps' 52.7, sigma 1.74 S/m, extra tan delta 0).
+# Each signature carries the (tau ps, omega*tau, formal f_r GHz)
+# triple its filed error implies, except the one-field slips
+# (OMEGA_TAU_INVERTED, FR_MISSING_2PI), which keep the correct set
+# with one wrong field. GHZ_AS_MHZ leaves tau and formal f_r
+# unmoved and collapses omega*tau 1000x. LOSSLESS is inf/inf/0.
+CHARGE_RELAXATION_SIGNATURES = [
+    ("CORRECT", 268.1699, 4.1282, 0.5935),
+    ("EPS_PRIME_DROPPED", 5.0886, 0.0783, 31.2767),
+    ("EPS_PP_FOR_EPS_PRIME", 64.9612, 1.0000, 2.4500),
+    ("PERIOD_AS_TAU", 408.1633, 6.2832, 0.3899),
+    ("TWO_PI_HIGH", 1684.9614, 25.9380, 0.0945),
+    ("TWO_PI_LOW", 42.6806, 0.6570, 3.7290),
+    ("DOUBLE_COUNT", 134.0850, 2.0641, 1.1870),
+    ("SIGMA_AS_EPS_PP", 1967.5030, 30.2874, 0.0809),
+    ("MAGNITUDE_EPS", 275.9259, 4.2475, 0.5768),
+    ("SQRT_EPS_PRIME", 36.9407, 0.5687, 4.3084),
+    ("EPS0_DROPPED", 30.2874, 0.4662, 5.2548),
+    ("OMEGA_TAU_INVERTED", 268.1699, 0.2422, 0.5935),
+    ("FR_MISSING_2PI", 268.1699, 4.1282, 3.7290),
+    ("TAU_NS_DIGITS_AS_PS", 0.2682, 0.0041, 593.4854),
+    ("TAU_PS_AS_NS", 268169.9412, 4128.1555, 0.0006),
+    ("WRONG_POINT_0_90_GHZ", 518.3468, 2.9312, 0.3070),
+    ("WRONG_POINT_5_80_GHZ", 86.5166, 3.1529, 1.8396),
+    ("WRONG_TISSUE_FAT", 425.0010, 6.5424, 0.3745),
+    ("WRONG_TISSUE_BONE", 258.8147, 3.9841, 0.6149),
+    ("WRONG_TISSUE_BLOOD", 202.8794, 3.1231, 0.7845),
+    ("GHZ_AS_MHZ", 268.1699, 0.0041, 0.5935),
+    ("LOSSLESS", math.inf, math.inf, 0.0),
+]
+
+
+def grade_charge_relaxation(tau_ps, omega_tau, formal_fr_ghz,
+                            tau_tol=0.05, omega_tau_tol=0.005,
+                            fr_tol=0.005):
+    """Return the signature name matching a reported (tau ps,
+    omega*tau, formal f_r GHz) triple for muscle at 2.45 GHz
+    within the absolute tolerances on every field, else
+    UNKNOWN_LOG_BOTH_INPUT_SETS. A nan field never matches;
+    inf matches only the LOSSLESS signature."""
+    reported = (tau_ps, omega_tau, formal_fr_ghz)
+    tolerances = (tau_tol, omega_tau_tol, fr_tol)
+    for signature in CHARGE_RELAXATION_SIGNATURES:
+        if all(_field_matches(value, sig, tol)
+               for value, sig, tol in zip(reported, signature[1:],
+                                          tolerances)):
+            return signature[0]
+    return "UNKNOWN_LOG_BOTH_INPUT_SETS"
+
+# Exercise AP (Advance 123): grade a conduction-vs-displacement
+# report by signature. Reference is the cited muscle 2.45 GHz
+# point (Moqadam & Kazemi 2023 Table 2: eps' 52.7, sigma 1.74
+# S/m, extra tan delta 0). Each signature carries the
+# (J_c, J_d, |J|, J_c/J_d, phase deg) quintuple its filed error
+# implies, except the one-field slips (SCALAR_SUM, DIFFERENCE,
+# PHASE_SWAPPED, RATIO_INVERTED). GHZ_AS_MHZ leaves J_c unmoved
+# and collapses J_d 1000x. LOSSLESS is J_c 0, ratio 0, phase 90.
+CONDUCTION_DISPLACEMENT_SIGNATURES = [
+    ("CORRECT", 1.7400, 7.1830, 7.3907, 0.2422, 76.3830),
+    ("SCALAR_SUM", 1.7400, 7.1830, 8.9230, 0.2422, 76.3830),
+    ("DIFFERENCE", 1.7400, 7.1830, 5.4430, 0.2422, 76.3830),
+    ("EPS_PRIME_DROPPED", 1.7400, 0.1363, 1.7453, 12.7660, 4.4790),
+    ("EPS_PP_FOR_EPS_PRIME", 1.7400, 1.7400, 2.4607, 1.0000, 45.0000),
+    ("MAGNITUDE_EPS", 1.7400, 7.3907, 7.5928, 0.2354, 76.7521),
+    ("SQRT_EPS_PRIME", 1.7400, 0.9895, 2.0017, 1.7585, 29.6250),
+    ("F_FOR_OMEGA", 1.7400, 1.1432, 2.0820, 1.5220, 33.3056),
+    ("TWO_PI_TWICE", 1.7400, 45.1321, 45.1656, 0.0386, 87.7921),
+    ("SIGMA_AS_EPS_PP", 0.2372, 7.1830, 7.1869, 0.0330, 88.1089),
+    ("DOUBLE_COUNT", 3.4800, 7.1830, 7.9816, 0.4845, 64.1508),
+    ("PHASE_SWAPPED", 1.7400, 7.1830, 7.3907, 0.2422, 13.6170),
+    ("RATIO_INVERTED", 1.7400, 7.1830, 7.3907, 4.1282, 76.3830),
+    ("WRONG_POINT_0_90_GHZ", 0.9400, 2.7553, 2.9112, 0.3412, 71.1624),
+    ("WRONG_POINT_1_80_GHZ", 1.3400, 5.3624, 5.5273, 0.2499, 75.9698),
+    ("WRONG_POINT_3_00_GHZ", 2.1400, 8.6887, 8.9483, 0.2463, 76.1636),
+    ("WRONG_POINT_5_80_GHZ", 4.9620, 15.6446, 16.4126, 0.3172, 72.4025),
+    ("WRONG_TISSUE_BLOOD", 2.5400, 7.9326, 8.3294, 0.3202, 72.2451),
+    ("WRONG_TISSUE_SKIN", 1.4600, 5.1794, 5.3812, 0.2819, 74.2576),
+    ("WRONG_TISSUE_BONE", 0.3900, 1.5538, 1.6020, 0.2510, 75.9101),
+    ("WRONG_TISSUE_FAT", 0.1100, 0.7197, 0.7280, 0.1528, 81.3096),
+    ("GHZ_AS_MHZ", 1.7400, 0.0072, 1.7400, 242.2389, 0.2365),
+    ("LOSSLESS", 0.0000, 7.1830, 7.1830, 0.0000, 90.0000),
+]
+
+
+def grade_conduction_displacement(j_c, j_d, j_mag, ratio, phase_deg,
+                                  current_tol=0.005, ratio_tol=0.0005,
+                                  phase_tol=0.05):
+    """Return the signature name matching a reported
+    (J_c, J_d, |J|, J_c/J_d, phase deg) quintuple for muscle at
+    2.45 GHz within the absolute tolerances on every field, else
+    UNKNOWN_LOG_BOTH_INPUT_SETS. A nan field never matches."""
+    reported = (j_c, j_d, j_mag, ratio, phase_deg)
+    tolerances = (current_tol, current_tol, current_tol,
+                  ratio_tol, phase_tol)
+    for signature in CONDUCTION_DISPLACEMENT_SIGNATURES:
         if all(_field_matches(value, sig, tol)
                for value, sig, tol in zip(reported, signature[1:],
                                           tolerances)):
@@ -2449,6 +2592,205 @@ def main():
     assert grade_phase_delay(24.2150, 24.2150, 51.3482, 0.4082, 0.4082, 0.0,
                              delay_tol=0.20) == "LOSSLESS_DELAY"
     print("exercise AL phase-delay grading self-check PASS (21 signatures + UNKNOWN gate)")
+    # Advance 112 assessment self-checks: rounding CORRECT; mixed
+    # lossless delay beside correct fields UNKNOWN; averaged
+    # CORRECT/LOSSLESS_DELAY UNKNOWN; lossless exact, widening
+    # delay alone cannot merge it into CORRECT while alpha filed.
+    assert grade_phase_delay(24.39, 24.39, 51.35, 0.41, 0.41, 44.83) == "CORRECT"
+    assert grade_phase_delay(24.2150, 24.3895, 51.3482, 0.4082, 0.4082, 44.8257) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_phase_delay(24.3023, 24.3023, 51.3482, 0.4082, 0.4082, 22.4129) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_phase_delay(24.2150, 24.2150, 51.3482, 0.4082, 0.4082, 0.0, delay_tol=0.20) == "LOSSLESS_DELAY"
+    # Exercise AM self-checks: charge relaxation matches browser
+    # node; tau ordering is Q ordering (reverse tan delta), fat
+    # only tau > T; identities omega*tau = Q, T/tau = 2*pi*tan,
+    # formal f_r = f*tan; sweep tau falls, omega*tau max 2.45 GHz
+    # cited; lossless inf/0, double-count halves, sigma-as-epspp
+    # gross, GHz-as-MHz tau unchanged / omega*tau collapses.
+    am_pts = [(5.28, 0.11, 425.0010, 6.5424, 0.3745),
+              (52.7, 1.74, 268.1699, 4.1282, 0.5935),
+              (11.4, 0.39, 258.8147, 3.9841, 0.6149),
+              (38, 1.46, 230.4515, 3.5475, 0.6906),
+              (58.2, 2.54, 202.8794, 3.1231, 0.7845)]
+    am_rows = [calculate(2.45e9, e, sg) for e, sg, _, _, _ in am_pts]
+    for r, (_, _, tau_exp, wt_exp, fr_exp) in zip(am_rows, am_pts):
+        assert abs(r["charge_relaxation_time_s"] * 1e12
+                   - tau_exp) < 0.001, r
+        assert abs(r["charge_relaxation_omega_tau"] - wt_exp) < 0.001, r
+        assert abs(r["formal_relaxation_frequency_hz"] / 1e9
+                   - fr_exp) < 0.001, r
+        assert abs(r["charge_relaxation_omega_tau"]
+                   - r["quality_factor"]) < 1e-9, r
+        assert abs(r["period_s"] / r["charge_relaxation_time_s"]
+                   - 2 * math.pi * r["effective_loss_tangent"]) < 1e-9, r
+        assert abs(r["formal_relaxation_frequency_hz"]
+                   - 2.45e9 * r["effective_loss_tangent"]) < 1e-3, r
+    assert all(am_rows[i]["charge_relaxation_time_s"]
+               > am_rows[i + 1]["charge_relaxation_time_s"]
+               for i in range(4))
+    assert am_rows[0]["charge_relaxation_time_s"] > am_rows[0]["period_s"]
+    assert all(r["charge_relaxation_time_s"] < r["period_s"]
+               for r in am_rows[1:])
+    assert abs(am_rows[0]["charge_relaxation_time_s"]
+               / am_rows[4]["charge_relaxation_time_s"] - 2.0949) < 0.001
+    assert abs(am_rows[1]["charge_relaxation_time_s"]
+               / am_rows[2]["charge_relaxation_time_s"] - 1.0361) < 0.001
+    am_sweep = [(0.90, 55.03, 0.94, 518.35, 2.9312),
+                (1.80, 53.55, 1.34, 353.84, 4.0018),
+                (2.45, 52.7, 1.74, 268.17, 4.1282),
+                (3.00, 52.06, 2.14, 215.40, 4.0601),
+                (5.80, 48.485, 4.962, 86.52, 3.1529)]
+    am_tau, am_wt = [], []
+    for ghz, e, sg, tau_exp, wt_exp in am_sweep:
+        r = calculate(ghz * 1e9, e, sg)
+        assert abs(r["charge_relaxation_time_s"] * 1e12
+                   - tau_exp) < 0.01, r
+        assert abs(r["charge_relaxation_omega_tau"] - wt_exp) < 0.001, r
+        am_tau.append(r["charge_relaxation_time_s"])
+        am_wt.append(r["charge_relaxation_omega_tau"])
+    assert all(am_tau[i] > am_tau[i + 1] for i in range(4))
+    assert am_wt[2] == max(am_wt)
+    am_lossless = calculate(2.45e9, 52.7, 0)
+    assert am_lossless["charge_relaxation_time_s"] == math.inf
+    assert am_lossless["charge_relaxation_omega_tau"] == math.inf
+    assert am_lossless["formal_relaxation_frequency_hz"] == 0
+    am_double = calculate(2.45e9, 52.7, 2 * 1.74)
+    assert abs(am_double["charge_relaxation_time_s"] * 1e12
+               - 134.0850) < 0.001
+    am_sigma = calculate(2.45e9, 52.7,
+                         1.74 * 2 * math.pi * 2.45e9 * EPS0)
+    assert abs(am_sigma["charge_relaxation_time_s"] * 1e12
+               - 1967.5030) < 0.001
+    am_ghz_mhz = calculate(2.45e6, 52.7, 1.74)
+    assert abs(am_ghz_mhz["charge_relaxation_time_s"]
+               - am_rows[1]["charge_relaxation_time_s"]) < 1e-18
+    assert abs(am_ghz_mhz["charge_relaxation_omega_tau"]
+               - 0.0041) < 0.0001
+    assert abs(EPS0 / 1.74 * 1e12 - 5.0886) < 0.001
+    assert abs(1 / (2 * math.pi * 2.45e9) * 1e12 - 64.9612) < 0.001
+    print("exercise AM charge-relaxation self-check PASS (muscle tau 268.1699 ps, omega*tau 4.1282 = Q, formal f_r 0.5935 GHz)")
+    # Exercise AN self-checks: every signature grades to itself;
+    # rounding is CORRECT; mixed/averaged/nan stay UNKNOWN.
+    for sig in CHARGE_RELAXATION_SIGNATURES:
+        assert grade_charge_relaxation(*sig[1:]) == sig[0], sig[0]
+    assert grade_charge_relaxation(268.17, 4.13, 0.594) == "CORRECT"
+    assert grade_charge_relaxation(275.9259, 4.1282, 0.5935) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_charge_relaxation(201.1275, 3.0961, 0.8902) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_charge_relaxation(math.nan, 4.1282, 0.5935) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_charge_relaxation(268.1699, 0.2422, 0.5935) == "OMEGA_TAU_INVERTED"
+    assert grade_charge_relaxation(268.1699, 0.0041, 0.5935) == "GHZ_AS_MHZ"
+    # Advance 118 assessment cases: rounding CORRECT, mixed and
+    # averaged UNKNOWN, |eps| exact label; widening tau alone
+    # cannot merge MAGNITUDE_EPS into CORRECT.
+    assert grade_charge_relaxation(275.9259, 4.2475, 0.5768) == "MAGNITUDE_EPS"
+    assert grade_charge_relaxation(275.9259, 4.2475, 0.5768,
+                                   tau_tol=8) == "MAGNITUDE_EPS"
+    print("exercise AN charge-relaxation grading self-check PASS (22 signatures, UNKNOWN gate)")
+    # Exercise AO self-checks: conduction vs displacement current
+    # matches browser node; |J| ordering is |eps| ordering (bone
+    # ratio passes muscle), phase reverses loss angle (fat
+    # closest to 90); identities J_c/J_d = tan delta, J_d/J_c =
+    # Q, phase + loss angle = 90; sweep |J| rises, ratio lowest
+    # 2.45 GHz cited; lossless 0/inf/90, scalar-sum signature,
+    # double-count doubles J_c only, GHz-as-MHz J_c unmoved.
+    ao_pts = [(58.2, 2.54, 2.5400, 7.9326, 8.3294, 0.3202, 72.2451),
+              (52.7, 1.74, 1.7400, 7.1830, 7.3907, 0.2422, 76.3830),
+              (38, 1.46, 1.4600, 5.1794, 5.3812, 0.2819, 74.2576),
+              (11.4, 0.39, 0.3900, 1.5538, 1.6020, 0.2510, 75.9101),
+              (5.28, 0.11, 0.1100, 0.7197, 0.7280, 0.1528, 81.3096)]
+    ao_rows = [calculate(2.45e9, e, sg) for e, sg, *_ in ao_pts]
+    for r, (_, sg, jc, jd, jmag, ratio_exp, phase_exp) in zip(ao_rows, ao_pts):
+        assert abs(r["conduction_current_density_per_unit_e_field"]
+                   - jc) < 0.0001, r
+        assert abs(r["conduction_current_density_per_unit_e_field"]
+                   - sg) < 1e-12, r
+        assert abs(r["displacement_current_density_per_unit_e_field"]
+                   - jd) < 0.0001, r
+        assert abs(r["total_current_density_magnitude_per_unit_e_field"]
+                   - jmag) < 0.0001, r
+        assert abs(r["conduction_to_displacement_ratio"]
+                   - ratio_exp) < 0.0001, r
+        assert abs(r["total_current_phase_deg"] - phase_exp) < 0.0001, r
+        assert abs(r["conduction_to_displacement_ratio"]
+                   - r["effective_loss_tangent"]) < 1e-12, r
+        assert abs(r["displacement_to_conduction_ratio"]
+                   - r["quality_factor"]) < 1e-9, r
+        assert abs(r["total_current_phase_deg"]
+                   + r["loss_angle_deg"] - 90) < 1e-9, r
+        assert (r["displacement_current_density_per_unit_e_field"]
+                > r["conduction_current_density_per_unit_e_field"]), r
+    assert all(ao_rows[i]["total_current_density_magnitude_per_unit_e_field"]
+               > ao_rows[i + 1]["total_current_density_magnitude_per_unit_e_field"]
+               for i in range(4))
+    assert (ao_rows[3]["conduction_to_displacement_ratio"]
+            > ao_rows[1]["conduction_to_displacement_ratio"])
+    assert ao_rows[4]["total_current_phase_deg"] == max(
+        r["total_current_phase_deg"] for r in ao_rows)
+    assert abs(ao_rows[0]["total_current_density_magnitude_per_unit_e_field"]
+               / ao_rows[4]["total_current_density_magnitude_per_unit_e_field"]
+               - 11.4415) < 0.001
+    ao_sweep = [(0.90, 55.03, 0.94, 2.7553, 2.9112, 0.3412),
+                (1.80, 53.55, 1.34, 5.3624, 5.5273, 0.2499),
+                (2.45, 52.7, 1.74, 7.1830, 7.3907, 0.2422),
+                (3.00, 52.06, 2.14, 8.6887, 8.9483, 0.2463),
+                (5.80, 48.485, 4.962, 15.6446, 16.4126, 0.3172)]
+    ao_jmag, ao_ratio = [], []
+    for ghz, e, sg, jd_exp, jmag_exp, ratio_exp in ao_sweep:
+        r = calculate(ghz * 1e9, e, sg)
+        assert abs(r["displacement_current_density_per_unit_e_field"]
+                   - jd_exp) < 0.0001, r
+        assert abs(r["total_current_density_magnitude_per_unit_e_field"]
+                   - jmag_exp) < 0.0001, r
+        assert abs(r["conduction_to_displacement_ratio"]
+                   - ratio_exp) < 0.0001, r
+        ao_jmag.append(r["total_current_density_magnitude_per_unit_e_field"])
+        ao_ratio.append(r["conduction_to_displacement_ratio"])
+    assert all(ao_jmag[i] < ao_jmag[i + 1] for i in range(4))
+    assert ao_ratio[2] == min(ao_ratio)
+    ao_lossless = calculate(2.45e9, 52.7, 0)
+    assert ao_lossless["conduction_current_density_per_unit_e_field"] == 0
+    assert ao_lossless["conduction_to_displacement_ratio"] == 0
+    assert ao_lossless["displacement_to_conduction_ratio"] == math.inf
+    assert abs(ao_lossless["total_current_phase_deg"] - 90) < 1e-9
+    ao_muscle = ao_rows[1]
+    assert abs(ao_muscle["conduction_current_density_per_unit_e_field"]
+               + ao_muscle["displacement_current_density_per_unit_e_field"]
+               - 8.9230) < 0.0001
+    ao_double = calculate(2.45e9, 52.7, 2 * 1.74)
+    assert abs(ao_double["conduction_current_density_per_unit_e_field"]
+               - 3.4800) < 1e-12
+    assert abs(ao_double["displacement_current_density_per_unit_e_field"]
+               - ao_muscle["displacement_current_density_per_unit_e_field"]) < 1e-12
+    ao_ghz_mhz = calculate(2.45e6, 52.7, 1.74)
+    assert abs(ao_ghz_mhz["conduction_current_density_per_unit_e_field"]
+               - 1.7400) < 1e-12
+    assert abs(ao_ghz_mhz["displacement_current_density_per_unit_e_field"]
+               - 0.0072) < 0.0001
+    assert abs(ao_ghz_mhz["conduction_to_displacement_ratio"]
+               - 242.2389) < 0.001
+    print("exercise AO conduction-displacement self-check PASS (muscle Jc 1.7400, Jd 7.1830, |J| 7.3907, phase 76.3830)")
+    # Exercise AP self-checks: every signature grades to itself;
+    # rounding is CORRECT; mixed, averaged, and nan are UNKNOWN.
+    for sig in CONDUCTION_DISPLACEMENT_SIGNATURES:
+        assert grade_conduction_displacement(*sig[1:]) == sig[0], sig[0]
+    assert grade_conduction_displacement(
+        1.74, 7.18, 7.39, 0.242, 76.38) == "CORRECT"
+    assert grade_conduction_displacement(
+        1.7400, 7.3907, 7.3907, 0.2422, 76.3830) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_conduction_displacement(
+        1.7400, 7.1830, 8.1569, 0.2422, 76.3830) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_conduction_displacement(
+        math.nan, 7.1830, 7.3907, 0.2422, 76.3830) == "UNKNOWN_LOG_BOTH_INPUT_SETS"
+    assert grade_conduction_displacement(
+        1.7400, 7.3907, 7.5928, 0.2354, 76.7521) == "MAGNITUDE_EPS"
+    assert grade_conduction_displacement(
+        1.7400, 0.0072, 1.7400, 242.2389, 0.2365) == "GHZ_AS_MHZ"
+    # Advance 124 assessment cases: rounding CORRECT, mixed and
+    # averaged UNKNOWN, |eps| exact label; widening currents alone
+    # cannot merge MAGNITUDE_EPS into CORRECT.
+    assert grade_conduction_displacement(
+        1.7400, 7.3907, 7.5928, 0.2354, 76.7521,
+        current_tol=0.25) == "MAGNITUDE_EPS"
+    print("exercise AP conduction-displacement grading self-check PASS (23 signatures, CORRECT 1.7400/7.1830/7.3907/0.2422/76.3830)")
     for label, f, eps_r, sigma, rho, source in POINTS:
         r = calculate(f, eps_r, sigma)
         print(

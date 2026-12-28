@@ -221,6 +221,54 @@ delay, an interpolated uncited-frequency delay, averaging
 disagreeing nodes, a scaled blood 5.8 GHz delay, or calling delay a
 signal-arrival/safe timing all fail.
 
+Thirty-sixth worked item: `docs/assessment-phase-delay-unknown-cases.md`
+(Advance 112) scores Exercise AL UNKNOWN handling — forced labels,
+averaging CORRECT with LOSSLESS_DELAY, filing the lossless delay
+24.2150 ns/m beside the correct derived fields, and widening the
+delay ±0.01 / k₀ ±0.05 / T and λ/vp ±0.005 / α ±0.05 tolerances to
+merge LOSSLESS_DELAY (or SIGMA_AS_EPS_PP, delay 0.0033 ns/m away)
+into CORRECT all fail.
+
+Thirty-seventh worked item: `docs/assessment-charge-relaxation.md`
+(Advance 115) scores charge-relaxation ordering — filing the τ
+ranking for tan δ or formal f_r (both reverse it), reading τ off
+the α near-tie (skin/muscle τ ratio 0.8593 vs α ratio 0.9857),
+density entering τ, the 5.0886 / 64.9612 / 408.1633 / 1684.9614 /
+42.6806 / 134.0850 / 1967.5030 ps slips, a finite lossless τ, the
+frequency ratio 6.444 for the sweep τ ratio 5.991, a crossover
+claim at formal f_r, an interpolated uncited-frequency τ,
+averaging disagreeing nodes, a scaled blood 5.8 GHz τ, or calling
+τ a dose/measured decay/safe timing all fail.
+
+Thirty-eighth worked item:
+`docs/assessment-charge-relaxation-unknown-cases.md` (Advance 118)
+scores Exercise AN UNKNOWN handling — forced labels, averaging
+CORRECT with DOUBLE_COUNT, filing the |ε| τ 275.9259 ps beside the
+correct ωτ and formal f_r, and widening the τ ±0.05 ps / ωτ ±0.005 /
+formal f_r ±0.005 GHz tolerances to merge MAGNITUDE_EPS (or
+GHZ_AS_MHZ, sharing the correct τ and formal f_r) into CORRECT all
+fail.
+
+Thirty-ninth worked item:
+`docs/assessment-conduction-displacement-current.md` (Advance 121)
+scores conduction-vs-displacement ordering — filing the |J| ranking
+for J_c/J_d or phase(J/E) (skin and bone pass muscle on the ratio,
+phase reverses the loss angle), reading |J| off the α near-tie
+(skin/muscle |J| ratio 0.7281 vs α ratio 0.9857), density entering
+J, the 8.9230 / 5.4430 / 0.1363 / 13.6170° / 4.1282 slips, a finite
+lossless J_d/J_c, the frequency ratio 6.444 for the sweep |J| ratio
+5.6377, a conduction-dominance or interpolated uncited-frequency
+claim, averaging disagreeing nodes, a scaled blood 5.8 GHz |J|, or
+calling |J| a dose/heating rate or phase a safe depth all fail.
+
+Fortieth worked item:
+`docs/assessment-conduction-displacement-unknown-cases.md` (Advance 124)
+scores Exercise AP UNKNOWN handling — forced labels, averaging
+CORRECT with SCALAR_SUM, filing the |ε| J_d 7.3907 beside the
+correct |J|, ratio, and phase, and widening the currents ±0.005 /
+ratio ±0.0005 / phase ±0.05° tolerances to merge MAGNITUDE_EPS (or
+GHZ_AS_MHZ, sharing the correct J_c) into CORRECT all fail.
+
 Fail conditions at any level: inventing or interpolating a data value,
 presenting a computed estimate as a measurement, committing a credential or
 coordinate, or claiming LIVE/connected where the check shows UNAVAILABLE.

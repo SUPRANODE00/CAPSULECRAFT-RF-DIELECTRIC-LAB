@@ -184,6 +184,20 @@ Example real point: muscle at 2.45 GHz, ε′ 52.7, σ 1.74 S/m, ρ 1090 kg/m³
 | Assessment item: phase-delay ordering (Advance 109) | `docs/assessment-phase-delay.md` |
 | Troubleshooting case: phase-delay error signatures (Advance 110) | `docs/troubleshooting-phase-delay.md` |
 | CoCalc Exercise AL: grade phase-delay signatures (Advance 111) | `docs/cocalc-exercise-phase-delay-grading.md` |
+| Assessment item: Exercise AL UNKNOWN cases (Advance 112) | `docs/assessment-phase-delay-unknown-cases.md` |
+| Charge-relaxation time τ = ε₀ε′/σ, ωτ = Q (Advance 113) | `docs/charge-relaxation-time.md` |
+| CoCalc Exercise AM: charge relaxation in Python, second node (Advance 114) | `docs/cocalc-exercise-charge-relaxation.md` |
+| Assessment item: charge-relaxation ordering (Advance 115) | `docs/assessment-charge-relaxation.md` |
+| Troubleshooting case: charge-relaxation error signatures (Advance 116) | `docs/troubleshooting-charge-relaxation.md` |
+| CoCalc Exercise AN: grade charge-relaxation signatures (Advance 117) | `docs/cocalc-exercise-charge-relaxation-grading.md` |
+| Assessment item: Exercise AN UNKNOWN cases (Advance 118) | `docs/assessment-charge-relaxation-unknown-cases.md` |
+| Conduction vs displacement current density, J_c/J_d = tan δ (Advance 119) | `docs/conduction-displacement-current.md` |
+| CoCalc Exercise AO: conduction vs displacement current in Python, second node (Advance 120) | `docs/cocalc-exercise-conduction-displacement-current.md` |
+| Assessment item: conduction-vs-displacement ordering (Advance 121) | `docs/assessment-conduction-displacement-current.md` |
+| Troubleshooting case: conduction-vs-displacement error signatures (Advance 122) | `docs/troubleshooting-conduction-displacement-current.md` |
+| CoCalc Exercise AP: grade conduction-vs-displacement signatures (Advance 123) | `docs/cocalc-exercise-conduction-displacement-grading.md` |
+| Assessment item: Exercise AP UNKNOWN cases (Advance 124) | `docs/assessment-conduction-displacement-unknown-cases.md` |
+| Complex Poynting vector, time-average power density per unit RMS E-field (Advance 125) | `docs/complex-poynting-power-density.md` |
 | Python model on cited data only, JSON report (Advance 4) | `models/real_dielectric_lab.py` |
 | Health / mode declaration | `health.json` |
 | Calculator + real-data tests | `tests/test_calculator.js` |

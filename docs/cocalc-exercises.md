@@ -242,3 +242,40 @@ no separate Android app is required, no credentials in this repo).
     2.45 GHz separates the near pair lossless 24.2150 beside
     σ-as-ε″ 24.2183 ns/m only on α (0 beside 6.1529 Np/m);
     UNKNOWN means log both input sets, never force a diagnosis.
+
+41. Exercise AM (Advance 114): recompute charge-relaxation
+    time τ = ε₀ε′/σ in Python with `calculate(...)` — see
+    `docs/cocalc-exercise-charge-relaxation.md`. Muscle at
+    2.45 GHz must match the browser node: τ 268.1699 ps,
+    ωτ 4.1282 = Q exactly, formal f_r 0.5935 GHz arithmetic
+    only (no cited crossover); fat only τ > T, lossless
+    τ Infinity, GHz-as-MHz leaves τ and collapses ωτ.
+
+42. Exercise AN (Advance 117): grade a charge-relaxation report
+    by signature with `grade_charge_relaxation(...)` — see
+    `docs/cocalc-exercise-charge-relaxation-grading.md`. The full
+    (τ ps, ωτ, formal f_r GHz) triple for muscle 2.45 GHz
+    separates GHz-as-MHz (correct τ, ωτ 0.0041) and the |ε|
+    near-miss 275.9259 ps only on ωτ; UNKNOWN means log both
+    input sets, never force a diagnosis.
+
+43. Exercise AO (Advance 120): recompute conduction vs
+    displacement current density per unit E-field in Python
+    with `calculate(...)` — see
+    `docs/cocalc-exercise-conduction-displacement-current.md`.
+    Muscle at 2.45 GHz must match the browser node: J_c 1.7400,
+    J_d 7.1830, |J| 7.3907 A/m² per V/m, J_c/J_d = tan δ
+    exactly, phase(J/E) 76.3830° = 90° − loss angle;
+    displacement dominates every cited point while only J_c
+    dissipates, lossless phase 90°, scalar sum 8.9230 is an
+    error, and |J| is never a dose.
+
+44. Exercise AP (Advance 123): grade a conduction-vs-
+    displacement report by signature with
+    `grade_conduction_displacement(...)` — see
+    `docs/cocalc-exercise-conduction-displacement-grading.md`.
+    The full (J_c, J_d, |J|, J_c/J_d, phase) quintuple for
+    muscle 2.45 GHz separates MAGNITUDE_EPS (J_d 7.3907 = |J|
+    itself) on ratio/phase and GHz-as-MHz (correct J_c 1.7400,
+    J_d 0.0072) only on the full set; UNKNOWN means log both
+    input sets, never force a diagnosis.

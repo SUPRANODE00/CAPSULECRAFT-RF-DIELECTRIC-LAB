@@ -63,6 +63,11 @@
     var intrinsicImpedancePhaseRad = 0.5 * Math.atan2(epsDoublePrime, epsPrime);
     // Computed SAR estimate from the entered E-field: sigma*|E|^2/rho. Not a measurement, not safety compliance.
     var sarLabEstimateWPerKg = (sigma * eField * eField) / rho;
+    // Advance 77/125 shared admittance parts (see return fields).
+    var admittanceRealS = (intrinsicImpedanceMagnitude * Math.cos(intrinsicImpedancePhaseRad)) /
+      (intrinsicImpedanceMagnitude * intrinsicImpedanceMagnitude);
+    var admittanceImagS = -(intrinsicImpedanceMagnitude * Math.sin(intrinsicImpedancePhaseRad)) /
+      (intrinsicImpedanceMagnitude * intrinsicImpedanceMagnitude);
 
     return {
       mode: "REAL_PUBLISHED_DATA_AND_COMPUTATION",
@@ -88,6 +93,33 @@
       // Eta phase is exactly half the loss angle. Arithmetic only.
       lossAngleDeg: Math.atan(effectiveLossTangent) * 180 / Math.PI,
       qualityFactor: effectiveLossTangent > 0 ? 1 / effectiveLossTangent : Infinity,
+      // Advance 113: effective charge-relaxation time
+      // tau = eps0*eps'/sigma_eff = eps'/(omega*eps''), so
+      // omega*tau = eps'/eps'' = Q exactly, and the formal
+      // relaxation frequency 1/(2*pi*tau) = f*tan(delta). Formal
+      // only: eps'/sigma at that frequency are not cited, so no
+      // actual tissue crossover is claimed. Lossless: tau and
+      // omega*tau are Infinity, formal frequency 0. Arithmetic
+      // on a cited point only -- not a measured decay, dose, or
+      // safe depth.
+      chargeRelaxationTimeS: epsDoublePrime > 0 ? epsPrime / (omega * epsDoublePrime) : Infinity,
+      chargeRelaxationOmegaTau: epsDoublePrime > 0 ? epsPrime / epsDoublePrime : Infinity,
+      formalRelaxationFrequencyHz: epsDoublePrime > 0 ? f * effectiveLossTangent : 0,
+      // Advance 119: conduction vs displacement current density per
+      // unit E-field (values at |E| = 1 V/m, A/m^2). Total phasor
+      // J = sigma_eff*E + j*omega*eps0*eps'*E under e^(j omega t),
+      // sigma_eff = omega*eps0*eps'' (published sigma at cited
+      // points, extra tan delta = 0). Jc/Jd = eps''/eps' = tan
+      // delta exactly, Jd/Jc = Q = omega*tau, phase(J/E) =
+      // atan2(Jd, Jc) = 90 deg - loss angle (90 deg lossless).
+      // |J| per unit E = omega*eps0*|eps|. Arithmetic on a cited
+      // point only -- not a measured current, dose, or exposure.
+      conductionCurrentDensityPerUnitEField: omega * EPS0 * epsDoublePrime,
+      displacementCurrentDensityPerUnitEField: omega * EPS0 * epsPrime,
+      totalCurrentDensityMagnitudePerUnitEField: omega * EPS0 * Math.hypot(epsPrime, epsDoublePrime),
+      conductionToDisplacementRatio: effectiveLossTangent,
+      displacementToConductionRatio: effectiveLossTangent > 0 ? 1 / effectiveLossTangent : Infinity,
+      totalCurrentPhaseDeg: Math.atan2(epsPrime, epsDoublePrime) * 180 / Math.PI,
       // Advance 53: complex refractive index N = n' - j*kappa =
       // sqrt(muR*(eps' - j*eps'')), e^(j omega t). n' = beta/k0 (the
       // slowing factor at muR=1), kappa = alpha/k0, |N| = sqrt(muR*|eps|).
@@ -169,12 +201,29 @@
       // B <= 0 and phase(Y) = -phase(eta) under e^(j omega t);
       // |Y| = 1/|eta|, Y = N/(eta0*sqrt(muR)) = gamma/(j*omega*mu).
       // G is not sigma and B is not a dose/safe-depth. Arithmetic only.
-      intrinsicAdmittanceRealS: (intrinsicImpedanceMagnitude * Math.cos(intrinsicImpedancePhaseRad)) /
-        (intrinsicImpedanceMagnitude * intrinsicImpedanceMagnitude),
-      intrinsicAdmittanceImagS: -(intrinsicImpedanceMagnitude * Math.sin(intrinsicImpedancePhaseRad)) /
-        (intrinsicImpedanceMagnitude * intrinsicImpedanceMagnitude),
+      intrinsicAdmittanceRealS: admittanceRealS,
+      intrinsicAdmittanceImagS: admittanceImagS,
       intrinsicAdmittanceMagnitudeS: 1 / intrinsicImpedanceMagnitude,
       intrinsicAdmittancePhaseDeg: -intrinsicImpedancePhaseRad * 180 / Math.PI,
+      // Advance 125: complex Poynting vector per unit RMS E-field
+      // (values at |E_rms| = 1 V/m, W/m^2). With RMS phasors
+      // S_c = E_rms * conj(H_rms) = conj(Y) = G - j*B, so the
+      // time-average power density is Re(S_c) = G = n'/eta0 at
+      // muR=1, Im(S_c) = -B >= 0 is reactive (averages zero net
+      // transport), |S_c| = |Y|, phase(S_c) = +phase(eta), and
+      // Im/Re = kappa/n' = tan(lossAngle/2), NOT tan delta.
+      // Peak-phasor convention would halve every part:
+      // (1/2)E_peak*conj(H_peak). Identity check:
+      // 2*alpha*Re(S_c) = sigma_eff per unit |E_rms|^2 (dissipated
+      // W/m^3 at 1 V/m RMS; SAR still needs /rho and an entered
+      // field). Arithmetic on a cited point only -- not a measured
+      // power density, dose, or exposure instruction.
+      complexPoyntingRealPerUnitRmsEFieldWPerM2: admittanceRealS,
+      complexPoyntingImagPerUnitRmsEFieldWPerM2: -admittanceImagS,
+      complexPoyntingMagnitudePerUnitRmsEFieldWPerM2: 1 / intrinsicImpedanceMagnitude,
+      complexPoyntingPhaseDeg: intrinsicImpedancePhaseRad * 180 / Math.PI,
+      reactiveToRealPoyntingRatio: admittanceRealS > 0 ? -admittanceImagS / admittanceRealS : Infinity,
+      timeAveragePowerDensityPerUnitRmsEFieldWPerM2: admittanceRealS,
       sarLabEstimateWPerKg: sarLabEstimateWPerKg,
       sarLabel: "computed estimate from entered E-field — not a measurement, not safety compliance"
     };
