@@ -198,6 +198,7 @@ Example real point: muscle at 2.45 GHz, ε′ 52.7, σ 1.74 S/m, ρ 1090 kg/m³
 | CoCalc Exercise AP: grade conduction-vs-displacement signatures (Advance 123) | `docs/cocalc-exercise-conduction-displacement-grading.md` |
 | Assessment item: Exercise AP UNKNOWN cases (Advance 124) | `docs/assessment-conduction-displacement-unknown-cases.md` |
 | Complex Poynting vector, time-average power density per unit RMS E-field (Advance 125) | `docs/complex-poynting-power-density.md` |
+| CoCalc Exercise AQ: complex Poynting vector in Python, second node (Advance 126) | `docs/cocalc-exercise-complex-poynting.md` |
 | Python model on cited data only, JSON report (Advance 4) | `models/real_dielectric_lab.py` |
 | Health / mode declaration | `health.json` |
 | Calculator + real-data tests | `tests/test_calculator.js` |

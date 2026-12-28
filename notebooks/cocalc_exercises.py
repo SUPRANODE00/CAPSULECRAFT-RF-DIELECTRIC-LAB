@@ -185,6 +185,18 @@ def calculate(frequency_hz, eps_r, conductivity):
     # one cited point -- not a measured current/dose/exposure.
     conduction_current = omega * EPS0 * eps_pp
     displacement_current = omega * EPS0 * eps_r
+    # Exercise AQ (Advance 126): complex Poynting vector /
+    # time-average power density per unit RMS E-field in Python,
+    # second node for Advance 125. RMS phasors, e^(j omega t):
+    # S_c = conj(Y) = G - jB, <S> = Re(S_c) = n'/eta0,
+    # Im(S_c) = -B = kappa/eta0 >= 0 reactive, |S_c| = |Y|,
+    # phase(S_c) = +phase(eta) = loss angle/2, Im/Re = kappa/n'
+    # NOT tan delta. Identity 2*alpha*Re(S_c) = sigma_eff.
+    # Peak phasors give exactly half; convention filed with the
+    # number. Lossless Im/phase exactly 0. Model quantity at one
+    # cited point -- not measured power/dose/exposure.
+    poynting_real = y_mag * math.cos(y_phase_rad)
+    poynting_imag = -y_mag * math.sin(y_phase_rad)
     # Exercise Q (Advance 48): loss tangent in Python, second node
     # for Advance 47. tan delta = eps''/eps' (dimensionless; eps''
     # first, never sigma/eps'); loss angle atan(tan delta) in
@@ -260,6 +272,18 @@ def calculate(frequency_hz, eps_r, conductivity):
                                              if ratio > 0 else math.inf),
         "total_current_phase_deg": math.degrees(
             math.atan2(displacement_current, conduction_current)),
+        "complex_poynting_real_per_unit_rms_e_field_w_per_m2":
+            poynting_real,
+        "complex_poynting_imag_per_unit_rms_e_field_w_per_m2":
+            poynting_imag,
+        "complex_poynting_magnitude_per_unit_rms_e_field_w_per_m2":
+            y_mag,
+        "complex_poynting_phase_deg": math.degrees(eta_phase_rad),
+        "reactive_to_real_poynting_ratio": (poynting_imag / poynting_real
+                                            if poynting_real > 0
+                                            else math.inf),
+        "time_average_power_density_per_unit_rms_e_field_w_per_m2":
+            poynting_real,
     }
 
 
@@ -2791,6 +2815,100 @@ def main():
         1.7400, 7.3907, 7.5928, 0.2354, 76.7521,
         current_tol=0.25) == "MAGNITUDE_EPS"
     print("exercise AP conduction-displacement grading self-check PASS (23 signatures, CORRECT 1.7400/7.1830/7.3907/0.2422/76.3830)")
+    # Exercise AQ self-checks: complex Poynting matches browser
+    # node; Re ordering is n' ordering (blood/fat 3.3516, not
+    # sigma ratio), skin/bone Im/Re pass muscle, phase = eta
+    # phase (blood highest, fat lowest); identities S_c=conj(Y),
+    # <S>=Re, Im/Re=kappa/n', 2*alpha*Re=sigma; sweep Re falls
+    # while sigma rises, Im lowest 2.45 GHz cited; lossless
+    # Im/phase/ratio 0, peak half, double-count, GHz-as-MHz.
+    aq_pts = [(58.2, 2.54, 20.5019, 3.2022, 20.7505, 8.8774, 0.1562),
+              (52.7, 1.74, 19.4085, 2.3172, 19.5464, 6.8085, 0.1194),
+              (38, 1.46, 16.5216, 2.2841, 16.6787, 7.8712, 0.1382),
+              (11.4, 0.39, 9.0316, 1.1161, 9.1003, 7.0449, 0.1236),
+              (5.28, 0.11, 6.1171, 0.4648, 6.1347, 4.3452, 0.0760)]
+    aq_rows = [calculate(2.45e9, e, sg) for e, sg, *_ in aq_pts]
+    for r, (_, sg, re_exp, im_exp, mag_exp, phase_exp,
+            ratio_exp) in zip(aq_rows, aq_pts):
+        assert abs(r["complex_poynting_real_per_unit_rms_e_field_w_per_m2"]
+                   * 1000 - re_exp) < 0.0001, r
+        assert abs(r["complex_poynting_imag_per_unit_rms_e_field_w_per_m2"]
+                   * 1000 - im_exp) < 0.0001, r
+        assert abs(
+            r["complex_poynting_magnitude_per_unit_rms_e_field_w_per_m2"]
+            * 1000 - mag_exp) < 0.0001, r
+        assert abs(r["complex_poynting_phase_deg"] - phase_exp) < 0.0001, r
+        assert abs(r["reactive_to_real_poynting_ratio"]
+                   - ratio_exp) < 0.0001, r
+        assert r["time_average_power_density_per_unit_rms_e_field_w_per_m2"] == \
+            r["complex_poynting_real_per_unit_rms_e_field_w_per_m2"], r
+        assert r["complex_poynting_real_per_unit_rms_e_field_w_per_m2"] == \
+            r["intrinsic_admittance_real_s"], r
+        assert r["complex_poynting_imag_per_unit_rms_e_field_w_per_m2"] == \
+            -r["intrinsic_admittance_imag_s"], r
+        assert abs(r["complex_poynting_phase_deg"]
+                   - r["intrinsic_impedance_phase_deg"]) < 1e-12, r
+        assert abs(r["reactive_to_real_poynting_ratio"]
+                   - r["extinction_coefficient"]
+                   / r["refractive_index_real"]) < 1e-12, r
+        assert abs(2 * r["attenuation_np_per_m"]
+                   * r["complex_poynting_real_per_unit_rms_e_field_w_per_m2"]
+                   - sg) < 1e-9, r
+    assert all(
+        aq_rows[i]["complex_poynting_real_per_unit_rms_e_field_w_per_m2"]
+        > aq_rows[i + 1]["complex_poynting_real_per_unit_rms_e_field_w_per_m2"]
+        for i in range(4))
+    assert (aq_rows[2]["reactive_to_real_poynting_ratio"]
+            > aq_rows[1]["reactive_to_real_poynting_ratio"]
+            and aq_rows[3]["reactive_to_real_poynting_ratio"]
+            > aq_rows[1]["reactive_to_real_poynting_ratio"])
+    assert aq_rows[0]["complex_poynting_phase_deg"] == max(
+        r["complex_poynting_phase_deg"] for r in aq_rows)
+    assert aq_rows[4]["complex_poynting_phase_deg"] == min(
+        r["complex_poynting_phase_deg"] for r in aq_rows)
+    assert abs(
+        aq_rows[0]["complex_poynting_real_per_unit_rms_e_field_w_per_m2"]
+        / aq_rows[4]["complex_poynting_real_per_unit_rms_e_field_w_per_m2"]
+        - 3.3516) < 0.0001
+    aq_sweep = [(0.90, 55.03, 0.94, 19.9677, 3.3124),
+                (1.80, 53.55, 1.34, 19.5732, 2.4085),
+                (2.45, 52.7, 1.74, 19.4085, 2.3172),
+                (3.00, 52.06, 2.14, 19.2949, 2.3412),
+                (5.80, 48.485, 4.962, 18.7085, 2.8958)]
+    aq_re, aq_im = [], []
+    for ghz, e, sg, re_exp, im_exp in aq_sweep:
+        r = calculate(ghz * 1e9, e, sg)
+        assert abs(r["complex_poynting_real_per_unit_rms_e_field_w_per_m2"]
+                   * 1000 - re_exp) < 0.0001, r
+        assert abs(r["complex_poynting_imag_per_unit_rms_e_field_w_per_m2"]
+                   * 1000 - im_exp) < 0.0001, r
+        aq_re.append(r["complex_poynting_real_per_unit_rms_e_field_w_per_m2"])
+        aq_im.append(r["complex_poynting_imag_per_unit_rms_e_field_w_per_m2"])
+    assert all(aq_re[i] > aq_re[i + 1] for i in range(4))
+    assert aq_im[2] == min(aq_im)
+    aq_lossless = calculate(2.45e9, 52.7, 0)
+    assert abs(aq_lossless[
+        "complex_poynting_real_per_unit_rms_e_field_w_per_m2"]
+        * 1000 - 19.2697) < 0.0001
+    assert aq_lossless[
+        "complex_poynting_imag_per_unit_rms_e_field_w_per_m2"] == 0
+    assert aq_lossless["complex_poynting_phase_deg"] == 0
+    assert aq_lossless["reactive_to_real_poynting_ratio"] == 0
+    aq_muscle = aq_rows[1]
+    assert abs(aq_muscle[
+        "complex_poynting_real_per_unit_rms_e_field_w_per_m2"]
+        * 500 - 9.7043) < 0.0001
+    aq_double = calculate(2.45e9, 52.7, 2 * 1.74)
+    assert abs(aq_double[
+        "complex_poynting_imag_per_unit_rms_e_field_w_per_m2"]
+        * 1000 - 4.5433) < 0.0001
+    assert abs(aq_double["complex_poynting_phase_deg"] - 12.9246) < 0.0001
+    aq_ghz_mhz = calculate(2.45e6, 52.7, 1.74)
+    assert abs(aq_ghz_mhz[
+        "complex_poynting_real_per_unit_rms_e_field_w_per_m2"]
+        * 1000 - 212.5094) < 0.001
+    assert abs(aq_ghz_mhz["complex_poynting_phase_deg"] - 44.8817) < 0.0001
+    print("exercise AQ complex-Poynting self-check PASS (muscle 19.4085+j2.3172 mW/m2 per (V/m)^2, phase +6.8085)")
     for label, f, eps_r, sigma, rho, source in POINTS:
         r = calculate(f, eps_r, sigma)
         print(

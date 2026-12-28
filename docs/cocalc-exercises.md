@@ -279,3 +279,13 @@ no separate Android app is required, no credentials in this repo).
     itself) on ratio/phase and GHz-as-MHz (correct J_c 1.7400,
     J_d 0.0072) only on the full set; UNKNOWN means log both
     input sets, never force a diagnosis.
+
+45. Exercise AQ (Advance 126): recompute the complex Poynting
+    vector / time-average power density per unit RMS E-field in
+    Python with `calculate(...)` — see
+    `docs/cocalc-exercise-complex-poynting.md`. Muscle at
+    2.45 GHz must match the browser node: S_c 19.4085 + j2.3172
+    mW/m² per (V/m)², |S_c| 19.5464, phase +6.8085° = η phase,
+    Im/Re 0.1194 = κ/n′ not tan δ; S_c = conj(Y),
+    2α·Re(S_c) = σ_eff, peak-phasor values exactly half,
+    lossless reactive exactly zero, and <S> is never a dose.

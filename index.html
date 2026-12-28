@@ -769,7 +769,14 @@
     muscle 2.45 GHz 19.4085 + j2.3172 mW/m² per (V/m)², phase
     +6.8085° = η phase, Im/Re = κ/n′ = 0.1194 not tan δ;
     2α·Re(S_c) = σ_eff, peak-phasor values are exactly half, and
-    &lt;S&gt; per unit E is never a dose.</p>
+    &lt;S&gt; per unit E is never a dose.
+    Then recompute it in CoCalc as the second node:
+    <code>docs/cocalc-exercise-complex-poynting.md</code>
+    (Advance 126, Exercise AQ) — Python S_c 19.4085 + j2.3172
+    mW/m² per (V/m)², phase +6.8085°, Im/Re 0.1194 must match
+    this console; S_c = conj(Y), 2α·Re(S_c) = σ_eff, Y instead
+    of conj(Y) flips the reactive sign, and &lt;S&gt; is never a
+    dose.</p>
   </section>
 
   <section class="panel" aria-labelledby="trouble">

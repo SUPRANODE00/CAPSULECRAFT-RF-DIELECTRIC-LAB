@@ -2864,3 +2864,27 @@ by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT"
 - Queued advances: verified blood 5.8 GHz point if an authoritative
   tabulated source is found, CoCalc Exercise AQ complex Poynting
   in Python (Advance 126) — each verified before it is called done.
+- 2026-12-28 — Advance 126 (hourly loop, real only): CoCalc
+  Exercise AQ complex Poynting vector in Python
+  (`docs/cocalc-exercise-complex-poynting.md` + 6 fields in
+  `notebooks/cocalc_exercises.py` `calculate()`, linked
+  index.html + README + cocalc-exercises list) — second node for
+  Advance 125, RMS S_c = conj(Y) = G − jB, <S> = n′/η₀,
+  Im(S_c) = κ/η₀ reactive, phase = +phase(η), Im/Re = κ/n′ not
+  tan δ; muscle 2.45 GHz 19.4085 + j2.3172 mW/m² per (V/m)²,
+  |S_c| 19.5464, phase +6.8085°, Im/Re 0.1194; blood/fat <S>
+  3.3516 = n′ ratio, skin/bone Im/Re pass muscle, sweep Re
+  falls 19.9677 → 18.7085 while σ rises, Im lowest 2.45 GHz
+  cited; identities S_c = conj(Y), 2α·Re(S_c) = σ_eff, peak
+  half 9.7043, lossless Im/phase exactly 0. Blood 5.8 GHz
+  UNAVAILABLE; live RF UNAVAILABLE;
+  `external_actions_enabled=false`. Tests JS 2762/2762 +
+  Python 6/6 + CoCalc self-check PASS incl. Exercise AQ, scrub
+  clean. Real endpoint check 2026-12-28 04:38 CST: live Pages
+  console loaded (crawled 10:33 UTC) serving Advance 125 —
+  Advances 5–125 live (main bfae4bb); Advance 126 local, queued
+  push-all for Erik's approval tap, not claimed live until
+  pushed and re-verified.
+- Queued advances: verified blood 5.8 GHz point if an authoritative
+  tabulated source is found, assessment complex-Poynting
+  ordering (Advance 127) — each verified before it is called done.
